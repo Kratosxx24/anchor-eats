@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T07:43:15.188653+00:00",
+  "generated_at": "2026-11-29T17:59:23.275790+00:00",
   "campus_date": "2026-11-29",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
@@ -172,20 +172,7 @@
             "15:00"
           ]
         ],
-        "Saturday": [
-          [
-            "09:00",
-            "11:00"
-          ],
-          [
-            "12:00",
-            "14:00"
-          ],
-          [
-            "17:00",
-            "20:00"
-          ]
-        ]
+        "Saturday": []
       },
       "menu_count": 6,
       "lat": 36.14944,
@@ -224,14 +211,64 @@
     {
       "id": 20,
       "name": "Rothschild Dining Center - Contains Peanuts & Tree Nuts",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
-        "Sunday": [],
-        "Monday": [],
-        "Tuesday": [],
-        "Wednesday": [],
-        "Thursday": [],
-        "Friday": [],
+        "Sunday": [
+          [
+            "09:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:00"
+          ]
+        ],
+        "Monday": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:00"
+          ]
+        ],
+        "Tuesday": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:00"
+          ]
+        ],
+        "Wednesday": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:00"
+          ]
+        ],
+        "Thursday": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:00"
+          ]
+        ],
+        "Friday": [
+          [
+            "11:00",
+            "15:00"
+          ]
+        ],
         "Saturday": []
       },
       "menu_count": 5,
@@ -312,52 +349,7 @@
     {
       "id": 13,
       "name": "Commons Munchie",
-      "status": "Closed",
-      "hours": {
-        "Sunday": [],
-        "Monday": [],
-        "Tuesday": [],
-        "Wednesday": [],
-        "Thursday": [],
-        "Friday": [],
-        "Saturday": []
-      },
-      "menu_count": 1
-    },
-    {
-      "id": 15,
-      "name": "Highland Munchie",
-      "status": "Closed",
-      "hours": {
-        "Sunday": [],
-        "Monday": [],
-        "Tuesday": [],
-        "Wednesday": [],
-        "Thursday": [],
-        "Friday": [],
-        "Saturday": []
-      },
-      "menu_count": 1
-    },
-    {
-      "id": 16,
-      "name": "Highland Hotline",
-      "status": "Closed",
-      "hours": {
-        "Sunday": [],
-        "Monday": [],
-        "Tuesday": [],
-        "Wednesday": [],
-        "Thursday": [],
-        "Friday": [],
-        "Saturday": []
-      },
-      "menu_count": 0
-    },
-    {
-      "id": 14,
-      "name": "Kissam Munchie",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -397,8 +389,127 @@
         ],
         "Saturday": [
           [
-            "09:00",
-            "20:00"
+            "08:00",
+            "23:59"
+          ]
+        ]
+      },
+      "menu_count": 1
+    },
+    {
+      "id": 15,
+      "name": "Highland Munchie",
+      "status": "Open",
+      "hours": {
+        "Sunday": [
+          [
+            "08:00",
+            "23:59"
+          ],
+          [
+            "08:00",
+            "23:59"
+          ]
+        ],
+        "Monday": [
+          [
+            "07:00",
+            "23:59"
+          ]
+        ],
+        "Tuesday": [
+          [
+            "07:00",
+            "23:59"
+          ]
+        ],
+        "Wednesday": [
+          [
+            "07:00",
+            "23:59"
+          ]
+        ],
+        "Thursday": [
+          [
+            "07:00",
+            "23:59"
+          ]
+        ],
+        "Friday": [
+          [
+            "07:00",
+            "23:59"
+          ]
+        ],
+        "Saturday": [
+          [
+            "08:00",
+            "23:59"
+          ]
+        ]
+      },
+      "menu_count": 1
+    },
+    {
+      "id": 16,
+      "name": "Highland Hotline",
+      "status": "Closed",
+      "hours": {
+        "Sunday": [],
+        "Monday": [],
+        "Tuesday": [],
+        "Wednesday": [],
+        "Thursday": [],
+        "Friday": [],
+        "Saturday": []
+      },
+      "menu_count": 0
+    },
+    {
+      "id": 14,
+      "name": "Kissam Munchie",
+      "status": "Open",
+      "hours": {
+        "Sunday": [
+          [
+            "08:00",
+            "23:59"
+          ]
+        ],
+        "Monday": [
+          [
+            "07:00",
+            "23:59"
+          ]
+        ],
+        "Tuesday": [
+          [
+            "07:00",
+            "23:59"
+          ]
+        ],
+        "Wednesday": [
+          [
+            "07:00",
+            "23:59"
+          ]
+        ],
+        "Thursday": [
+          [
+            "07:00",
+            "23:59"
+          ]
+        ],
+        "Friday": [
+          [
+            "07:00",
+            "23:59"
+          ]
+        ],
+        "Saturday": [
+          [
+            "07:00",
+            "23:59"
           ]
         ]
       },
@@ -937,7 +1048,7 @@
       "address": "2217 Elliston Pl, Nashville"
     }
   ],
-  "places_checked": "2026-11-28T23:46:14.940044+00:00",
+  "places_checked": "2026-11-29T17:58:25.708257+00:00",
   "places_source": "Google Maps hours (hand-checked) + OpenStreetMap via Overpass",
   "menus": [
     {
