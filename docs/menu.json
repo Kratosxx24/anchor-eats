@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T17:59:23.275790+00:00",
+  "generated_at": "2026-11-30T00:29:12.095283+00:00",
   "campus_date": "2026-11-29",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
@@ -90,7 +90,7 @@
     {
       "id": 3,
       "name": "The Kitchen at Kissam",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -181,7 +181,7 @@
     {
       "id": 11,
       "name": "E. Bronson Ingram Dining Center",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -280,12 +280,46 @@
       "name": "Café Carmichael - Contains Peanuts & Tree Nuts",
       "status": "Closed",
       "hours": {
-        "Sunday": [],
-        "Monday": [],
-        "Tuesday": [],
-        "Wednesday": [],
-        "Thursday": [],
-        "Friday": [],
+        "Sunday": [
+          [
+            "07:00",
+            "17:00"
+          ],
+          [
+            "07:00",
+            "17:00"
+          ]
+        ],
+        "Monday": [
+          [
+            "07:00",
+            "17:00"
+          ]
+        ],
+        "Tuesday": [
+          [
+            "07:00",
+            "17:00"
+          ]
+        ],
+        "Wednesday": [
+          [
+            "07:00",
+            "17:00"
+          ]
+        ],
+        "Thursday": [
+          [
+            "07:00",
+            "17:00"
+          ]
+        ],
+        "Friday": [
+          [
+            "07:00",
+            "14:00"
+          ]
+        ],
         "Saturday": []
       },
       "menu_count": 6,
@@ -312,7 +346,7 @@
     {
       "id": 19,
       "name": "Zeppos Dining",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -455,13 +489,100 @@
       "name": "Highland Hotline",
       "status": "Closed",
       "hours": {
-        "Sunday": [],
-        "Monday": [],
-        "Tuesday": [],
-        "Wednesday": [],
-        "Thursday": [],
-        "Friday": [],
-        "Saturday": []
+        "Sunday": [
+          [
+            "08:00",
+            "15:00"
+          ],
+          [
+            "11:00",
+            "15:00"
+          ]
+        ],
+        "Monday": [
+          [
+            "07:00",
+            "10:00"
+          ],
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "22:00"
+          ]
+        ],
+        "Tuesday": [
+          [
+            "07:00",
+            "10:00"
+          ],
+          [
+            "07:00",
+            "10:00"
+          ],
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "22:00"
+          ]
+        ],
+        "Wednesday": [
+          [
+            "07:00",
+            "10:00"
+          ],
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "22:00"
+          ]
+        ],
+        "Thursday": [
+          [
+            "07:00",
+            "10:00"
+          ],
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "22:00"
+          ]
+        ],
+        "Friday": [
+          [
+            "07:00",
+            "10:00"
+          ],
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "22:00"
+          ]
+        ],
+        "Saturday": [
+          [
+            "08:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "22:00"
+          ]
+        ]
       },
       "menu_count": 0
     },
