@@ -1,5 +1,5 @@
 """
-scraper — the data pipeline behind Anderson Dining.
+scraper — the data pipeline behind Anchor Eats.
 
 Each module owns one source or concern:
 

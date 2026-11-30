@@ -100,7 +100,7 @@ def load_previous() -> dict:
 def main():
     started = datetime.now(timezone.utc)
     print("=" * 60)
-    print(f"ANDERSON DINING RUN — {started.isoformat()}")
+    print(f"ANCHOR EATS RUN — {started.isoformat()}")
     print("=" * 60)
 
     previous = load_previous()

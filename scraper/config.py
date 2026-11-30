@@ -1,5 +1,5 @@
 """
-config.py — every knob for Anderson Dining lives here.
+config.py — every knob for Anchor Eats lives here.
 
 Nothing in this file requires an API key. The whole pipeline runs on
 GitHub Actions' free tier against Vanderbilt's public NetNutrition site.
@@ -117,7 +117,7 @@ OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 
 # Overpass is donation-funded and shared. Identify the client honestly; an
 # anonymous flood is what gets IP ranges blocked.
-OVERPASS_UA = "anderson-dining/1.0 (+https://github.com/Kratosxx24/anderson-dining)"
+OVERPASS_UA = "anchor-eats/1.0 (+https://github.com/Kratosxx24/anchor-eats)"
 
 # (south, west, north, east) around campus and the four partner neighborhoods.
 # Wide enough to catch Elliston Place and Midtown, tight enough that a chain's
@@ -192,6 +192,20 @@ DINING_HALL_COORDS = {
     "Zeppos Dining": (36.146809, -86.807275),
     # Not its own building — a counter inside Sarratt Student Center.
     "The Pub at Overcup Oak": (36.146419, -86.803567),
+}
+
+# Venues that live inside another building, so they take that building's
+# location: Kissam Munchie is in Kissam, Suzie's Featheringill is in
+# Featheringill Hall, and so on. Without this they had no coordinates and never
+# appeared in the Nearby view. The value is a DINING_HALL_COORDS key or a name
+# OSM can resolve.
+HALL_LOCATED_IN = {
+    "Rand Munchie": "Rand Dining Center",
+    "Commons Munchie": "The Commons Dining Center",
+    "Kissam Munchie": "The Kitchen at Kissam",
+    "Suzie’s Featheringill": "Featheringill Hall",
+    "Suzie's Featheringill": "Featheringill Hall",
+    "Suzie's MRB III": "Medical Research Building III",
 }
 
 # Classroom/residential buildings offered in the schedule picker, resolved to

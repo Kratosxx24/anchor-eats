@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Anderson Dining</title>
+<title>Anchor Eats</title>
 <meta name="description" content="Today's Vanderbilt campus dining menus, with calories and macros, in one place." />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#131312" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="VU Dining" />
+<meta name="apple-mobile-web-app-title" content="Anchor Eats" />
 <script>try{var t=localStorage.getItem('dining-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -133,13 +133,16 @@
   .hall-head { display:flex; align-items:center; justify-content:space-between; gap:12px;
     padding:16px 20px; cursor:pointer; user-select:none; }
   .hall-name { font-family:"Fraunces",Georgia,serif; font-size:19px; font-weight:600;
-    letter-spacing:-.01em; display:flex; align-items:center; gap:9px; }
+    letter-spacing:-.01em; display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; }
   .hall-meta { font-family:"Space Mono",monospace; font-size:11px; color:var(--faint);
     display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px 10px; }
   .status { font-size:10px; letter-spacing:.1em; text-transform:uppercase;
     border-radius:100px; padding:3px 9px; border:1px solid var(--border); }
   .status.open { color:var(--veg); border-color:currentColor; }
   .status.closed { color:var(--faint); }
+  .hall-warn { font-family:"Space Mono",monospace; font-size:9.5px; font-weight:400;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--alrt);
+    border:1px solid currentColor; border-radius:100px; padding:1px 7px; white-space:nowrap; }
   .hall-body { border-top:1px solid var(--border); padding:4px 20px 18px; }
   .hall[data-open="false"] .hall-body { display:none; }
   .caret { transition:transform .2s ease; display:inline-block; }
@@ -361,7 +364,7 @@
       <div class="transmit"><span class="dot"></span><span id="stamp">loading…</span></div>
       <button class="btn-ghost" id="theme" type="button">Dark</button>
     </div>
-    <h1 class="title">Anderson <span class="glow">Dining</span></h1>
+    <h1 class="title">Anchor <span class="glow">Eats</span></h1>
     <div class="dash" id="dash"></div>
     <div class="tabs" role="tablist" aria-label="Views">
       <button class="tab" id="tab-menus" role="tab" aria-selected="true" aria-controls="view-menus">Menus</button>
@@ -556,31 +559,33 @@
 
 <script>
 
-// Hall identity colors. Keyed by NetNutrition unit id so a hall keeps its hue
-// even if the site reorders its nav. Slots are the fixed categorical order
-// validated for both themes; satellites share their parent hall's hue
-// (Commons Munchie reads as Commons, Kissam Munchie as Kissam, and so on).
-const HALL_HUE = {
-  1:1,   // Rand
-  2:2,   // The Commons
-  3:3,   // Kissam
-  11:7,  // E. Bronson Ingram
-  19:8,  // Rothschild
-  20:5,  // Cafe Carmichael
-  4:6,   // The Pub at Overcup Oak
-  18:4,  // Zeppos
-  12:2,  // Commons Munchie  -> Commons
-  13:3,  // Kissam Munchie   -> Kissam
-  14:1,  // Highland Munchie -> Highland
-  15:1,  // Highland Hotline -> Highland
-  16:6,  // Local Java Cafe
-  5:5,   // VandyBlenz
-  17:8,  // Wasabi
-  6:7, 7:7, 8:7, 9:7,  // the Suzie's locations
-  10:4,  // Holy Smokes food truck
-};
+// Hall identity colors. Keyed by name, not NetNutrition unit id: the ids got
+// renumbered when West End Bagel was added (Rothschild went 19 -> 20, Zeppos
+// 18 -> 19), which silently reshuffled every hue. Names are what a reader
+// recognises anyway. Slots are the fixed categorical order validated for both
+// themes; satellites share their parent hall's hue (Commons Munchie reads as
+// Commons, Kissam Munchie as Kissam, and so on). First match wins.
+const HALL_HUE = [
+  [/rand/i, 1], [/commons/i, 2], [/kissam/i, 3], [/zeppos/i, 4],
+  [/carmichael/i, 5], [/overcup|pub\b/i, 6], [/bronson|ingram/i, 7],
+  [/rothschild/i, 8], [/highland/i, 1], [/local java/i, 6], [/blenz/i, 5],
+  [/wasabi/i, 8], [/suzie/i, 7], [/holy smokes/i, 4], [/bagel/i, 2],
+];
 // Anything the site adds later still gets a stable color rather than none.
-const hallHue = id => HALL_HUE[id] || ((id % 8) + 1);
+function hallHue(hall) {
+  const hit = HALL_HUE.find(([re]) => re.test(hall.name));
+  return hit ? hit[1] : ((hall.id % 8) + 1);
+}
+
+// NetNutrition bakes an allergen warning into two hall names ("Rothschild
+// Dining Center - Contains Peanuts & Tree Nuts"). It is a real warning, so it
+// is kept, but as a pill beside a readable name rather than half the title.
+// The raw name stays the join key everywhere; this is display only.
+function hallDisplay(name) {
+  const m = String(name || "").match(/^(.*?)\s+-\s+(Contains .+)$/i);
+  return m ? { name: m[1], warn: m[2] } : { name: String(name || ""), warn: "" };
+}
+const hallShort = name => hallDisplay(name).name;
 
 /* ── hours ───────────────────────────────────────────────────────────────
    Each hall carries a week of published service hours, scraped from the same
@@ -678,8 +683,9 @@ function hallHoursLine(hall, iso) {
 const state = {
   data:null, nutri:{}, view:"menus",
   date:null, meal:null, include:new Set(), exclude:new Set(), q:"", sort:"menu",
-  rq:"", openNow:false,
-  openNow:false, showMore:false,
+  // Two open-now flags, one per view. Sharing a single flag meant turning it on
+  // for restaurants silently hid every closed dining hall on the Menus tab.
+  rq:"", openNow:false, rOpenNow:false, showMore:false,
 };
 
 // Tags that read as "I want this" rather than "this contains an allergen".
@@ -854,7 +860,7 @@ function renderFilters() {
 
   const fd = $("f-date"); fd.innerHTML = "";
   dates.forEach(dt => fd.appendChild(
-    chip(dayLabel(dt, d.campus_date), state.date === dt, () => { state.date = dt; render(); })));
+    chip(dayLabel(dt, todayKey()), state.date === dt, () => { state.date = dt; render(); })));
 
   // All-day menus are not a meal period, they are an availability. Offering
   // "Daily Offerings" as its own chip alongside Lunch and Dinner implied it was
@@ -866,7 +872,7 @@ function renderFilters() {
   meals.filter(ml => !allDay.has(ml)).forEach(ml => fm.appendChild(
     chip(ml, state.meal === ml, () => { state.meal = ml; render(); })));
   // "Open now" is a question about right now, so it only makes sense on today.
-  if (state.date === d.campus_date) {
+  if (state.date === todayKey()) {
     fm.appendChild(chip("Open now", state.openNow, () => {
       state.openNow = !state.openNow; render();
     }));
@@ -917,8 +923,14 @@ function itemPasses(item) {
   // "Only show" is an AND: an item must carry every requested trait.
   for (const t of state.include) if (!item.tags.includes(t)) return false;
   for (const t of state.exclude) if (item.tags.includes(t)) return false;
-  if (state.q && !item.name.toLowerCase().includes(state.q)) return false;
+  if (state.q && !itemText(item).includes(state.q)) return false;
   return true;
+}
+// Search covers the station and tags too, so "pizza" finds everything at the
+// Pizza station and "halal" works without opening the diet filters.
+function itemText(item) {
+  return (item.name + " " + (item.station || item._station || "") + " " +
+          (item.tags || []).join(" ")).toLowerCase();
 }
 
 // Sorting by a nutrient has to put unknowns last rather than treating a
@@ -969,7 +981,7 @@ function render() {
   // Open/closed is a question about right now. On tomorrow's menu the pill
   // would be answering a different day's question, so it gives way to that
   // day's hours instead.
-  const isToday = state.date === d.campus_date;
+  const isToday = state.date === todayKey();
 
   for (const hall of d.halls) {
     const status = isToday ? hallOpenState(hall) : null;
@@ -993,7 +1005,8 @@ function render() {
     const ranked = state.sort !== "menu";
     const kept = menus.map(m => {
       const cats = m.categories
-        .map(c => ({ name:c.name, items:c.items.filter(itemPasses) }))
+        .map(c => ({ name:c.name,
+                     items:c.items.filter(i => itemPasses({ ...i, _station:c.name })) }))
         .filter(c => c.items.length);
       if (!ranked) return { meal:m.meal, categories:cats };
       const flat = sortItems(cats.flatMap(c => c.items.map(i => ({ ...i, station:c.name }))));
@@ -1008,7 +1021,7 @@ function render() {
     const el = document.createElement("section");
     el.className = "hall";
     el.dataset.hall = hall.name;
-    el.style.setProperty("--hall", `var(--h${hallHue(hall.id)})`);
+    el.style.setProperty("--hall", `var(--h${hallHue(hall)})`);
     // Default: expand everything when a filter is narrowing results, otherwise
     // keep whatever the reader had open.
     const filtering = state.q || state.include.size || state.exclude.size;
@@ -1017,7 +1030,7 @@ function render() {
     const today = hallHoursLine(hall, state.date);
     el.innerHTML =
       `<div class="hall-head" role="button" tabindex="0" aria-expanded="${el.dataset.open}">
-         <div class="hall-name"><span class="caret">›</span><span class="hall-dot"></span>${esc(hall.name)}</div>
+         <div class="hall-name"><span class="caret">›</span><span class="hall-dot"></span>${esc(hallDisplay(hall.name).name)}${hallDisplay(hall.name).warn ? `<span class="hall-warn" title="${esc(hallDisplay(hall.name).warn)}">${esc(hallDisplay(hall.name).warn.replace(/^contains\s+/i, ""))}</span>` : ""}</div>
          <div class="hall-meta">
            ${today ? `<span class="hall-hours">${esc(today)}</span>` : ""}
            <span class="count">${count} item${count === 1 ? "" : "s"}</span>` +
@@ -1266,7 +1279,16 @@ function openState(spec, now) {
     if (end > 1440 && mins < end - 1440) return { open:true, until:end % 1440, week, day };
   }
   const next = week[day].map(r => r[0]).filter(m => m > mins).sort((a, b) => a - b)[0];
-  return { open:false, next: next === undefined ? null : next, week, day };
+  if (next !== undefined) return { open:false, next, nextDay:null, week, day };
+  // Done for today: find the next day that opens, so the badge says when.
+  for (let i = 1; i <= 7; i++) {
+    const d = (day + i) % 7;
+    if (week[d].length) {
+      return { open:false, next: Math.min(...week[d].map(r => r[0])),
+               nextDay: i === 1 ? "tmrw" : ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d], week, day };
+    }
+  }
+  return { open:false, next:null, nextDay:null, week, day };
 }
 
 function todayLine(week, day) {
@@ -1285,7 +1307,8 @@ function restCard(r, now) {
   } else if (st) {
     badge = st.open
       ? `<span class="badge open">Open · till ${hhmm(st.until)}</span>`
-      : `<span class="badge shut">Closed${st.next != null ? " · opens " + hhmm(st.next) : ""}</span>`;
+      : `<span class="badge shut">Closed${st.next != null
+          ? " · opens " + hhmm(st.next) + (st.nextDay ? " " + st.nextDay : "") : ""}</span>`;
     hours = `<div class="rhours">${esc(todayLine(st.week, st.day))}</div>`;
   } else if (r.hours) {
     // Parsed as nothing we understand — show the raw string and claim nothing.
@@ -1321,7 +1344,7 @@ function renderNash() {
     r.name.toLowerCase().includes(q) || r.neighborhood.toLowerCase().includes(q) ||
     (r.cuisine || "").toLowerCase().includes(q) ||
     (r.address || "").toLowerCase().includes(q)) : list;
-  if (state.openNow) {
+  if (state.rOpenNow) {
     shown = shown.filter(r => {
       const o = r.hours ? openState(r.hours, now) : null;
       return o && o.open;
@@ -1344,14 +1367,15 @@ function renderNash() {
            <div class="rests">` +
         byHood.get(h).map(r => restCard(r, now)).join("") +
         `</div></section>`).join("")
-    : `<div class="empty">No restaurant matches “${esc(q)}”.</div>`;
+    : `<div class="empty">${q ? `No restaurant matches “${esc(q)}”` : "Nothing"}` +
+      `${state.rOpenNow ? (q ? " that's open right now" : " is open right now") : ""}.</div>`;
 
   $("rhint").textContent = `${shown.length} restaurant${shown.length === 1 ? "" : "s"} across ` +
     `${hoods.length} neighborhood${hoods.length === 1 ? "" : "s"}`;
 
   const fr = $("f-rest"); fr.innerHTML = "";
-  fr.appendChild(chip("Open now", state.openNow, () => {
-    state.openNow = !state.openNow; renderNash();
+  fr.appendChild(chip("Open now", state.rOpenNow, () => {
+    state.rOpenNow = !state.rOpenNow; renderNash();
   }));
 
   const checked = (list.find(r => r.hours_checked) || {}).hours_checked;
@@ -1398,7 +1422,7 @@ function renderLogTable(entries) {
   }
   const rows = entries.slice().sort((a, b) => a.ts - b.ts).map(e => {
     const time = new Date(e.ts).toLocaleTimeString(undefined, { hour:"numeric", minute:"2-digit" });
-    const where = [e.hall, e.meal].filter(Boolean).join(" · ");
+    const where = [hallShort(e.hall), e.meal].filter(Boolean).join(" · ");
     const n = v => (v == null ? "—" : Math.round(v));
     return `<tr>
       <td class="when">${esc(time)}</td>
@@ -1764,14 +1788,14 @@ function renderNearby() {
   }
   el.innerHTML = (openOnes.length ? "" : `<p class="sub">Nothing nearby is open right now — closest places are below.</p>`) +
     list.map(r => {
-      const items = meal ? topItemsFor(r.hall.name, meal, state.date, 2) : [];
+      const items = meal ? topItemsFor(r.hall.name, meal, todayKey(), 2) : [];
       const walk = `${Math.max(1, Math.round(r.dist * 12))} min walk`;
       const macroLine = items.length
         ? items.map(x => `${esc(x.item.name)} — ${round(x.macros.protein)}g protein, ${round(x.macros.calories)} cal`).join(" · ")
         : (meal ? "no macro data for the current menu yet" : "no meal being served right now");
       return `<div style="padding:10px 0; border-top:1px solid var(--border)">
         <div class="frow" style="justify-content:space-between">
-          <b>${esc(r.hall.name)}</b>
+          <b>${esc(hallShort(r.hall.name))}</b>
           <span style="color:${r.open.open ? "var(--veg)" : "var(--faint)"}">${esc(r.open.text)} · ${esc(walk)}</span>
         </div>
         <p class="sub" style="margin:4px 0 0">${macroLine}</p>
@@ -1809,7 +1833,14 @@ function boot(d, nutri) {
   state.data = d;
   state.nutri = nutri || {};
   const dates = [...new Set(d.menus.map(m => m.date))].sort();
-  state.date = dates.includes(d.campus_date) ? d.campus_date : dates[0];
+  // The reader's own today, not the scrape's. A 9:30pm run stamps campus_date
+  // with that evening, so after midnight the "Today" chip was yesterday's menu
+  // and the open/closed pills read yesterday's hours. Fall back to the scrape's
+  // date (then the next available) only when the file has nothing for today.
+  const now = todayKey();
+  state.date = dates.includes(now) ? now
+    : dates.includes(d.campus_date) ? d.campus_date
+    : dates.filter(x => x >= now)[0] || dates[0];
 
   const when = new Date(d.generated_at);
   $("stamp").textContent = "Updated " +

@@ -126,7 +126,13 @@ def locate_halls(halls: list, buildings: list) -> list:
     matched = 0
     for hall in halls:
         row = dict(hall)
-        override = config.DINING_HALL_COORDS.get(hall["name"])
+        host = config.HALL_LOCATED_IN.get(hall["name"])
+        override = (config.DINING_HALL_COORDS.get(hall["name"])
+                    or (host and config.DINING_HALL_COORDS.get(host)))
+        if not override and host and buildings:
+            place = match_building(host, buildings)
+            if place:
+                override = (round(place["lat"], 6), round(place["lon"], 6))
         if override:
             row["lat"], row["lon"] = override
             matched += 1
