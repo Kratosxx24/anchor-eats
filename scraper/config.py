@@ -224,6 +224,18 @@ SCHEDULE_BUILDINGS = [
     "Vanderbilt Recreation and Wellness Center", "Central Library",
     "Blair School of Music", "Student Life Center", "E. Bronson Ingram College",
     "Commons Center", "Rand Hall", "Kissam Center",
+    # More academic buildings. Names OSM can't resolve are skipped by
+    # campus_geo.locate_buildings, so an entry here never adds a wrong pin.
+    "Benson Hall", "Old Gym", "Jesup Hall", "Wyatt Center", "Ingram Hall",
+    "Light Hall", "Langford Auditorium", "Eskind Biomedical Library",
+    "Medical Research Building III", "Branscomb Quadrangle", "Carmichael Towers",
+    "Highland Quadrangle",
+    # Residential colleges and the Ingram Commons houses.
+    "Warren College", "Moore College", "Nicholas S. Zeppos College",
+    "Rothschild College", "Gillette House", "Hank Ingram House", "Memorial House",
+    "Murray House", "Stambaugh House", "Sutherland House", "Crawford House",
+    # East/North/West House left out on purpose: names that generic would
+    # fuzzy-match the wrong building in match_building rather than none.
 ]
 
 # ---------------------------------------------------------------------------

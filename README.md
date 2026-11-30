@@ -46,10 +46,15 @@ hall is closest to your next class.
 
 `main.py` writes `docs/menu.json` and `docs/nutrition.json`. `docs/index.html`
 reads both and renders four views: **Menus** (filter by day, meal, open-now,
-traits, allergens and text; sort by protein or calories), **Taste of
-Nashville**, **Nearby** (your class schedule, kept in the browser, matched
-against which dining hall is closest and open right now, with its
-highest-protein item for the current meal), and **Tracker**.
+traits, allergens and text; sort by protein or calories — diet, allergen and
+sort choices are remembered between visits), **Taste of Nashville**, **Nearby**
+(your class schedule, typed in or imported from an `.ics` calendar and kept in
+the browser, matched against which dining hall is closest and open in the gap
+before your next class; share your schedule as a link, and add friends' links
+to see when you're both free), and **Tracker** (log what you eat against daily
+goals; back up everything to a file and restore it in another browser).
+Sharing links carry the schedule in the URL `#fragment`, so it never reaches a
+server. On a phone the tabs move to a bar along the bottom of the screen.
 
 ## How the menu scrape works
 
@@ -247,7 +252,9 @@ query for every named building on campus, matched against each hall's name
 e.g. a dining hall that isn't its own named building). A curated list of
 classroom/residential buildings (`config.SCHEDULE_BUILDINGS`) is resolved the
 same way and shipped in `menu.json` as `buildings`, for the schedule form's
-picker.
+picker. If Overpass fails, or a hall or building goes unmatched on one run,
+`main.py` reuses its coordinates from the previous `menu.json` (and logs which)
+so locations don't flicker in and out between runs.
 
 The schedule itself — building, days, start and end time per class — lives in
 `localStorage` under `dining-schedule-v1`, same as the tracker's log: nothing
@@ -364,7 +371,7 @@ scraper/
   restaurants.py      the Taste of Nashville partner list
   places.py           OpenStreetMap lookup: address, hours, website, phone
 docs/                 the published site (GitHub Pages serves this folder)
-  index.html          the whole front-end: three views, no build step, no deps
+  index.html          the whole front-end: four views, no build step, no deps
   menu.json           written each run
   nutrition.json      the recipe cache; also what the browser loads
 ```

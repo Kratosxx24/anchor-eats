@@ -143,6 +143,10 @@ def main():
     print(f"Campus geo: {len(campus_buildings)} named buildings/POIs to match against")
     data["halls"] = campus_geo.locate_halls(data["halls"], campus_buildings)
     schedule_buildings = campus_geo.locate_buildings(config.SCHEDULE_BUILDINGS, campus_buildings)
+    # A failed or partial Overpass run would otherwise drop locations that
+    # were fine an hour ago; reuse the last published point for those.
+    data["halls"], schedule_buildings = campus_geo.fill_from_previous(
+        data["halls"], schedule_buildings, config.SCHEDULE_BUILDINGS, previous)
 
     # -- taste of nashville ------------------------------------------------
     partners = scrape_restaurants(previous.get("restaurants", []))

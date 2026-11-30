@@ -2,7 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- viewport-fit=cover is what makes env(safe-area-inset-*) report real
+     values on iOS; the phone tab bar pads itself above the home indicator. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Anchor Eats</title>
 <meta name="description" content="Today's Vanderbilt campus dining menus, with calories and macros, in one place." />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -59,6 +61,12 @@
   body::before { content:""; position:fixed; top:0; left:0; right:0; height:3px;
     background:var(--spectrum); z-index:50; }
   .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px 90px; }
+  /* With viewport-fit=cover a landscape iPhone lets the page run under the
+     notch, so the side gutter grows to clear it. */
+  @supports (padding:max(0px)) {
+    .wrap { padding-left:max(24px, env(safe-area-inset-left));
+      padding-right:max(24px, env(safe-area-inset-right)); }
+  }
 
   /* Masthead */
   header.mast { padding:34px 0 18px; border-bottom:1px solid var(--border); }
@@ -66,7 +74,12 @@
   .transmit { display:flex; align-items:center; gap:8px; font-family:"Space Mono",monospace;
     font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
   .dot { width:7px; height:7px; border-radius:50%; background:var(--accent);
-    animation:pulse 2.8s infinite; }
+    animation:pulse 2.8s infinite; flex:none; }
+  .transmit { min-width:0; }
+  /* A scrape that hasn't landed in a day is the page quietly serving
+     yesterday's menus, so it stops pulsing and says so in the warning color. */
+  .transmit.stale { color:var(--alrt); letter-spacing:.06em; }
+  .transmit.stale .dot { background:var(--alrt); animation:none; }
   @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(166,139,44,.4);} 70%{box-shadow:0 0 0 6px rgba(166,139,44,0);} 100%{box-shadow:0 0 0 0 rgba(166,139,44,0);} }
   .btn-ghost { font-family:"Space Mono",monospace; font-size:10.5px; letter-spacing:.1em;
     text-transform:uppercase; color:var(--muted); background:transparent; border:1px solid var(--border);
@@ -117,6 +130,19 @@
     padding:7px 14px; }
   .search:focus { outline:2px solid var(--accent); outline-offset:1px; }
   .hint { font-size:11.5px; color:var(--faint); }
+  /* Remembered allergen filters, spelled out. They persist between visits and
+     the chips that set them are folded away, so without this line a filter
+     set last week could hide food today with nothing on screen saying so. */
+  .hiding { margin:0; font-size:12px; color:var(--alrt); overflow-wrap:anywhere; }
+  .hiding[hidden] { display:none; }
+  .hiding b { font-family:"Space Mono",monospace; font-size:10px; font-weight:400;
+    letter-spacing:.12em; text-transform:uppercase; margin-right:4px; }
+  /* First-visit nudge on Nearby. One line, gone for good once dismissed. */
+  .first-hint { display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    background:var(--accent-soft); border:1px solid var(--border); border-radius:12px;
+    padding:10px 12px 10px 16px; margin-top:16px; font-size:13.5px; }
+  .first-hint[hidden] { display:none; }
+  .first-hint span { flex:1 1 200px; min-width:0; }
 
   /* Hall cards */
   .halls { margin-top:26px; display:flex; flex-direction:column; gap:16px; }
@@ -340,11 +366,141 @@
     border-radius:100px; opacity:0; pointer-events:none; transition:opacity .2s,transform .2s;
     z-index:60; max-width:90vw; }
   .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  /* A toast with an action (Undo) has to take clicks and be reachable by Tab,
+     but only while it is showing — a faded-out Undo button that still takes
+     focus or swallows a tap at the bottom of the page would be a trap. The
+     visibility delay lets the fade finish before it goes. */
+  .toast.has-action { display:flex; align-items:center; gap:12px; visibility:hidden;
+    transition:opacity .2s,transform .2s,visibility 0s .2s; }
+  .toast.has-action.show { pointer-events:auto; visibility:visible; transition:opacity .2s,transform .2s; }
+  .toast-act { font-family:"Space Mono",monospace; font-size:10.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:inherit; background:transparent; cursor:pointer;
+    border:1px solid currentColor; border-radius:100px; padding:3px 10px; flex:none; }
+  .toast-act:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* Schedule form */
+  .schedform { display:flex; flex-direction:column; gap:10px; }
+  .srow { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
+  .srow .spacer { flex:1; }
+  .field .opt { text-transform:none; letter-spacing:0; font-family:"Inter",sans-serif; }
+  .flabel-sm { font-family:"Space Mono",monospace; font-size:10px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--faint); }
+  .bhint { margin:-4px 0 0; font-size:12px; color:var(--alrt); min-height:0; }
+  .bhint:empty { display:none; }
+  /* Visually hidden but still focusable: the .ics picker's own button can't be
+     styled, so its label wears the .btn-ghost look and takes the focus ring. */
+  .vh { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  label.btn-ghost { display:inline-block; }
+  .vh:focus-visible + label.btn-ghost { outline:2px solid var(--accent); outline-offset:2px; }
+
+  .sched-row { display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:6px 0; border-top:1px solid var(--border); }
+  .sched-item { flex:1; min-width:0; text-align:left; font:inherit; font-size:13.5px;
+    color:var(--text); background:transparent; border:none; border-radius:8px;
+    padding:4px 6px; margin-left:-6px; cursor:pointer; }
+  .sched-item:hover { background:var(--sunken); }
+  .sched-item:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  .sched-item .when { font-family:"Space Mono",monospace; font-size:11px; color:var(--muted); }
+  .sched-item .where { color:var(--muted); }
+  .sched-row.editing .sched-item { background:var(--accent-soft); }
+
+  /* Week grid. One column per day, one pixel row per PX_PER_MIN of time; the
+     hour lines are a background gradient sized from the same number so they
+     can't drift from the blocks. */
+  .wk { display:grid; grid-template-columns:30px repeat(var(--cols),minmax(0,1fr)); gap:0 3px; }
+  .wk-head { font-family:"Space Mono",monospace; font-size:10px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--faint); text-align:center; padding-bottom:4px; }
+  .wk-hours { position:relative; }
+  .wk-hours span { position:absolute; right:2px; transform:translateY(-50%);
+    font-family:"Space Mono",monospace; font-size:9px; color:var(--faint); white-space:nowrap; }
+  .wk-hours span:first-child { transform:none; }
+  .wk-col { position:relative; border-radius:6px; background-color:var(--sunken);
+    background-image:repeating-linear-gradient(to bottom,var(--border) 0 1px,transparent 1px var(--hr)); }
+  .wk-blk { position:absolute; overflow:hidden; text-align:left; cursor:pointer;
+    font:inherit; font-size:10.5px; line-height:1.25; color:var(--text);
+    background:color-mix(in srgb, var(--bh,var(--accent)) 20%, var(--surface));
+    border:none; border-left:3px solid var(--bh,var(--accent)); border-radius:4px;
+    padding:2px 3px 2px 4px; }
+  .wk-blk:hover { background:color-mix(in srgb, var(--bh,var(--accent)) 32%, var(--surface)); }
+  .wk-blk:focus-visible { outline:2px solid var(--accent); outline-offset:1px; z-index:2; }
+  .wk-blk b { display:block; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .wk-blk i { display:block; font-style:normal; font-family:"Space Mono",monospace;
+    font-size:9px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  /* Side-by-side lanes on a phone are ~22px wide: too thin for any text, which
+     only showed as clipped slivers. The colour bar stays; the aria-label,
+     title and the list below carry the details. */
+  @media (max-width:560px) {
+    .wk-blk.split { padding:0; }
+    .wk-blk.split > * { display:none; }
+  }
+
+  /* .ics import preview */
+  .ics-box { margin-top:14px; padding:12px 14px; background:var(--sunken); border-radius:10px;
+    font-size:13px; }
+  .ics-box .sub { margin:0 0 8px; }
+  .ics-row { display:flex; gap:8px; align-items:baseline; padding:5px 0;
+    border-top:1px dashed var(--border); cursor:pointer; }
+  .ics-row input { accent-color:var(--accent); flex:none; }
+  .ics-row .warn, .ics-skip .why { color:var(--alrt); font-size:12px; }
+  .ics-skip { margin:4px 0 10px; padding-left:18px; color:var(--muted); font-size:12.5px; }
+
+  /* Shared-schedule links and friends */
+  .panel.offer { border-color:var(--accent); }
+  .offer-list { margin:0 0 12px; padding:0; list-style:none; font-size:13px; }
+  .offer-list li { padding:5px 0; border-top:1px dashed var(--border); overflow-wrap:anywhere; }
+  .offer-list .when, .friend-row .meta { font-family:"Space Mono",monospace; font-size:11px; color:var(--muted); }
+  .offer-note { font-size:12.5px; color:var(--muted); margin:0 0 10px; }
+  .friend-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:8px 10px; padding:8px 0; border-top:1px solid var(--border); }
+  /* flex-basis rather than min-width:0, so on a phone the buttons drop to their
+     own line instead of squeezing the free-time text into a narrow column. */
+  .friend-row .who { flex:1 1 220px; min-width:0; font-size:13.5px; overflow-wrap:anywhere; }
+  .friend-row .free { display:block; font-size:12.5px; color:var(--veg); margin-top:2px; }
+  .friend-row .free.none { color:var(--faint); }
+  .friend-row .acts { display:flex; gap:6px; flex-wrap:wrap; }
+  .friend-row .field input { width:100%; }
+  /* Right now. Each suggested hall is one button (it opens that hall's menu),
+     so the whole row is the tap target rather than a small link inside it. */
+  .now-friends { font-size:12.5px; color:var(--veg); margin:-8px 0 12px; overflow-wrap:anywhere; }
+  .now-pick { margin-bottom:6px; }
+  .now-hall { display:block; width:100%; text-align:left; font:inherit; color:var(--text);
+    background:transparent; border:none; border-top:1px solid var(--border); border-radius:0;
+    padding:10px 6px; cursor:pointer; }
+  .now-hall:hover { background:var(--sunken); }
+  .now-hall:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  .now-hall > span { display:block; }
+  .now-hall .nh-top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 10px;
+    align-items:baseline; }
+  .now-hall .nh-top b { font-weight:600; overflow-wrap:anywhere; }
+  .now-hall .nh-walk { font-family:"Space Mono",monospace; font-size:11px; color:var(--muted); }
+  .now-hall .nh-open { font-size:12.5px; color:var(--veg); margin-top:3px; }
+  .now-hall .nh-open.shut { color:var(--faint); }
+  .now-hall .nh-tight { color:var(--alrt); }
+  .now-hall .nh-items { font-size:12.5px; color:var(--faint); margin-top:3px; overflow-wrap:anywhere; }
+  .now-hall .nh-meet { font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .now-note { font-size:12.5px; color:var(--faint); margin:10px 0 4px; }
+  .restore-list { margin:0 0 10px; padding-left:18px; font-size:13px; color:var(--muted); }
+  .restore-list b { color:var(--text); font-weight:600; }
 
   @media (max-width:560px) {
     .flabel { min-width:100%; }
     .tags { margin-left:0; width:100%; }
-    .tabs { flex-wrap:wrap; }
+    /* The four tabs wrapped onto two lines of pills at the top of a phone, a
+       long reach from the thumb and gone as soon as you scroll. On a phone
+       they become a fixed bar along the bottom instead, padded clear of the
+       home indicator; the body and toast are lifted by the same height so
+       neither the last row of a menu nor an Undo button sits under it. */
+    .tabs { position:fixed; left:0; right:0; bottom:0; z-index:40; margin:0; gap:4px;
+      justify-content:stretch; background:var(--surface); border-top:1px solid var(--border);
+      padding:6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom))
+              max(8px, env(safe-area-inset-left)); }
+    .tab { flex:1 1 0; min-width:0; border:none; border-radius:10px; padding:11px 2px;
+      font-size:10.5px; letter-spacing:.06em; white-space:nowrap; overflow:hidden;
+      text-overflow:ellipsis; }
+    .tab-long { display:none; }
+    body { padding-bottom:calc(58px + env(safe-area-inset-bottom)); }
+    .toast { bottom:calc(72px + env(safe-area-inset-bottom)); }
     /* Three pieces of metadata do not fit beside a hall name on a phone. The
        open/closed pill is the one worth the width; the hours are one tap away
        inside the card. */
@@ -367,10 +523,12 @@
     <h1 class="title">Anchor <span class="glow">Eats</span></h1>
     <div class="dash" id="dash"></div>
     <div class="tabs" role="tablist" aria-label="Views">
-      <button class="tab" id="tab-menus" role="tab" aria-selected="true" aria-controls="view-menus">Menus</button>
-      <button class="tab" id="tab-nash" role="tab" aria-selected="false" aria-controls="view-nash">Taste of Nashville</button>
-      <button class="tab" id="tab-nearby" role="tab" aria-selected="false" aria-controls="view-nearby">Nearby</button>
-      <button class="tab" id="tab-track" role="tab" aria-selected="false" aria-controls="view-track">Tracker</button>
+      <!-- Roving tabindex: only the selected tab is in the Tab order; the
+           arrow keys move between the four (see the tablist keydown). -->
+      <button class="tab" id="tab-menus" role="tab" aria-selected="true" aria-controls="view-menus" tabindex="0">Menus</button>
+      <button class="tab" id="tab-nash" role="tab" aria-selected="false" aria-controls="view-nash" tabindex="-1"><span class="tab-long">Taste of </span>Nashville</button>
+      <button class="tab" id="tab-nearby" role="tab" aria-selected="false" aria-controls="view-nearby" tabindex="-1">Nearby</button>
+      <button class="tab" id="tab-track" role="tab" aria-selected="false" aria-controls="view-track" tabindex="-1">Tracker</button>
     </div>
   </header>
 
@@ -411,6 +569,7 @@
           <div class="chips" id="f-sort"></div>
         </div>
       </div>
+      <p class="hiding" id="hiding" hidden aria-live="polite"></p>
     </section>
 
     <main class="halls" id="halls"></main>
@@ -446,31 +605,100 @@
   <!-- ── Tracker ─────────────────────────────────────────────────────── -->
   <!-- ── Nearby ──────────────────────────────────────────────────────── -->
   <div class="view" id="view-nearby" role="tabpanel" aria-labelledby="tab-nearby" hidden>
+    <!-- Filled when the page is opened from a shared-schedule link (#s=…).
+         It asks rather than acts: the same link moves your own schedule to
+         your phone or adds a friend, and only the reader knows which. -->
+    <section class="panel offer" id="share-offer" hidden aria-live="polite"></section>
+
+    <div class="first-hint" id="nearby-hint" hidden>
+      <span>Add your classes to get suggestions on your way.</span>
+      <button class="btn-ghost" type="button" id="nearby-hint-add">Add a class</button>
+      <button class="btn-ghost" type="button" id="nearby-hint-close" aria-label="Dismiss this tip">Dismiss</button>
+    </div>
+
     <section class="panel">
       <h2>Right now</h2>
       <p class="sub" id="nearby-sub"></p>
+      <p class="now-friends" id="nearby-friends" hidden></p>
+      <div class="frow now-pick">
+        <span class="flabel" id="nearby-pick-label">Top items</span>
+        <div class="chips" id="nearby-pick" role="group" aria-labelledby="nearby-pick-label"></div>
+      </div>
       <div id="nearby-list"></div>
     </section>
 
     <section class="panel">
       <h2>Your schedule</h2>
       <p class="sub">Add a class's building and meeting time. Nothing leaves your browser.</p>
-      <form class="goalform" id="schedform" style="border-top:none; padding-top:0; margin-top:0; align-items:flex-end;">
-        <div class="field" style="flex:1; min-width:200px;">
-          <label for="s-building">Building</label>
-          <input id="s-building" list="s-buildings" type="text" style="width:100%; min-width:190px;"
-                 placeholder="Start typing…" required />
-          <datalist id="s-buildings"></datalist>
+      <!-- Field order follows how a class is read off a timetable: where, which
+           days, when. Days sit inside the form, before Add, so the last thing
+           touched before submitting is the button rather than a chip below it. -->
+      <form class="schedform" id="schedform" novalidate>
+        <div class="srow">
+          <div class="field" style="flex:2; min-width:190px;">
+            <label for="s-building">Building</label>
+            <input id="s-building" list="s-buildings" type="text" style="width:100%;"
+                   placeholder="Start typing…" autocomplete="off" aria-describedby="s-bhint" />
+            <datalist id="s-buildings"></datalist>
+          </div>
+          <div class="field" style="flex:1; min-width:130px;">
+            <label for="s-name">Class <span class="opt">optional</span></label>
+            <input id="s-name" type="text" style="width:100%;" maxlength="60"
+                   placeholder="CS 2201" autocomplete="off" />
+          </div>
         </div>
-        <div class="field"><label for="s-start">Starts</label><input id="s-start" type="time" required /></div>
-        <div class="field"><label for="s-end">Ends</label><input id="s-end" type="time" required /></div>
-        <button class="btn-ghost" type="submit">Add class</button>
+        <p class="bhint" id="s-bhint" aria-live="polite"></p>
+        <div class="frow">
+          <span class="flabel" id="s-days-label">Days</span>
+          <div class="chips" id="s-days" role="group" aria-labelledby="s-days-label"></div>
+        </div>
+        <div class="srow">
+          <div class="field"><label for="s-start">Starts</label><input id="s-start" type="time" /></div>
+          <div class="field">
+            <span class="flabel-sm" id="s-dur-label">Length</span>
+            <div class="chips" id="s-dur" role="group" aria-labelledby="s-dur-label"></div>
+          </div>
+          <div class="field"><label for="s-end">Ends</label><input id="s-end" type="time" /></div>
+        </div>
+        <div class="srow">
+          <button class="btn-ghost" type="submit" id="s-submit">Add class</button>
+          <button class="btn-ghost" type="button" id="s-cancel" hidden>Cancel</button>
+          <span class="spacer"></span>
+          <input class="vh" id="s-ics" type="file" accept=".ics,text/calendar" />
+          <label class="btn-ghost" for="s-ics">Import calendar (.ics)</label>
+        </div>
       </form>
-      <div class="frow" style="margin-top:4px;">
-        <span class="flabel">Days</span>
-        <div class="chips" id="s-days"></div>
+      <div id="ics-preview" hidden></div>
+      <div id="sched-week" style="margin-top:16px;"></div>
+      <div id="sched-list" style="margin-top:12px;"></div>
+      <div class="srow" style="margin-top:12px;">
+        <button class="btn-ghost" type="button" id="share-btn" aria-expanded="false"
+                aria-controls="share-box">Share my schedule</button>
       </div>
-      <div id="sched-list" style="margin-top:16px;"></div>
+      <div class="ics-box" id="share-box" hidden>
+        <div class="field">
+          <label for="share-name">Your name <span class="opt">optional — what friends see</span></label>
+          <input id="share-name" type="text" style="width:100%;" maxlength="40"
+                 placeholder="Sam" autocomplete="off" />
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label for="share-url">Link</label>
+          <input id="share-url" type="text" readonly style="width:100%;" />
+        </div>
+        <div class="srow" style="margin-top:10px;">
+          <button class="btn-ghost" type="button" id="share-copy">Copy link</button>
+          <button class="btn-ghost" type="button" id="share-native" hidden>Share…</button>
+          <button class="btn-ghost" type="button" id="share-close">Done</button>
+        </div>
+        <p class="sub" style="margin:10px 0 0;">The link itself holds your schedule. Nothing is uploaded.
+          Open it on your phone to move your schedule there, or send it to a friend.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 id="friends-h" tabindex="-1">Friends</h2>
+      <p class="sub" id="friends-sub"></p>
+      <div id="friends-list"></div>
     </section>
   </div>
 
@@ -540,9 +768,17 @@
         this site is a static page with no server and no account. Clearing your browser
         data clears the log.
       </p>
+      <p class="sub">
+        A backup file holds your log, goals, schedule, friends and settings. Keep it
+        somewhere safe, or restore it in another browser to move everything over.
+      </p>
       <div class="goalform" style="border-top:none; padding-top:0; margin-top:0;">
+        <button class="btn-ghost" id="backup" type="button">Back up to a file</button>
+        <input class="vh" id="restore-file" type="file" accept=".json,application/json" />
+        <label class="btn-ghost" for="restore-file">Restore from a file</label>
         <button class="btn-ghost" id="wipe" type="button">Erase all logged entries</button>
       </div>
+      <div id="restore-preview" hidden></div>
     </section>
   </div>
 
@@ -686,7 +922,43 @@ const state = {
   // Two open-now flags, one per view. Sharing a single flag meant turning it on
   // for restaurants silently hid every closed dining hall on the Menus tab.
   rq:"", openNow:false, rOpenNow:false, showMore:false,
+  // Halls the reader expanded, by name. Kept here rather than read back off
+  // the DOM so it can be remembered between visits.
+  openHalls:new Set(),
 };
+
+/* ── remembered menu preferences ─────────────────────────────────────────
+   The diet/allergen chips and the sort come back on the next visit: someone
+   avoiding peanuts avoids them every day. Search text and the day do not — a
+   search is a question about this visit, and the day has to be today's by
+   default or the page opens on a stale menu. Nor does whether Diet & sort is
+   open: the filter bar is sticky, and open it takes most of a phone screen
+   on every visit (the toggle's count and the Hiding line still show what's on). */
+const FILTER_STORE = "dining-menu-filters-v1";
+const OPEN_HALLS_STORE = "dining-open-halls-v1";
+const SORT_KEYS = ["menu", "protein", "cal-asc", "cal-desc", "pcal"];
+
+function loadMenuPrefs() {
+  const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+  const strs = a => Array.isArray(a) ? a.filter(x => typeof x === "string") : [];
+  const f = read(FILTER_STORE) || {};
+  state.include = new Set(strs(f.include));
+  state.exclude = new Set(strs(f.exclude));
+  state.sort = SORT_KEYS.includes(f.sort) ? f.sort : "menu";
+  state.showMore = false;
+  state.openHalls = new Set(strs(read(OPEN_HALLS_STORE)));
+}
+function saveMenuFilters() {
+  try {
+    localStorage.setItem(FILTER_STORE, JSON.stringify({
+      include:[...state.include], exclude:[...state.exclude],
+      sort:state.sort,
+    }));
+  } catch (e) {}
+}
+function saveOpenHalls() {
+  try { localStorage.setItem(OPEN_HALLS_STORE, JSON.stringify([...state.openHalls])); } catch (e) {}
+}
 
 // Tags that read as "I want this" rather than "this contains an allergen".
 const POSITIVE = new Set(["Vegetarian","Vegan","Halal","Kosher","Features Local Ingredient"]);
@@ -738,14 +1010,50 @@ function chip(text, pressed, onClick, extraClass) {
   return b;
 }
 
+// toast(msg) for a confirmation; toast(msg, { label, onClick }) adds one
+// action button (Undo). An action toast stays up longer — 1.9s is enough to
+// read "Removed." but not to decide to take it back — and holds while the
+// pointer or keyboard focus is on it, so it can't vanish under a reach for it.
 let toastTimer = null;
-function toast(msg) {
+function hideToast() {
   const t = $("toast");
-  t.textContent = msg;
+  // Moving focus off a button that is about to go invisible, rather than
+  // stranding it on nothing.
+  if (t.contains(document.activeElement)) document.activeElement.blur();
+  t.classList.remove("show");
+}
+function toast(msg, action) {
+  const t = $("toast");
+  t.textContent = "";
+  const text = document.createElement("span");
+  text.textContent = msg;
+  t.appendChild(text);
+  t.classList.toggle("has-action", !!action);
+  if (action) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "toast-act";
+    b.textContent = action.label;
+    b.addEventListener("click", () => { clearTimeout(toastTimer); hideToast(); action.onClick(); });
+    t.appendChild(b);
+  }
   t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+  toastTimer = setTimeout(hideToast, action ? 6000 : 1900);
 }
+(() => {
+  const t = $("toast");
+  const hold = () => { if (t.classList.contains("has-action")) clearTimeout(toastTimer); };
+  const resume = () => {
+    if (!t.classList.contains("has-action") || !t.classList.contains("show")) return;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 2500);
+  };
+  t.addEventListener("mouseenter", hold);
+  t.addEventListener("focusin", hold);
+  t.addEventListener("mouseleave", resume);
+  t.addEventListener("focusout", resume);
+})();
 
 /* ── the log ─────────────────────────────────────────────────────────────
    One key in localStorage. Entries are flat and self-contained: a logged
@@ -909,6 +1217,17 @@ function renderFilters() {
 
   const active = extras + (state.q ? 1 : 0) + (state.openNow ? 1 : 0) + (state.meal ? 1 : 0);
   $("fclear").hidden = !active;
+
+  // Hidden allergens, in the published tag order, then any remembered one
+  // today's menus don't carry (it is still in effect, so it is still listed).
+  const hidden = allergens.filter(t => state.exclude.has(t))
+    .concat([...state.exclude].filter(t => !allergens.includes(t)));
+  $("hiding").hidden = !hidden.length;
+  $("hiding").innerHTML = hidden.length ? `<b>Hiding:</b> ${esc(hidden.join(", "))}` : "";
+
+  // Every path that changes a filter ends in a render, so saving here keeps
+  // storage in step without a save call beside each chip.
+  saveMenuFilters();
 }
 
 $("fmore-btn").addEventListener("click", () => { state.showMore = !state.showMore; render(); });
@@ -970,8 +1289,6 @@ function render() {
   renderFilters();
 
   const halls = $("halls");
-  const openHalls = new Set(
-    [...halls.querySelectorAll('.hall[data-open="true"]')].map(el => el.dataset.hall));
   halls.innerHTML = "";
 
   let shownItems = 0, shownHalls = 0;
@@ -1022,10 +1339,12 @@ function render() {
     el.className = "hall";
     el.dataset.hall = hall.name;
     el.style.setProperty("--hall", `var(--h${hallHue(hall)})`);
-    // Default: expand everything when a filter is narrowing results, otherwise
-    // keep whatever the reader had open.
-    const filtering = state.q || state.include.size || state.exclude.size;
-    el.dataset.open = (filtering || openHalls.has(hall.name)) ? "true" : "false";
+    // Default: expand everything when a search or "Only show" is narrowing
+    // results, otherwise keep whatever the reader had open. Hidden allergens
+    // don't count: they are remembered between visits, so counting them would
+    // throw every hall open on every visit for anyone who sets one.
+    const filtering = state.q || state.include.size;
+    el.dataset.open = (filtering || state.openHalls.has(hall.name)) ? "true" : "false";
 
     const today = hallHoursLine(hall, state.date);
     el.innerHTML =
@@ -1078,6 +1397,10 @@ function render() {
       const now = el.dataset.open !== "true";
       el.dataset.open = String(now);
       head.setAttribute("aria-expanded", String(now));
+      // Only a reader's own click is remembered, not a search forcing a hall
+      // open, so clearing the search folds those back to how they were.
+      now ? state.openHalls.add(hall.name) : state.openHalls.delete(hall.name);
+      saveOpenHalls();
     };
     head.addEventListener("click", toggle);
     head.addEventListener("keydown", e => {
@@ -1607,22 +1930,95 @@ const SCHED_DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 // matches to — used only as a fallback when no class is in session.
 const CAMPUS_LAT = 36.1447, CAMPUS_LON = -86.8027;
 
+const WEEKDAYS = SCHED_DAYS.slice(0, 5);
+// Form conveniences, kept apart from the class list so a bad prefs blob can
+// never touch anyone's actual schedule.
+const SCHED_PREFS = "dining-schedule-prefs-v1";
+// Length presets for the duration chips. Generic class lengths, not anything
+// read off a Vanderbilt timetable — "Custom" (type the end time) covers the rest.
+const SCHED_DURS = [50, 75, 110];
+
 let schedule = [];
-let schedDays = new Set(["Mon","Tue","Wed","Thu","Fri"]);
+// What the form starts from for the next class. A student entering a week of
+// classes types the same days and the same building over and over, so the
+// last-used ones carry forward instead of snapping back to Mon–Fri.
+let schedPrefs = { days: WEEKDAYS.slice(), building: "", dur: null };
+let schedDays = new Set(WEEKDAYS);
+let schedDur = null;     // minutes; null means "Custom", End typed by hand
+let editingId = null;    // id of the class the form is editing, or null when adding
+
+const newClassId = () =>
+  "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+// Saves from before ids existed are plain {building,start,end,days}. An id is
+// what lets a row be edited, or a removal undone, without trusting an array
+// index that sorting keeps moving. Odd fields are repaired, never dropped:
+// losing someone's class to one bad value is worse than showing it oddly.
+function normalizeClass(c) {
+  const out = { ...c };
+  out.building = String(out.building || "").trim();
+  out.days = Array.isArray(out.days) ? SCHED_DAYS.filter(d => out.days.includes(d)) : [];
+  if (typeof out.name === "string" && out.name.trim()) out.name = out.name.trim();
+  else delete out.name;
+  return out;
+}
 
 function loadSchedule() {
   try {
     const raw = localStorage.getItem(SCHED_STORE);
     const parsed = raw ? JSON.parse(raw) : [];
-    schedule = Array.isArray(parsed) ? parsed : [];
+    const list = Array.isArray(parsed) ? parsed.filter(c => c && typeof c === "object") : [];
+    const seen = new Set();
+    let migrated = false;
+    schedule = list.map(c => {
+      const n = normalizeClass(c);
+      if (!n.id || seen.has(n.id)) { n.id = newClassId(); migrated = true; }
+      seen.add(n.id);
+      return n;
+    });
+    sortSchedule();
+    // Write the new ids straight back, so they stay the same across reloads.
+    if (migrated) saveSchedule();
   } catch (e) {
     console.warn("schedule unavailable:", e);
   }
+  try {
+    const p = JSON.parse(localStorage.getItem(SCHED_PREFS) || "null");
+    if (p && typeof p === "object") {
+      if (Array.isArray(p.days) && p.days.some(d => SCHED_DAYS.includes(d)))
+        schedPrefs.days = SCHED_DAYS.filter(d => p.days.includes(d));
+      if (typeof p.building === "string") schedPrefs.building = p.building;
+      if (SCHED_DURS.includes(p.dur)) schedPrefs.dur = p.dur;
+    }
+  } catch (e) {}
 }
 function saveSchedule() {
   try { localStorage.setItem(SCHED_STORE, JSON.stringify(schedule)); }
   catch (e) { toast("Couldn't save — storage is unavailable."); }
 }
+function savePrefs() {
+  try { localStorage.setItem(SCHED_PREFS, JSON.stringify(schedPrefs)); } catch (e) {}
+}
+
+// First weekday it meets, then start time: the order a week is read in.
+const firstDayIdx = c => {
+  const i = SCHED_DAYS.findIndex(d => c.days.includes(d));
+  return i < 0 ? 99 : i;
+};
+function sortSchedule() {
+  schedule.sort((a, b) =>
+    firstDayIdx(a) - firstDayIdx(b) ||
+    (hallMins(a.start) ?? 0) - (hallMins(b.start) ?? 0) ||
+    classLabel(a).localeCompare(classLabel(b)));
+}
+const classLabel = c => c.name || c.building;
+const classPhrase = c => (c.name ? `${c.name} at ${c.building}` : c.building);
+function daysText(days) {
+  if (!days.length) return "no days";
+  if (days.length === 5 && WEEKDAYS.every(d => days.includes(d))) return "Mon–Fri";
+  return days.join(" ");
+}
+const toHHMM = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const r = 6371, p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
@@ -1631,9 +2027,44 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   return 2 * r * Math.asin(Math.sqrt(a));
 }
 
+// Case- and space-insensitive, so "stevenson  center" and "StevensonCenter"
+// still find Stevenson Center's coordinates.
+const normBuilding = s => String(s || "").toLowerCase().replace(/\s+/g, "");
 function findBuilding(name) {
-  const norm = s => String(s || "").trim().toLowerCase();
-  return (state.data.buildings || []).find(b => norm(b.name) === norm(name));
+  const n = normBuilding(name);
+  if (!n || !state.data) return undefined;
+  return (state.data.buildings || []).find(b => normBuilding(b.name) === n);
+}
+
+// A calendar LOCATION is rarely just the building name ("Stevenson Center
+// 5326", "Featheringill 134"). Exact match first, then the longest list name
+// inside the location, then shared distinctive words — "hall", "center" and
+// friends don't count, or every Hall would match every other Hall. A tie that
+// can't be broken returns nothing: a wrong building is worse than none.
+const BUILDING_STOPWORDS = new Set(["hall","building","center","centre","room","the","and",
+  "school","college","house","rm","bldg","of","for","vanderbilt","university","nashville"]);
+function matchBuilding(loc) {
+  const list = (state.data && state.data.buildings) || [];
+  const n = normBuilding(loc);
+  if (!n) return null;
+  const exact = list.find(b => normBuilding(b.name) === n);
+  if (exact) return exact;
+  const inside = list.filter(b => n.includes(normBuilding(b.name)))
+    .sort((a, b) => b.name.length - a.name.length)[0];
+  if (inside) return inside;
+  const words = s => (String(s).toLowerCase().match(/[a-z]{3,}/g) || []).filter(w => !BUILDING_STOPWORDS.has(w));
+  const locWords = new Set(words(loc));
+  let best = null, bestScore = 0, tie = false;
+  for (const b of list) {
+    const bw = words(b.name);
+    if (!bw.length) continue;
+    const shared = bw.filter(w => locWords.has(w)).length;
+    if (!shared) continue;
+    const score = shared + shared / bw.length;
+    if (score > bestScore) { best = b; bestScore = score; tie = false; }
+    else if (score === bestScore) tie = true;
+  }
+  return tie ? null : best;
 }
 
 function fmtTime(hhmm) {
@@ -1646,162 +2077,1578 @@ function renderBuildingList() {
     .map(b => `<option value="${esc(b.name)}">`).join("");
 }
 
+// Day chips flip their own aria-pressed rather than rebuilding the row, so a
+// keyboard user's focus stays on the chip they just pressed.
 function renderDayChips() {
   const el = $("s-days");
   el.innerHTML = "";
   for (const d of SCHED_DAYS) {
-    el.appendChild(chip(d, schedDays.has(d), () => {
+    const b = chip(d, schedDays.has(d), () => {
       if (schedDays.has(d)) schedDays.delete(d); else schedDays.add(d);
-      renderDayChips();
-    }));
+      b.setAttribute("aria-pressed", String(schedDays.has(d)));
+    });
+    el.appendChild(b);
+  }
+}
+
+// Duration chips set End from Start. The native time inputs stay — they are
+// the accessible, locale-aware picker on every phone — the chips just save
+// the second trip into one. "Custom" means End is whatever was typed.
+function renderDurChips() {
+  const el = $("s-dur");
+  el.innerHTML = "";
+  for (const m of SCHED_DURS) {
+    const b = chip(`${m} min`, false, () => { schedDur = m; applyDuration(); syncDurChips(); });
+    b.dataset.dur = String(m);
+    el.appendChild(b);
+  }
+  const custom = chip("Custom", false, () => { schedDur = null; syncDurChips(); $("s-end").focus(); });
+  custom.dataset.dur = "";
+  el.appendChild(custom);
+  syncDurChips();
+}
+function syncDurChips() {
+  for (const b of $("s-dur").children) {
+    b.setAttribute("aria-pressed", String(b.dataset.dur === (schedDur == null ? "" : String(schedDur))));
+  }
+}
+function applyDuration() {
+  const s = hallMins($("s-start").value);
+  if (schedDur == null || s == null) return;
+  // A class can't run past midnight here (Nearby compares minutes within one
+  // day), so a late start clamps rather than wrapping to the morning.
+  $("s-end").value = toHHMM(Math.min(s + schedDur, 23 * 60 + 59));
+}
+$("s-start").addEventListener("input", applyDuration);
+$("s-start").addEventListener("change", applyDuration);
+// Typing an End by hand that happens to be a preset length lights that chip;
+// anything else is Custom, so a later Start change won't overwrite it.
+$("s-end").addEventListener("input", () => {
+  const s = hallMins($("s-start").value), e = hallMins($("s-end").value);
+  const d = s != null && e != null ? e - s : null;
+  schedDur = SCHED_DURS.includes(d) ? d : null;
+  syncDurChips();
+});
+
+// Said before Add, not after: an unknown building still saves, it just can't
+// anchor distances, and the reader should know that while still typing.
+function updateBuildingHint() {
+  const v = $("s-building").value.trim();
+  $("s-bhint").textContent = v && state.data && !findBuilding(v)
+    ? "Not in the building list — distances will be from campus center" : "";
+}
+$("s-building").addEventListener("input", updateBuildingHint);
+
+const finePointer = () => window.matchMedia && matchMedia("(pointer:fine)").matches;
+
+function resetSchedForm() {
+  editingId = null;
+  $("s-name").value = "";
+  $("s-start").value = "";
+  $("s-end").value = "";
+  $("s-building").value = schedPrefs.building;
+  schedDays = new Set(schedPrefs.days);
+  schedDur = schedPrefs.dur;
+  $("s-submit").textContent = "Add class";
+  $("s-cancel").hidden = true;
+  renderDayChips();
+  syncDurChips();
+  updateBuildingHint();
+  markEditingRow();
+}
+
+function editClass(id) {
+  const c = schedule.find(x => x.id === id);
+  if (!c) return;
+  editingId = id;
+  $("s-building").value = c.building;
+  $("s-name").value = c.name || "";
+  $("s-start").value = c.start;
+  $("s-end").value = c.end;
+  schedDays = new Set(c.days);
+  const d = hallMins(c.end) - hallMins(c.start);
+  schedDur = SCHED_DURS.includes(d) ? d : null;
+  $("s-submit").textContent = "Save changes";
+  $("s-cancel").hidden = false;
+  renderDayChips();
+  syncDurChips();
+  updateBuildingHint();
+  markEditingRow();
+  const still = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  $("schedform").scrollIntoView({ block:"nearest", behavior: still ? "auto" : "smooth" });
+  // Focusing a text field on a phone throws up the keyboard over the form the
+  // reader is about to look at, so only move focus where there's a real pointer.
+  if (finePointer()) $("s-building").focus({ preventScroll:true });
+}
+
+function markEditingRow() {
+  for (const row of $("sched-list").querySelectorAll("[data-row]")) {
+    row.classList.toggle("editing", row.dataset.row === editingId);
   }
 }
 
 function renderSchedList() {
+  renderWeekGrid();
   const el = $("sched-list");
   if (!schedule.length) {
     el.innerHTML = `<div class="empty" style="padding:16px 0">No classes added yet.</div>`;
     return;
   }
-  el.innerHTML = schedule.map((c, i) => `
-    <div class="frow" style="justify-content:space-between; padding:8px 0; border-top:1px solid var(--border)">
-      <span><b>${esc(c.building)}</b> · ${esc(c.days.join(", "))} · ${esc(fmtTime(c.start))}–${esc(fmtTime(c.end))}</span>
-      <button class="btn-ghost" type="button" data-i="${i}" data-del-class>Remove</button>
+  el.innerHTML = schedule.map(c => `
+    <div class="sched-row${c.id === editingId ? " editing" : ""}" data-row="${esc(c.id)}">
+      <button class="sched-item" type="button" data-edit-class="${esc(c.id)}">
+        <span class="vh">Edit </span><b>${esc(classLabel(c))}</b>${c.name ? ` <span class="where">· ${esc(c.building)}</span>` : ""}<br>
+        <span class="when">${esc(daysText(c.days))} · ${esc(fmtTime(c.start))}–${esc(fmtTime(c.end))}</span>
+      </button>
+      <button class="btn-ghost" type="button" data-del-class="${esc(c.id)}">Remove</button>
     </div>`).join("");
 }
 
-$("sched-list").addEventListener("click", e => {
-  const btn = e.target.closest("[data-del-class]");
-  if (!btn) return;
-  schedule.splice(Number(btn.dataset.i), 1);
+function removeClass(id) {
+  const idx = schedule.findIndex(x => x.id === id);
+  if (idx < 0) return;
+  const [gone] = schedule.splice(idx, 1);
+  if (editingId === id) resetSchedForm();
   saveSchedule();
-  renderSchedList();
   renderNearby();
-  toast("Removed.");
+  // The Remove button just vanished with its row; put focus on the row that
+  // took its place so a keyboard user isn't dropped back at the top of the page.
+  const rows = $("sched-list").querySelectorAll(".sched-item");
+  const next = rows[Math.min(idx, rows.length - 1)];
+  if (next && document.activeElement === document.body) next.focus();
+  toast(`Removed ${classLabel(gone)}.`, { label:"Undo", onClick: () => {
+    if (schedule.some(x => x.id === gone.id)) return;
+    schedule.push(gone);
+    sortSchedule();
+    saveSchedule();
+    renderNearby();
+    toast(`Restored ${classLabel(gone)}.`);
+    // The Undo button went with its toast; land on the class it brought back.
+    const row = [...$("sched-list").querySelectorAll(".sched-item")].find(b => b.dataset.editClass === gone.id);
+    if (row) row.focus();
+  }});
+}
+
+$("sched-list").addEventListener("click", e => {
+  const del = e.target.closest("[data-del-class]");
+  if (del) { removeClass(del.dataset.delClass); return; }
+  const ed = e.target.closest("[data-edit-class]");
+  if (ed) editClass(ed.dataset.editClass);
 });
+$("sched-week").addEventListener("click", e => {
+  const ed = e.target.closest("[data-edit-class]");
+  if (ed) editClass(ed.dataset.editClass);
+});
+$("s-cancel").addEventListener("click", resetSchedForm);
 
 $("schedform").addEventListener("submit", e => {
   e.preventDefault();
-  const building = $("s-building").value.trim();
+  const typed = $("s-building").value.trim();
+  const known = findBuilding(typed);
+  // Store the list's own spelling when it matched, so the dropdown, the
+  // Nearby copy and the distance lookup all agree on one name.
+  const building = known ? known.name : typed;
+  const name = $("s-name").value.trim();
   const start = $("s-start").value, end = $("s-end").value;
   if (!building || !start || !end || !schedDays.size || hallMins(start) >= hallMins(end)) {
     toast("Pick a building, at least one day, and a start time before the end time.");
     return;
   }
-  schedule.push({
-    building, start, end,
-    days: SCHED_DAYS.filter(d => schedDays.has(d)),
-  });
+  const fields = { building, start, end, days: SCHED_DAYS.filter(d => schedDays.has(d)) };
+  const wasEdit = editingId != null;
+  let saved;
+  const i = wasEdit ? schedule.findIndex(c => c.id === editingId) : -1;
+  if (i >= 0) {
+    saved = { ...schedule[i], ...fields };
+    schedule[i] = saved;
+  } else {
+    saved = { id: newClassId(), ...fields };
+    schedule.push(saved);
+  }
+  if (name) saved.name = name; else delete saved.name;
+
+  const len = hallMins(end) - hallMins(start);
+  schedPrefs = { days: fields.days, building, dur: SCHED_DURS.includes(len) ? len : null };
+  savePrefs();
+  sortSchedule();
   saveSchedule();
-  renderSchedList();
+  resetSchedForm();
   renderNearby();
-  e.target.reset();
-  toast(`Added ${building}.`);
+  toast(`${i >= 0 ? "Saved" : "Added"} ${classLabel(saved)}.`);
+  // Ready for the next class: building and days are already carried over, so
+  // the cursor goes where the next thing to type is.
+  if (finePointer()) $("s-start").focus();
 });
 
-// The class in session right now, or (failing that) the soonest one later
-// today — both are worth routing around, so "nearby" never just goes quiet
-// between classes.
-function currentClassBlock() {
-  const now = new Date();
-  const day = SCHED_DAYS[(now.getDay() + 6) % 7]; // JS getDay() is Sun-first
-  const mins = now.getHours() * 60 + now.getMinutes();
-  const today = schedule.filter(c => c.days.includes(day));
-  const active = today.find(c => mins >= hallMins(c.start) && mins < hallMins(c.end));
-  if (active) return { block: active, status: "in" };
-  const upcoming = today
-    .filter(c => hallMins(c.start) > mins)
-    .sort((a, b) => hallMins(a.start) - hallMins(b.start))[0];
-  return upcoming ? { block: upcoming, status: "next" } : null;
+/* ── week grid ─────────────────────────────────────────────────────────── */
+
+// Vertical scale. 0.7px a minute puts an hour at 42px: a 50-minute class is
+// tall enough for its name plus start time, and an 8-to-6 day stays under a
+// phone screen.
+const PX_PER_MIN = 0.7;
+// The hall palette, reused so blocks get a stable hue per building.
+function buildingHue(name) {
+  let h = 0;
+  for (const ch of String(name).toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return (h % 8) + 1;
+}
+const hourTick = m => { const h = Math.floor(m / 60) % 24; return (h % 12 || 12) + (h < 12 ? "a" : "p"); };
+
+// Classes that overlap on one day sit side by side instead of on top of each
+// other: each cluster of overlapping blocks is split into as many lanes as it
+// needs at its busiest.
+function laneLayout(items) {
+  const out = new Map();
+  let cluster = [], lanes = [], clusterEnd = -1;
+  const flush = () => {
+    for (const [c, lane] of cluster) out.set(c, { lane, n: lanes.length });
+    cluster = []; lanes = [];
+  };
+  for (const c of items) {
+    const s = hallMins(c.start), e = hallMins(c.end);
+    if (s >= clusterEnd) { flush(); clusterEnd = -1; }
+    let lane = lanes.findIndex(x => x <= s);
+    if (lane < 0) { lane = lanes.length; lanes.push(e); } else lanes[lane] = e;
+    cluster.push([c, lane]);
+    clusterEnd = Math.max(clusterEnd, e);
+  }
+  flush();
+  return out;
 }
 
-// Which published meal window contains right now, so "nearby" surfaces what's
-// actually being served this minute rather than the whole day's menu.
-function currentMeal() {
-  const mins = new Date().getHours() * 60 + new Date().getMinutes();
-  for (const [meal, win] of Object.entries(state.data.meal_windows || {})) {
-    if (mins >= hallMins(win[0]) && mins < hallMins(win[1])) return meal;
+function renderWeekGrid() {
+  const el = $("sched-week");
+  const timed = schedule.filter(c => {
+    const s = hallMins(c.start), e = hallMins(c.end);
+    return s != null && e != null && e > s && c.days.length;
+  });
+  if (!timed.length) { el.innerHTML = ""; return; }
+  // Weekend columns only earn their width when something is on them.
+  const days = WEEKDAYS.concat(["Sat","Sun"].filter(d => timed.some(c => c.days.includes(d))));
+  const lo = Math.floor(Math.min(...timed.map(c => hallMins(c.start))) / 60) * 60;
+  const hi = Math.ceil(Math.max(...timed.map(c => hallMins(c.end))) / 60) * 60;
+  const height = Math.round((hi - lo) * PX_PER_MIN);
+
+  let hours = "";
+  for (let m = lo; m < hi; m += 60) {
+    hours += `<span style="top:${Math.round((m - lo) * PX_PER_MIN)}px">${hourTick(m)}</span>`;
+  }
+  const cols = days.map(d => {
+    const items = timed.filter(c => c.days.includes(d))
+      .sort((a, b) => hallMins(a.start) - hallMins(b.start));
+    const lanes = laneLayout(items);
+    const blocks = items.map(c => {
+      const s = hallMins(c.start), e = hallMins(c.end);
+      const { lane, n } = lanes.get(c);
+      const top = Math.round((s - lo) * PX_PER_MIN);
+      const h = Math.max(Math.round((e - s) * PX_PER_MIN) - 1, 18);
+      const label = `Edit ${classPhrase(c)}, ${d} ${fmtTime(c.start)} to ${fmtTime(c.end)}`;
+      return `<button class="wk-blk${n > 1 ? " split" : ""}" type="button" data-edit-class="${esc(c.id)}"
+        aria-label="${esc(label)}" title="${esc(`${classPhrase(c)} · ${fmtTime(c.start)}–${fmtTime(c.end)}`)}"
+        style="top:${top}px; height:${h}px; left:calc(${(lane * 100) / n}% + 1px);
+               width:calc(${100 / n}% - 2px); --bh:var(--h${buildingHue(c.building)})">
+        <b>${esc(classLabel(c))}</b>${h >= 30 ? `<i>${esc(fmtTime(c.start))}</i>` : ""}</button>`;
+    }).join("");
+    return `<div class="wk-col" style="height:${height}px; --hr:${60 * PX_PER_MIN}px">${blocks}</div>`;
+  }).join("");
+
+  el.innerHTML = `<div class="wk" style="--cols:${days.length}" role="group" aria-label="Your week">
+    <div></div>${days.map(d => `<div class="wk-head">${d}</div>`).join("")}
+    <div class="wk-hours" style="height:${height}px" aria-hidden="true">${hours}</div>${cols}
+  </div>`;
+}
+
+/* ── .ics import ───────────────────────────────────────────────────────────
+   Read entirely in the browser: the file never leaves the page, same as the
+   rest of the schedule. Only weekly-repeating events become classes; every
+   event that doesn't is listed with the reason, never silently dropped. */
+
+const ICS_DAY = { SU:0, MO:1, TU:2, WE:3, TH:4, FR:5, SA:6 };   // JS getDay() numbering
+const jsDayName = n => SCHED_DAYS[(n + 6) % 7];
+
+// Unfolded property lines of each VEVENT, as { NAME: {value, params} }. Nested
+// components (VALARM) are skipped so an alarm's DESCRIPTION can't stand in for
+// the event's own fields; the first occurrence of a property wins.
+function parseIcsEvents(text) {
+  const lines = String(text).replace(/\r\n?/g, "\n").replace(/\n[ \t]/g, "").split("\n");
+  const events = [];
+  let cur = null, nested = 0;
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    const begin = line.match(/^BEGIN:(.+)$/i), end = line.match(/^END:(.+)$/i);
+    if (begin) {
+      if (/^VEVENT$/i.test(begin[1])) { cur = {}; nested = 0; }
+      else if (cur) nested++;
+      continue;
+    }
+    if (end) {
+      if (/^VEVENT$/i.test(end[1])) { if (cur) events.push(cur); cur = null; }
+      else if (cur && nested) nested--;
+      continue;
+    }
+    if (!cur || nested) continue;
+    const m = line.match(/^([A-Za-z0-9-]+)((?:;[^:;=]+=(?:"[^"]*"|[^:;"]*))*):(.*)$/);
+    if (!m) continue;
+    const key = m[1].toUpperCase();
+    if (key in cur) continue;
+    const params = {};
+    for (const p of m[2].matchAll(/;([^=;:]+)=("[^"]*"|[^;:]*)/g)) {
+      params[p[1].toUpperCase()] = p[2].replace(/^"|"$/g, "");
+    }
+    cur[key] = { value: m[3], params };
+  }
+  return events;
+}
+const icsText = v => String(v || "").replace(/\\n/gi, " ").replace(/\\([,;\\])/g, "$1").replace(/\s+/g, " ").trim();
+
+// A TZID is usually an IANA name ("America/Chicago"), sometimes a vendor
+// prefix around one ("/mozilla.org/20050126_1/America/Chicago"). Anything
+// Intl can't resolve (Outlook's "Central Standard Time") comes back null and
+// the time is read as local wall time — right for anyone importing their own
+// campus calendar on campus, and the preview says so.
+const tzCache = new Map();
+function tzFormatter(id) {
+  if (!id) return null;
+  if (tzCache.has(id)) return tzCache.get(id);
+  let fmt = null;
+  const tail = (id.match(/[A-Za-z_]+\/[A-Za-z_+-]+(?:\/[A-Za-z_+-]+)?$/) || [])[0];
+  for (const cand of [id, tail]) {
+    if (!cand) continue;
+    try {
+      fmt = new Intl.DateTimeFormat("en-US", { timeZone: cand, hourCycle: "h23",
+        year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      break;
+    } catch (e) {}
+  }
+  tzCache.set(id, fmt);
+  return fmt;
+}
+// How far the zone's wall clock is ahead of UTC at one instant, in ms.
+function tzOffsetMs(fmt, utcMs) {
+  const p = {};
+  for (const x of fmt.formatToParts(new Date(utcMs))) p[x.type] = x.value;
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - utcMs;
+}
+
+// DTSTART/DTEND/UNTIL -> { date (a real instant), srcDay (weekday in the
+// event's own zone, which is what RRULE BYDAY counts in) }.
+function icsDate(prop) {
+  if (!prop) return null;
+  const m = String(prop.value).trim().match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+  if (!m) return null;
+  const [y, mo, d] = [+m[1], +m[2] - 1, +m[3]];
+  const srcDay = new Date(Date.UTC(y, mo, d)).getUTCDay();
+  if (!m[4] || /^DATE$/i.test(prop.params.VALUE || "")) return { allDay: true, srcDay, date: new Date(y, mo, d) };
+  const [h, mi, s] = [+m[4], +m[5], +(m[6] || 0)];
+  if (m[7]) return { date: new Date(Date.UTC(y, mo, d, h, mi, s)), srcDay };
+  const fmt = tzFormatter(prop.params.TZID);
+  if (fmt) {
+    // Wall time in the zone -> instant. One correction pass covers the guess
+    // landing on the other side of a DST change.
+    const wall = Date.UTC(y, mo, d, h, mi, s);
+    let t = wall - tzOffsetMs(fmt, wall);
+    const again = wall - tzOffsetMs(fmt, t);
+    if (again !== t) t = again;
+    return { date: new Date(t), srcDay };
+  }
+  return { date: new Date(y, mo, d, h, mi, s), srcDay, floating: !!prop.params.TZID, tz: prop.params.TZID };
+}
+function icsDurationMs(v) {
+  const m = String(v || "").trim().match(/^P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/);
+  if (!m) return null;
+  const [w, d, h, mi, s] = m.slice(1).map(x => +(x || 0));
+  return ((((w * 7 + d) * 24 + h) * 60 + mi) * 60 + s) * 1000;
+}
+
+function eventToClass(ev) {
+  const summary = icsText(ev.SUMMARY && ev.SUMMARY.value);
+  const skip = why => ({ skip: true, summary, why });
+  if (/^CANCELLED$/i.test((ev.STATUS && ev.STATUS.value) || "")) return skip("cancelled");
+  if (ev["RECURRENCE-ID"]) return skip("a one-off change to a repeating event");
+  const start = icsDate(ev.DTSTART);
+  if (!start) return skip("no start time it could read");
+  if (start.allDay) return skip("all-day event, no class time");
+  let endDate = null;
+  const end = icsDate(ev.DTEND);
+  if (end && !end.allDay) endDate = end.date;
+  else if (ev.DURATION) {
+    const ms = icsDurationMs(ev.DURATION.value);
+    if (ms) endDate = new Date(start.date.getTime() + ms);
+  }
+  if (!endDate) return skip("no end time it could read");
+
+  const rule = {};
+  for (const part of String((ev.RRULE && ev.RRULE.value) || "").split(";")) {
+    const [k, v] = part.split("=");
+    if (k && v) rule[k.toUpperCase()] = v;
+  }
+  if (!ev.RRULE) return skip("doesn't repeat weekly");
+  if ((rule.FREQ || "").toUpperCase() !== "WEEKLY") return skip(`repeats ${String(rule.FREQ || "irregularly").toLowerCase()}, not weekly`);
+
+  const sMin = start.date.getHours() * 60 + start.date.getMinutes();
+  const eMin = endDate.getHours() * 60 + endDate.getMinutes();
+  const sameDay = start.date.toDateString() === endDate.toDateString();
+  if (!sameDay || eMin <= sMin) return skip("runs past midnight");
+
+  // BYDAY counts weekdays in the event's own zone. If converting to local
+  // time moved the start across midnight, every listed day moves with it.
+  const shift = (start.date.getDay() - start.srcDay + 7) % 7;
+  const src = rule.BYDAY
+    ? rule.BYDAY.split(",").map(x => ICS_DAY[x.trim().slice(-2).toUpperCase()]).filter(n => n != null)
+    : [start.srcDay];
+  if (!src.length) return skip("no weekdays it could read");
+  const daySet = new Set(src.map(n => jsDayName((n + shift) % 7)));
+  const days = SCHED_DAYS.filter(d => daySet.has(d));
+
+  const loc = icsText(ev.LOCATION && ev.LOCATION.value);
+  if (!loc) return skip("no location, so no building to measure from");
+  const hit = matchBuilding(loc);
+  const cls = { building: hit ? hit.name : loc.slice(0, 80), start: toHHMM(sMin), end: toHHMM(eMin), days };
+  if (summary) cls.name = summary.slice(0, 60);
+
+  const notes = [];
+  let checked = true;
+  if (!hit) notes.push("not in the building list — distances from campus center");
+  else if (normBuilding(hit.name) !== normBuilding(loc)) notes.push(`matched from “${loc}”`);
+  if (start.floating) notes.push(`time zone “${start.tz}” not recognized, read as local time`);
+  const until = rule.UNTIL ? icsDate({ value: rule.UNTIL, params: {} }) : null;
+  if (until && until.date.getTime() < Date.now()) {
+    notes.push(`ended ${until.date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`);
+    checked = false;
+  }
+  const dupe = schedule.some(c => normBuilding(c.building) === normBuilding(cls.building) &&
+    c.start === cls.start && c.end === cls.end && c.days.join() === cls.days.join());
+  if (dupe) { notes.push("already in your schedule"); checked = false; }
+  return { cls, notes, checked };
+}
+
+let icsPending = null;
+
+function renderIcsPreview(fileName, events) {
+  const box = $("ics-preview");
+  const results = events.map(eventToClass);
+  const ok = results.filter(r => !r.skip), skipped = results.filter(r => r.skip);
+  icsPending = ok;
+  const head = !events.length
+    ? `No events found in ${esc(fileName)}.`
+    : ok.length
+      ? `Found ${ok.length} weekly ${ok.length === 1 ? "class" : "classes"} in ${esc(fileName)}. Pick which to add.`
+      : `Nothing in ${esc(fileName)} repeats weekly, so there's nothing to add.`;
+  box.innerHTML = `<div class="ics-box">
+    <p class="sub">${head}</p>
+    ${ok.map((r, i) => `<label class="ics-row">
+      <input type="checkbox" data-ics="${i}"${r.checked ? " checked" : ""} />
+      <span><b>${esc(classLabel(r.cls))}</b>${r.cls.name ? ` · ${esc(r.cls.building)}` : ""} ·
+        ${esc(daysText(r.cls.days))} · ${esc(fmtTime(r.cls.start))}–${esc(fmtTime(r.cls.end))}
+        ${r.notes.length ? `<br><span class="warn">${esc(r.notes.join("; "))}</span>` : ""}</span>
+    </label>`).join("")}
+    ${skipped.length ? `<p class="sub" style="margin-top:10px">Skipped ${skipped.length}:</p>
+      <ul class="ics-skip">${skipped.map(r =>
+        `<li>${esc(r.summary || "Untitled event")} <span class="why">— ${esc(r.why)}</span></li>`).join("")}</ul>` : ""}
+    <div class="srow" style="margin-top:8px">
+      ${ok.length ? `<button class="btn-ghost" type="button" id="ics-add">Add selected</button>` : ""}
+      <button class="btn-ghost" type="button" id="ics-cancel">${ok.length ? "Cancel" : "Close"}</button>
+    </div>
+  </div>`;
+  box.hidden = false;
+  box.scrollIntoView({ block: "nearest" });
+}
+function closeIcsPreview() {
+  icsPending = null;
+  $("ics-preview").hidden = true;
+  $("ics-preview").innerHTML = "";
+}
+
+$("s-ics").addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";            // so picking the same file again still fires
+  if (!f) return;
+  if (f.size > 5 * 1024 * 1024) { toast("That file is too big to be a class calendar."); return; }
+  let text;
+  try { text = await f.text(); } catch (err) { toast("Couldn't read that file."); return; }
+  renderIcsPreview(f.name, parseIcsEvents(text));
+});
+
+$("ics-preview").addEventListener("click", e => {
+  if (e.target.closest("#ics-cancel")) { closeIcsPreview(); return; }
+  if (!e.target.closest("#ics-add") || !icsPending) return;
+  const picked = [...$("ics-preview").querySelectorAll("[data-ics]")]
+    .filter(cb => cb.checked).map(cb => icsPending[Number(cb.dataset.ics)]).filter(Boolean);
+  if (!picked.length) { toast("Tick at least one class to add."); return; }
+  const added = picked.map(r => ({ id: newClassId(), ...r.cls }));
+  schedule.push(...added);
+  sortSchedule();
+  saveSchedule();
+  closeIcsPreview();
+  renderNearby();
+  const ids = new Set(added.map(c => c.id));
+  toast(`Added ${added.length} ${added.length === 1 ? "class" : "classes"}.`, { label: "Undo", onClick: () => {
+    schedule = schedule.filter(c => !ids.has(c.id));
+    saveSchedule();
+    renderNearby();
+    toast("Import undone.");
+  }});
+});
+
+/* ── right now ─────────────────────────────────────────────────────────────
+   Thinks in gaps, not classes. Between classes the useful question is "how
+   long have I got, and what can I reach and actually eat in it", so the panel
+   hangs off one free window: now until the next class, or — mid-class — the
+   first free stretch after it. */
+
+// Walking pace. Straight-line distance undercounts a campus walk (paths go
+// round buildings and lawns), so it's stretched by a detour factor, then
+// turned into minutes at an ordinary 5 km/h. Every walk time on the page
+// comes from walkMins, so two numbers for the same walk can't disagree.
+const WALK_DETOUR = 1.3, WALK_KMH = 5;
+function walkMins(km) {
+  return Math.max(1, Math.round(km * WALK_DETOUR / WALK_KMH * 60));
+}
+const walkBetween = (a, b) => walkMins(haversineKm(a.lat, a.lon, b.lat, b.lon));
+const CAMPUS = { name: "campus center", lat: CAMPUS_LAT, lon: CAMPUS_LON };
+// Shortest sit-down worth sending someone to a hall for.
+const EAT_MIN = 20;
+// Below this much eating time, a suggested hall says what's cutting it short.
+const EAT_TIGHT = 40;
+const END_OF_DAY = 24 * 60 - 1;
+const RIGHT_NOW_MAX = 5;
+const nowMins = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+
+// One day's classes with their times parsed once, earliest first. A class
+// with an unreadable time can't bound a window, so it's left out here (it
+// still shows, and can be fixed, in the schedule list).
+function classesOn(day) {
+  return schedule.filter(c => c.days.includes(day))
+    .map(c => ({ c, s: hallMins(c.start), e: hallMins(c.end) }))
+    .filter(x => x.s != null && x.e != null && x.e > x.s)
+    .sort((a, b) => a.s - b.s || a.e - b.e);
+}
+
+// Where today's free window sits relative to `at`, and the classes either
+// side of it (the route is from the one before to the one after).
+function dayPlan(at, day) {
+  const today = classesOn(day);
+  const current = today.filter(x => x.s <= at && at < x.e).sort((a, b) => b.e - a.e)[0] || null;
+  if (current) {
+    // Back-to-back and overlapping classes are one busy stretch, and so are
+    // classes split by a gap too short to eat in — freeWindows drops those
+    // gaps, so stopping the chain at one would skip the class after it.
+    // Sorted by start, a single pass is enough to follow the chain to its end.
+    let busyEnd = current.e;
+    for (const x of today) if (x.s < busyEnd + FREE_MIN_LEN && x.e > busyEnd) busyEnd = x.e;
+    // The last class in the stretch is where you walk out from.
+    const last = today.filter(x => x.e <= busyEnd).sort((a, b) => b.e - a.e)[0] || current;
+    let win = freeWindows(schedule, day).find(w => w.start >= busyEnd) || null;
+    // freeWindows stops at 10pm; after the last class of the day the rest of
+    // the evening is free whatever that cut-off says.
+    if (!win && !today.some(x => x.s >= busyEnd)) win = { start: busyEnd, end: END_OF_DAY };
+    // With no window, the following class is still passed on so a hall
+    // suggestion gets a leave-by time instead of an unbounded evening.
+    const next = today.find(x => x.s >= (win ? win.end : busyEnd)) || null;
+    return { today, current, busyEnd, win, prev: last, next };
+  }
+  const prev = today.filter(x => x.e <= at).sort((a, b) => b.e - a.e)[0] || null;
+  const next = today.find(x => x.s > at) || null;
+  return { today, current: null, win: { start: at, end: next ? next.s : END_OF_DAY }, prev, next };
+}
+
+// The first class on a later day, for "No more classes today — next: …".
+function nextClassLater() {
+  const base = new Date();
+  for (let i = 1; i <= 7; i++) {
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+    const name = SCHED_DAYS[(d.getDay() + 6) % 7];   // JS getDay() is Sun-first
+    const first = classesOn(name)[0];
+    if (first) return { day: name, x: first };
   }
   return null;
 }
 
-// The highest-protein items on offer right now at one hall, for a quick "is
-// it worth the walk" glance rather than a full menu browse.
-function topItemsFor(hallName, meal, iso, n) {
+const whereLabel = x => (x.c.name ? `${x.c.building} · ${x.c.name}` : x.c.building);
+
+function windowText(plan) {
+  if (!schedule.length) {
+    return "No classes saved — add your schedule below and this plans around the gaps between them.";
+  }
+  if (plan.current) {
+    // Name the class you'll walk out of too, when the stretch runs past this one.
+    const where = plan.prev && plan.prev !== plan.current
+      ? `${whereLabel(plan.current)}, then ${whereLabel(plan.prev)}`
+      : whereLabel(plan.current);
+    const lead = `In class until ${clockLabel(plan.busyEnd)} (${where})`;
+    if (!plan.win) return `${lead} — no free stretch after it today.`;
+    return plan.next
+      ? `${lead}, then free ${spanLabel(plan.win.start, plan.win.end)}.`
+      : `${lead}, then free for the rest of the day.`;
+  }
+  if (plan.next) return `Free until ${clockLabel(plan.next.s)} (${whereLabel(plan.next)}).`;
+  const lead = plan.today.length ? "No more classes today" : "No class today";
+  const later = nextClassLater();
+  return later
+    ? `${lead} — next: ${later.day} ${clockLabel(later.x.s)}, ${classPhrase(later.x.c)}.`
+    : `${lead}.`;
+}
+
+// Walks start from the class you're in or just left, and — when another
+// class follows the window — add the walk on to it, so a hall on the way
+// beats one that's close now but sends you back across campus.
+function routeFor(plan) {
+  // In class, prev is the last class of the busy stretch (dayPlan), which is
+  // where you'll actually be when the window opens.
+  const fromX = plan.prev || plan.current, toX = plan.next;
+  const fromB = fromX ? findBuilding(fromX.c.building) : null;
+  const toB = toX ? findBuilding(toX.c.building) : null;
+  const missing = [fromX && !fromB ? fromX.c.building : null, toX && !toB ? toX.c.building : null]
+    .filter(Boolean);
+  let note;
+  if (fromB && toB) note = `Ranked by the walk from ${fromB.name} plus the walk on to ${toB.name}.`;
+  else if (fromB) note = `Walks are from ${fromB.name}.`;
+  else if (toB) note = `Ranked by the walk from campus center plus the walk on to ${toB.name}.`;
+  else note = "Walks are from campus center.";
+  if (missing.length) {
+    note += ` ${[...new Set(missing)].join(" and ")} ${missing.length > 1 ? "aren't" : "isn't"} in the building list yet, so ${missing.length > 1 ? "they're" : "it's"} left out of the route.`;
+  }
+  return { from: fromB || CAMPUS, to: toB, next: toX, note };
+}
+
+// The published range a hall is open in at minute `t` today: {close} when
+// open, null when shut. No published hours at all falls back to the scrape's
+// own open pill with no closing time, same as the Menus tab does.
+function hallOpenAt(hall, t) {
+  const ranges = hallRanges(hall, todayKey());
+  if (ranges === null) return hallOpenState(hall).open ? { close: null } : null;
+  const r = ranges.find(([o, c]) => t >= o && t < c);
+  return r ? { close: r[1] } : null;
+}
+
+// Can you get there, eat, and (if a class follows) still make it? `t0` is
+// when the window opens: now when free, the end of class when in one —
+// suggesting a hall that's open now but shut by the time class lets out
+// would be the one answer worse than none.
+function evaluateHall(hall, t0, route) {
+  const open = hallOpenAt(hall, t0);
+  const walkTo = walkBetween(route.from, hall);
+  const walkOn = route.to ? walkBetween(hall, route.to) : 0;
+  const r = { hall, open, walkTo, walkOn, cost: walkTo + walkOn, eat: 0, ok: false, why: "" };
+  if (!open) return r;
+  const arrive = t0 + walkTo;
+  // Leave-by for the next class, whether or not its building is known.
+  const classBound = route.next ? route.next.s - walkOn : Infinity;
+  const close = open.close == null ? Infinity : open.close;
+  const deadline = Math.min(close, classBound);
+  r.eat = deadline === Infinity ? Infinity : deadline - arrive;
+  r.ok = r.eat >= EAT_MIN;
+  if (r.eat < EAT_TIGHT) {
+    const mins = `about ${Math.max(0, r.eat)} min to eat`;
+    if (close <= classBound) {
+      r.why = route.next
+        ? `${mins} · closes ${clockLabel(close)} — ${route.next.s - close} min before your class`
+        : `${mins} · closes ${clockLabel(close)}`;
+    } else {
+      r.why = `${mins} · leave by ${clockLabel(classBound)} for ${classLabel(route.next.c)}`;
+    }
+  }
+  return r;
+}
+
+// Which published meal window contains minute `at` (default: now), so the
+// panel surfaces what's being served then rather than the whole day's menu.
+function currentMeal(at = nowMins()) {
+  for (const [meal, win] of Object.entries(state.data.meal_windows || {})) {
+    if (at >= hallMins(win[0]) && at < hallMins(win[1])) return meal;
+  }
+  return null;
+}
+
+/* Top items. Three ways to ask "is it worth the walk", from the same macros
+   and tags the Menus tab uses. "Fewest calories" only counts items with real
+   protein in them: ranked straight, the winners were sauces, dressings and
+   juice, which answer nothing. */
+const NOW_PICK_STORE = "dining-nearby-pick-v1";
+const NOW_PICKS = [["protein", "Most protein"], ["light", "Fewest calories"], ["veg", "Vegetarian"]];
+const LIGHT_MIN_PROTEIN = 10;
+let nowPick = "protein";
+// Also run by applyStored, so a restore (or its Undo) takes effect at once.
+function loadNowPick() {
+  nowPick = "protein";
+  try {
+    const p = localStorage.getItem(NOW_PICK_STORE);
+    if (NOW_PICKS.some(([k]) => k === p)) nowPick = p;
+  } catch (e) {}
+}
+loadNowPick();
+
+function topItemsFor(hallName, meal, iso, n, pick = "protein") {
   if (!meal) return [];
   const allDay = new Set(state.data.all_day_meals || []);
-  const rows = [];
+  const rows = [], seen = new Set();
   for (const m of state.data.menus) {
     if (m.hall !== hallName || m.date !== iso) continue;
     if (m.meal !== meal && !allDay.has(m.meal)) continue;
     for (const c of m.categories) for (const it of c.items) {
       const macros = macrosFor(it);
-      if (macros && macros.protein != null) rows.push({ item: it, macros });
+      if (!macros || macros.protein == null) continue;
+      if (pick === "veg" && !(it.tags || []).some(t => t === "Vegetarian" || t === "Vegan")) continue;
+      if (pick === "light" && (macros.protein < LIGHT_MIN_PROTEIN || macros.calories == null)) continue;
+      // The same dish on two stations is one suggestion, not two.
+      const k = nkey(it.name, it.serving_size);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      rows.push({ item: it, macros });
     }
   }
-  rows.sort((a, b) => (b.macros.protein || 0) - (a.macros.protein || 0));
+  if (pick === "light") rows.sort((a, b) => a.macros.calories - b.macros.calories);
+  else rows.sort((a, b) => (b.macros.protein || 0) - (a.macros.protein || 0));
   return rows.slice(0, n);
 }
 
-function renderNearby() {
-  if (!state.data) return;
-  renderBuildingList();
-  renderDayChips();
-  renderSchedList();
-
-  const picked = currentClassBlock();
-  const anchorBuilding = picked ? findBuilding(picked.block.building) : null;
-  const originLat = anchorBuilding ? anchorBuilding.lat : CAMPUS_LAT;
-  const originLon = anchorBuilding ? anchorBuilding.lon : CAMPUS_LON;
-
-  if (!picked) {
-    $("nearby-sub").textContent = schedule.length
-      ? "No class scheduled right now — here's what's closest to campus and open."
-      : "Add your schedule below, and this fills in with what's closest to your next class.";
-  } else if (!anchorBuilding) {
-    $("nearby-sub").textContent =
-      `${picked.status === "in" ? "In class at" : "Next class at"} ${picked.block.building} — ` +
-      `that building's location isn't in this site's list yet, so distances below are from campus center instead.`;
-  } else {
-    $("nearby-sub").textContent =
-      `${picked.status === "in" ? "In class at" : "Next class at"} ${picked.block.building}, ` +
-      `${picked.status === "in" ? "until" : "starts"} ${fmtTime(picked.status === "in" ? picked.block.end : picked.block.start)}.`;
+function itemsLine(hallName, meal) {
+  if (!hasMenuOn(hallName, todayKey())) return "no menu posted for today";
+  if (!meal) return "no meal being served then";
+  const items = topItemsFor(hallName, meal, todayKey(), 2, nowPick);
+  if (!items.length) {
+    return nowPick === "veg" ? "no vegetarian items with macros at this meal"
+      : nowPick === "light" ? `nothing with ${LIGHT_MIN_PROTEIN}g+ protein and macros at this meal`
+      : "no macro data for this meal yet";
   }
+  return items.map(x => nowPick === "light"
+    ? `${esc(x.item.name)} — ${round(x.macros.calories)} cal, ${round(x.macros.protein)}g protein`
+    : `${esc(x.item.name)} — ${round(x.macros.protein)}g protein, ${round(x.macros.calories)} cal`).join(" · ");
+}
 
-  const meal = currentMeal();
-  const halls = (state.data.halls || []).filter(h => h.lat != null && h.lon != null);
-  const ranked = halls.map(h => ({
-    hall: h,
-    dist: haversineKm(originLat, originLon, h.lat, h.lon),
-    open: hallOpenState(h),
-  }));
-  const openOnes = ranked.filter(r => r.open.open);
-  const list = (openOnes.length ? openOnes : ranked)
-    .sort((a, b) => a.dist - b.dist)
-    .slice(0, 6);
+function renderNowPick() {
+  const el = $("nearby-pick");
+  if (el.children.length !== NOW_PICKS.length) {
+    el.innerHTML = "";
+    for (const [key, label] of NOW_PICKS) {
+      const b = chip(label, false, () => {
+        nowPick = key;
+        try { localStorage.setItem(NOW_PICK_STORE, key); } catch (e) {}
+        renderNowPick();
+        renderRightNow();
+      });
+      b.dataset.pick = key;
+      el.appendChild(b);
+    }
+  }
+  // Pressed state flips in place, so focus stays on the chip just pressed.
+  for (const b of el.children) b.setAttribute("aria-pressed", String(b.dataset.pick === nowPick));
+}
+
+// Friends free during your window: freeTogether's overlap, clipped to it.
+// Nobody's walk is added — the point is only that you could eat together.
+function friendsInWindow(win, day) {
+  const out = [];
+  for (const f of friends) {
+    const hit = freeTogether(schedule, f.classes, day)
+      .map(w => ({ start: Math.max(w.start, win.start), end: Math.min(w.end, win.end) }))
+      .find(w => w.end - w.start >= FREE_MIN_LEN);
+    if (hit) out.push({ name: f.name, ...hit });
+  }
+  return out;
+}
+const friendText = (f, t0) => f.start <= t0
+  ? `${f.name} is free too until ${clockLabel(f.end)}`
+  : `${f.name} is free ${spanLabel(f.start, f.end)}`;
+
+function hallRowHTML(r, meal, meet) {
+  const walk = r.walkOn
+    ? `${r.walkTo} min walk · ${r.walkOn} on to class`
+    : `${r.walkTo} min walk`;
+  const openText = !r.open ? hallOpenState(r.hall).text
+    : r.open.close == null ? "Open · hours not published"
+    : `Open until ${clockLabel(r.open.close)}`;
+  return `<button class="now-hall" type="button" data-now-hall="${esc(r.hall.name)}"
+      aria-label="${esc(`${hallShort(r.hall.name)}, ${openText}, ${walk}. Show menu`)}">
+    <span class="nh-top"><b>${esc(hallShort(r.hall.name))}</b><span class="nh-walk">${esc(walk)}</span></span>
+    <span class="nh-open${r.open ? "" : " shut"}">${esc(openText)}${r.why ? ` · <span class="nh-tight">${esc(r.why)}</span>` : ""}</span>
+    <span class="nh-items">${itemsLine(r.hall.name, meal)}</span>
+    ${meet ? `<span class="nh-meet">${esc(meet)}</span>` : ""}
+  </button>`;
+}
+
+// The Right now panel alone. Kept apart from renderNearby so the minute
+// clock can redraw it without rebuilding the schedule form under someone
+// who's typing in it.
+function renderRightNow() {
+  if (!state.data) return;
+  const day = todayName(), at = nowMins();
+  const plan = dayPlan(at, day);
+  const route = routeFor(plan);
+  const t0 = plan.win ? plan.win.start : (plan.busyEnd != null ? plan.busyEnd : at);
+  const meal = currentMeal(t0);
+  // Remembered for the tap-through, so the Menus tab opens on the meal the
+  // panel was showing items from.
+  $("nearby-list").dataset.meal = meal || "";
+
+  $("nearby-sub").textContent = `${windowText(plan)} ${route.note}`;
+
+  const buddies = plan.win ? friendsInWindow(plan.win, day) : [];
+  $("nearby-friends").hidden = !buddies.length;
+  $("nearby-friends").textContent = buddies.slice(0, 3).map(f => friendText(f, t0)).join(" · ") +
+    (buddies.length > 3 ? ` · +${buddies.length - 3} more` : "");
 
   const el = $("nearby-list");
-  if (!list.length) {
+  const focused = el.contains(document.activeElement) ? document.activeElement.dataset.nowHall : null;
+  const halls = (state.data.halls || []).filter(h => h.lat != null && h.lon != null);
+  if (!halls.length) {
     el.innerHTML = `<div class="empty" style="padding:16px 0">` +
       `No dining hall locations yet — they're matched from OpenStreetMap on each scrape, check back after the next run.</div>`;
     return;
   }
-  el.innerHTML = (openOnes.length ? "" : `<p class="sub">Nothing nearby is open right now — closest places are below.</p>`) +
-    list.map(r => {
-      const items = meal ? topItemsFor(r.hall.name, meal, todayKey(), 2) : [];
-      const walk = `${Math.max(1, Math.round(r.dist * 12))} min walk`;
-      const macroLine = items.length
-        ? items.map(x => `${esc(x.item.name)} — ${round(x.macros.protein)}g protein, ${round(x.macros.calories)} cal`).join(" · ")
-        : (meal ? "no macro data for the current menu yet" : "no meal being served right now");
-      return `<div style="padding:10px 0; border-top:1px solid var(--border)">
-        <div class="frow" style="justify-content:space-between">
-          <b>${esc(hallShort(r.hall.name))}</b>
-          <span style="color:${r.open.open ? "var(--veg)" : "var(--faint)"}">${esc(r.open.text)} · ${esc(walk)}</span>
-        </div>
-        <p class="sub" style="margin:4px 0 0">${macroLine}</p>
-      </div>`;
-    }).join("");
+  // A place with a posted menu beats a slightly closer one without: Rand
+  // Munchie is open but publishes nothing, and topping the list with "no menu
+  // posted" answered the question with a shrug.
+  const iso = todayKey();
+  const rated = halls.map(h => ({ ...evaluateHall(h, t0, route), menu: hasMenuOn(h.name, iso) }))
+    .sort((a, b) => (b.menu - a.menu) || (a.cost - b.cost));
+  const good = rated.filter(r => r.ok).slice(0, RIGHT_NOW_MAX);
+  const meet = buddies.length
+    ? (buddies.length === 1
+        ? `Meet ${buddies[0].name} here — you're both free ${buddies[0].start <= t0 ? `until ${clockLabel(buddies[0].end)}` : spanLabel(buddies[0].start, buddies[0].end)}.`
+        : `Meet ${buddies.slice(0, 3).map(f => f.name).join(" & ")} here.`)
+    : "";
+
+  let html;
+  if (good.length) {
+    html = good.map((r, i) => hallRowHTML(r, meal, i === 0 ? meet : "")).join("");
+  } else {
+    // Nothing fits the window. Say so, then show the nearest places anyway —
+    // open-but-short first — so the panel still answers "where's closest".
+    const when = plan.current ? `after class` : `right now`;
+    const near = rated.filter(r => r.open).concat(rated.filter(r => !r.open)).slice(0, 3);
+    html = `<p class="now-note">Nothing stays open long enough to eat ${when}${plan.next ? ` before ${classLabel(plan.next.c)}` : ""} — closest places are below.</p>` +
+      near.map(r => hallRowHTML(r, meal, "")).join("");
+  }
+  el.innerHTML = html;
+  if (focused) {
+    const again = [...el.querySelectorAll("[data-now-hall]")].find(b => b.dataset.nowHall === focused);
+    if (again) again.focus({ preventScroll: true });
+  }
 }
+
+// Tapping a suggestion opens that hall's menu on the Menus tab: today, the
+// meal the panel was showing, the hall expanded and scrolled clear of the
+// sticky filter bar. Filters that would hide it are relaxed one step at a
+// time — meal first, then search, Only show and Open now, and the remembered
+// Hide chips only as a last resort — and the reader is told what was cleared.
+// Hide chips are someone's allergies, so they're never cleared to no effect.
+const hasMenuOn = (hallName, iso) => state.data.menus.some(m => m.hall === hallName && m.date === iso);
+function showHallInMenus(hallName, meal) {
+  // Nothing posted means no filter can uncover it: say so before touching one.
+  if (!hasMenuOn(hallName, todayKey())) {
+    toast(`${hallShort(hallName)} has no menu posted for today.`);
+    return;
+  }
+  state.date = todayKey();
+  state.meal = meal || null;
+  setView("menus");
+  const find = () => [...$("halls").querySelectorAll(".hall")].find(x => x.dataset.hall === hallName);
+  render();
+  let el = find();
+  if (!el && state.meal) { state.meal = null; render(); el = find(); }
+  const cleared = [];
+  if (!el && (state.q || state.include.size || state.openNow)) {
+    if (state.q) cleared.push("search");
+    if (state.include.size) cleared.push("Only show");
+    if (state.openNow) cleared.push("Open now");
+    state.include.clear(); state.openNow = false; state.q = "";
+    $("q").value = "";
+    render();
+    el = find();
+  }
+  if (!el && state.exclude.size) {
+    const kept = new Set(state.exclude);
+    state.exclude.clear();
+    render();
+    el = find();
+    if (el) cleared.push(`Hide (${[...kept].join(", ")})`);
+    else { state.exclude = kept; render(); }
+  }
+  if (!el) { toast(`Couldn't find ${hallShort(hallName)}'s menu for today.`); return; }
+  if (cleared.length) {
+    const list = cleared.length > 1 ? `${cleared.slice(0, -1).join(", ")} and ${cleared[cleared.length - 1]}` : cleared[0];
+    toast(`Cleared ${list} to show ${hallShort(hallName)}.`);
+  }
+  el.dataset.open = "true";
+  state.openHalls.add(hallName);
+  saveOpenHalls();
+  const head = el.querySelector(".hall-head");
+  head.setAttribute("aria-expanded", "true");
+  const bar = document.querySelector("#view-menus .filters");
+  const offset = bar ? bar.getBoundingClientRect().height + 8 : 8;
+  const still = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: still ? "auto" : "smooth" });
+  head.focus({ preventScroll: true });
+}
+
+$("nearby-list").addEventListener("click", e => {
+  const b = e.target.closest("[data-now-hall]");
+  if (b) showHallInMenus(b.dataset.nowHall, $("nearby-list").dataset.meal || null);
+});
+
+// "Open until" and "free until" are claims about the clock, so the panel
+// redraws on each minute while it's on screen, and as soon as the tab is
+// back (background tabs throttle timers, so the last tick may be stale).
+// Lined up to the top of the minute, so a 1:15 deadline flips at 1:15.
+let nowTimer = null;
+function tickRightNow() {
+  if (state.data && state.view === "nearby" && !document.hidden) renderRightNow();
+}
+function startNowClock() {
+  clearTimeout(nowTimer);
+  nowTimer = setTimeout(() => { tickRightNow(); startNowClock(); }, 60000 - (Date.now() % 60000) + 250);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { tickRightNow(); startNowClock(); } });
+startNowClock();
+
+// First-visit tip. Shown while there's no schedule and it hasn't been
+// dismissed; the dismissal is remembered, adding a class just hides it.
+const NEARBY_HINT_STORE = "dining-nearby-hint-v1";
+function renderNearbyHint() {
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(NEARBY_HINT_STORE) === "dismissed"; } catch (e) {}
+  $("nearby-hint").hidden = dismissed || schedule.length > 0;
+}
+$("nearby-hint-close").addEventListener("click", () => {
+  try { localStorage.setItem(NEARBY_HINT_STORE, "dismissed"); } catch (e) {}
+  $("nearby-hint").hidden = true;
+});
+$("nearby-hint-add").addEventListener("click", () => {
+  const input = $("s-building");
+  input.scrollIntoView({ block: "center" });
+  input.focus({ preventScroll: true });
+});
+
+function renderNearby() {
+  if (!state.data) return;
+  renderNearbyHint();
+  renderBuildingList();
+  renderDayChips();
+  syncDurChips();
+  updateBuildingHint();
+  renderSchedList();
+  renderFriends();
+  refreshShareLink();
+  renderNowPick();
+  renderRightNow();
+}
+
+/* ── sharing by link ───────────────────────────────────────────────────────
+   No server, so a shared schedule travels inside the link itself, in the
+   #fragment. Browsers never send the fragment to a server — not this site's
+   host, not a link-preview bot fetching the page — so the schedule only ever
+   exists in the two browsers that open it. A ?query string would be logged by
+   whatever serves the page, which is why it is never used here.
+
+   Payload, before base64url: {v:1, n:"Sam", t:<unix seconds>, c:[[building,
+   dayBits, startMin, endMin, name?], …]}. Short keys, minutes instead of
+   "HH:MM" and one bitmask for the days (Mon = 1 … Sun = 64) keep a 6-class
+   week to a few hundred characters, short enough for any chat app. */
+const SHARE_PREFIX = "#s=";
+const SHARE_NAME_STORE = "dining-share-name-v1";
+const FRIENDS_STORE = "dining-friends-v1";
+// Caps on what a link may carry. Generous for a real timetable; they only
+// stop a hand-made link from stuffing localStorage or the page with junk.
+const SHARE_MAX_CLASSES = 60, SHARE_MAX_TEXT = 80, SHARE_MAX_NAME = 40;
+
+function b64urlEncode(str) {
+  let bin = "";
+  for (const b of new TextEncoder().encode(str)) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function b64urlDecode(s) {
+  const b64 = s.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
+  // fatal: a link truncated mid-character should read as broken, not as a
+  // building name with a replacement character in it.
+  return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, ch => ch.charCodeAt(0)));
+}
+
+const daysToBits = days => SCHED_DAYS.reduce((n, d, i) => n | (days.includes(d) ? 1 << i : 0), 0);
+const bitsToDays = bits => SCHED_DAYS.filter((d, i) => bits & (1 << i));
+
+function encodeShare(name, classes) {
+  const c = classes
+    .filter(x => hallMins(x.start) != null && hallMins(x.end) != null && x.days.length)
+    .map(x => {
+      const row = [x.building, daysToBits(x.days), hallMins(x.start), hallMins(x.end)];
+      if (x.name) row.push(x.name);
+      return row;
+    });
+  const payload = { v: 1, t: Math.floor(Date.now() / 1000), c };
+  if (name) payload.n = name;
+  return b64urlEncode(JSON.stringify(payload));
+}
+
+// Returns {name, sharedAt, classes} or throws. A row that doesn't check out
+// is dropped, but a link where nothing checks out is treated as broken: that
+// is almost always a link cut short when it was pasted.
+function decodeShare(token) {
+  const p = JSON.parse(b64urlDecode(token));
+  if (!p || p.v !== 1 || !Array.isArray(p.c)) throw new Error("not a schedule link");
+  const isMin = n => Number.isInteger(n) && n >= 0 && n < 24 * 60;
+  const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+  const classes = [];
+  for (const r of p.c.slice(0, SHARE_MAX_CLASSES)) {
+    if (!Array.isArray(r)) continue;
+    const [b, bits, s, e, nm] = r;
+    const typed = text(b, SHARE_MAX_TEXT);
+    if (!typed || !Number.isInteger(bits) || bits < 1 || bits > 127 || !isMin(s) || !isMin(e) || s >= e) continue;
+    // Same rule as the form: store the building list's own spelling when it
+    // matches, so distances work even if the sender typed it differently.
+    const known = findBuilding(typed);
+    const c = { id: newClassId(), building: known ? known.name : typed,
+                start: toHHMM(s), end: toHHMM(e), days: bitsToDays(bits) };
+    const n = text(nm, SHARE_MAX_TEXT);
+    if (n) c.name = n;
+    classes.push(c);
+  }
+  if (!classes.length) throw new Error("no classes");
+  const t = Number(p.t);
+  return { name: text(p.n, SHARE_MAX_NAME), classes,
+           sharedAt: Number.isFinite(t) && t > 0 ? t * 1000 : null };
+}
+
+// Everything before the #, so a copy of the page served from anywhere (GitHub
+// Pages, localhost, a file) builds links back to itself.
+const pageBase = () => location.href.split("#")[0];
+
+/* ── free time ─────────────────────────────────────────────────────────────
+   Shared with Right now's logic, so these stay plain: in go classes and a day
+   name ("Mon" … "Sun", as in SCHED_DAYS), out come windows as
+   {start, end} in minutes since midnight, sorted, non-overlapping. Free means
+   no class between 7am and 10pm; gaps under 20 minutes don't count, since
+   that's only a walk between buildings. */
+const FREE_FROM = 7 * 60, FREE_TO = 22 * 60, FREE_MIN_LEN = 20;
+
+function freeWindows(classes, dayName) {
+  const busy = (classes || [])
+    .filter(c => c && Array.isArray(c.days) && c.days.includes(dayName))
+    .map(c => [hallMins(c.start), hallMins(c.end)])
+    .filter(([s, e]) => s != null && e != null && e > s)
+    .sort((a, b) => a[0] - b[0]);
+  const out = [];
+  let at = FREE_FROM;
+  for (const [s, e] of busy) {
+    if (Math.min(s, FREE_TO) - at >= FREE_MIN_LEN) out.push({ start: at, end: Math.min(s, FREE_TO) });
+    at = Math.max(at, e);
+    if (at >= FREE_TO) break;
+  }
+  if (FREE_TO - at >= FREE_MIN_LEN) out.push({ start: at, end: FREE_TO });
+  return out;
+}
+
+function freeTogether(classesA, classesB, dayName) {
+  const a = freeWindows(classesA, dayName), b = freeWindows(classesB, dayName);
+  const out = [];
+  let i = 0, j = 0;
+  while (i < a.length && j < b.length) {
+    const s = Math.max(a[i].start, b[j].start), e = Math.min(a[i].end, b[j].end);
+    if (e - s >= FREE_MIN_LEN) out.push({ start: s, end: e });
+    if (a[i].end < b[j].end) i++; else j++;
+  }
+  return out;
+}
+
+const todayName = () => SCHED_DAYS[(new Date().getDay() + 6) % 7]; // JS getDay() is Sun-first
+
+// "12:00–1:15 PM", or "11:30 AM–1:15 PM" when it crosses noon: one AM/PM
+// when one will do, so a row of windows stays readable on a phone.
+function spanLabel(s, e) {
+  const part = m => { const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, "0")}`; };
+  const half = m => (Math.floor(m / 60) % 24 < 12 ? "AM" : "PM");
+  return half(s) === half(e) ? `${part(s)}–${part(e)} ${half(e)}` : `${part(s)} ${half(s)}–${part(e)} ${half(e)}`;
+}
+const shortDate = ts => new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+/* ── friends ────────────────────────────────────────────────────────────── */
+
+// [{id, name, classes, addedAt, updatedAt, sharedAt}]. updatedAt is when this
+// browser last took a link from them; sharedAt is when they made that link,
+// which is what decides whether a re-opened link is newer.
+let friends = [];
+let renamingId = null;
+const newFriendId = () => "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const normName = s => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+
+function loadFriends() {
+  friends = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(FRIENDS_STORE) || "[]");
+    if (!Array.isArray(parsed)) return;
+    const seen = new Set();
+    for (const f of parsed) {
+      if (!f || typeof f !== "object") continue;
+      const out = { ...f };
+      // Same repair-don't-drop rule as the schedule: a bad field is fixed up
+      // rather than losing the friend.
+      out.name = String(out.name || "").trim() || "Friend";
+      if (!out.id || seen.has(out.id)) out.id = newFriendId();
+      seen.add(out.id);
+      out.classes = (Array.isArray(out.classes) ? out.classes : [])
+        .filter(c => c && typeof c === "object").map(normalizeClass);
+      out.addedAt = Number(out.addedAt) || Date.now();
+      out.updatedAt = Number(out.updatedAt) || out.addedAt;
+      friends.push(out);
+    }
+  } catch (e) {
+    console.warn("friends unavailable:", e);
+  }
+}
+function saveFriends() {
+  try { localStorage.setItem(FRIENDS_STORE, JSON.stringify(friends)); }
+  catch (e) { toast("Couldn't save — storage is unavailable."); }
+}
+const findFriendByName = name => (normName(name) ? friends.find(f => normName(f.name) === normName(name)) : undefined);
+
+function renderFriends() {
+  const el = $("friends-list");
+  if (!friends.length) {
+    $("friends-sub").textContent = "When a friend sends you their schedule link, add them here to see when you're both free.";
+    el.innerHTML = "";
+    return;
+  }
+  const day = todayName();
+  const now = new Date().getHours() * 60 + new Date().getMinutes();
+  $("friends-sub").textContent = schedule.length
+    ? `When you're both free today, between ${clockLabel(FREE_FROM)} and ${clockLabel(FREE_TO)}.`
+    : "Add your own classes above to see when you're both free.";
+  el.innerHTML = friends.map(f => {
+    const n = f.classes.length;
+    const meta = `${n} ${n === 1 ? "class" : "classes"} · updated ${shortDate(f.updatedAt)}`;
+    let free = "";
+    if (schedule.length) {
+      // Windows already over are left out: "free at 9am" at 3pm is noise. One
+      // under way reads "until …", the same answer Right now gives.
+      const wins = freeTogether(schedule, f.classes, day).filter(w => w.end > now);
+      free = wins.length
+        ? `<span class="free">${esc(f.name)} · free together ${esc(wins.map(w => w.start <= now ? `until ${clockLabel(w.end)}` : spanLabel(w.start, w.end)).join(", "))}</span>`
+        : `<span class="free none">No more free time together today.</span>`;
+    }
+    if (f.id === renamingId) {
+      return `<div class="friend-row" data-friend="${esc(f.id)}">
+        <form class="srow" data-rename-form style="flex:1; min-width:0;">
+          <div class="field" style="flex:1; min-width:140px;">
+            <label for="rn-${esc(f.id)}">Name</label>
+            <input id="rn-${esc(f.id)}" type="text" maxlength="${SHARE_MAX_NAME}" value="${esc(f.name)}" autocomplete="off" />
+          </div>
+          <button class="btn-ghost" type="submit">Save</button>
+          <button class="btn-ghost" type="button" data-rename-cancel>Cancel</button>
+        </form>
+      </div>`;
+    }
+    return `<div class="friend-row" data-friend="${esc(f.id)}">
+      <div class="who"><b>${esc(f.name)}</b> <span class="meta">${esc(meta)}</span>${free}</div>
+      <div class="acts">
+        <button class="btn-ghost" type="button" data-rename="${esc(f.id)}" aria-label="Rename ${esc(f.name)}">Rename</button>
+        <button class="btn-ghost" type="button" data-unfriend="${esc(f.id)}" aria-label="Remove ${esc(f.name)}">Remove</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function removeFriend(id) {
+  const idx = friends.findIndex(f => f.id === id);
+  if (idx < 0) return;
+  const [gone] = friends.splice(idx, 1);
+  saveFriends();
+  renderFriends();
+  renderRightNow();   // its "free too" and "Meet … here" lines name friends
+  toast(`Removed ${gone.name}.`, { label: "Undo", onClick: () => {
+    if (friends.some(f => f.id === gone.id)) return;
+    friends.splice(Math.min(idx, friends.length), 0, gone);
+    saveFriends();
+    renderFriends();
+    renderRightNow();
+    toast(`Restored ${gone.name}.`);
+  }});
+}
+
+$("friends-list").addEventListener("click", e => {
+  const rm = e.target.closest("[data-unfriend]");
+  if (rm) { removeFriend(rm.dataset.unfriend); return; }
+  const rn = e.target.closest("[data-rename]");
+  if (rn) {
+    renamingId = rn.dataset.rename;
+    renderFriends();
+    const input = $("rn-" + renamingId);
+    if (input) { input.focus(); input.select(); }
+    return;
+  }
+  if (e.target.closest("[data-rename-cancel]")) { renamingId = null; renderFriends(); }
+});
+$("friends-list").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = friends.find(x => x.id === renamingId);
+  const input = f && $("rn-" + f.id);
+  const name = input ? input.value.trim() : "";
+  if (!f) return;
+  if (!name) { toast("A friend needs a name."); return; }
+  f.name = name;
+  renamingId = null;
+  saveFriends();
+  renderFriends();
+  renderRightNow();
+  toast(`Renamed to ${name}.`);
+});
+
+/* ── making a link ─────────────────────────────────────────────────────── */
+
+function readShareName() {
+  try { return localStorage.getItem(SHARE_NAME_STORE) || ""; } catch (e) { return ""; }
+}
+function refreshShareLink() {
+  if ($("share-box").hidden) return;
+  // A link with no classes opens as "That link didn't work" for the friend,
+  // so removing the last class closes the box rather than offer one.
+  if (!schedule.length) { setShareBox(false); return; }
+  $("share-url").value = pageBase() + SHARE_PREFIX + encodeShare($("share-name").value.trim(), schedule);
+}
+function setShareBox(open) {
+  $("share-box").hidden = !open;
+  $("share-btn").setAttribute("aria-expanded", String(open));
+  if (!open) return;
+  $("share-name").value = readShareName();
+  // The system share sheet is the natural way to send a link on a phone;
+  // on a desktop it's an odd extra dialog, so Copy is enough there.
+  $("share-native").hidden = !(navigator.share && !finePointer());
+  refreshShareLink();
+  // Asked once: with no name saved yet, the name field is where to start.
+  if (finePointer()) (readShareName() ? $("share-copy") : $("share-name")).focus({ preventScroll: true });
+  $("share-box").scrollIntoView({ block: "nearest" });
+}
+
+$("share-btn").addEventListener("click", () => {
+  if (!$("share-box").hidden) { setShareBox(false); return; }
+  if (!schedule.length) { toast("Add a class first — there's nothing to share yet."); return; }
+  setShareBox(true);
+});
+$("share-close").addEventListener("click", () => { setShareBox(false); $("share-btn").focus(); });
+$("share-name").addEventListener("input", refreshShareLink);
+$("share-name").addEventListener("change", () => {
+  try { localStorage.setItem(SHARE_NAME_STORE, $("share-name").value.trim()); } catch (e) {}
+});
+$("share-copy").addEventListener("click", async () => {
+  const input = $("share-url");
+  try {
+    await navigator.clipboard.writeText(input.value);
+    toast("Link copied.");
+    return;
+  } catch (e) {}
+  // No clipboard API (plain http, older browsers): select the text so one
+  // Ctrl+C or a long-press finishes the job, and try the old command too.
+  input.focus();
+  input.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  toast(ok ? "Link copied." : "Link selected — copy it from the box.");
+});
+$("share-native").addEventListener("click", async () => {
+  try {
+    await navigator.share({ title: "My class schedule", url: $("share-url").value });
+  } catch (e) {
+    // AbortError is the reader closing the sheet, which needs no comment.
+    if (e && e.name !== "AbortError") toast("Couldn't open the share sheet — use Copy link.");
+  }
+});
+
+/* ── opening a link ────────────────────────────────────────────────────── */
+
+let incoming = null;   // decoded link waiting for a choice, or {error:true}
+
+// Drop the #s=… so a reload, or the link sitting in history, doesn't ask
+// again. replaceState rather than location.hash = "" so no history entry is
+// added and the page doesn't jump.
+function clearShareHash() {
+  if (location.hash.startsWith(SHARE_PREFIX)) history.replaceState(null, "", pageBase());
+}
+
+function handleShareHash() {
+  if (!location.hash.startsWith(SHARE_PREFIX)) return;
+  try { incoming = decodeShare(location.hash.slice(SHARE_PREFIX.length)); }
+  catch (e) { incoming = { error: true }; clearShareHash(); }
+  setView("nearby");
+  renderShareOffer();
+  const still = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  $("share-offer").scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+}
+
+function closeShareOffer() {
+  incoming = null;
+  $("share-offer").hidden = true;
+  $("share-offer").innerHTML = "";
+  clearShareHash();
+}
+
+function renderShareOffer() {
+  const el = $("share-offer");
+  if (!incoming) { el.hidden = true; return; }
+  el.hidden = false;
+  if (incoming.error) {
+    el.innerHTML = `<h2>That link didn't work</h2>
+      <p class="sub">It doesn't hold a schedule this page can read — it may have been cut off when it was copied. Ask for a fresh link.</p>
+      <div class="srow"><button class="btn-ghost" type="button" data-offer="dismiss">OK</button></div>`;
+    return;
+  }
+  const { name, classes, sharedAt } = incoming;
+  const n = classes.length;
+  el.innerHTML = `<h2>${name ? `${esc(name)}'s schedule` : "A shared schedule"}</h2>
+    <p class="sub">${n} ${n === 1 ? "class" : "classes"}${sharedAt ? ` · shared ${esc(shortDate(sharedAt))}` : ""}.
+      It came inside the link — nothing was downloaded.</p>
+    <ul class="offer-list">${classes.map(c => `<li><b>${esc(classLabel(c))}</b>${c.name ? ` · ${esc(c.building)}` : ""}<br>
+      <span class="when">${esc(daysText(c.days))} · ${esc(fmtTime(c.start))}–${esc(fmtTime(c.end))}</span></li>`).join("")}</ul>
+    <div class="field" style="margin-bottom:10px;">
+      <label for="offer-name">Friend's name</label>
+      <input id="offer-name" type="text" style="width:100%; max-width:320px;" maxlength="${SHARE_MAX_NAME}"
+             value="${esc(name)}" placeholder="Sam" autocomplete="off" />
+    </div>
+    <p class="offer-note" id="offer-note"></p>
+    <div class="srow">
+      <button class="btn-ghost" type="button" data-offer="friend" id="offer-friend">Add as a friend</button>
+      <button class="btn-ghost" type="button" data-offer="mine">Load as my schedule</button>
+      <button class="btn-ghost" type="button" data-offer="dismiss">Not now</button>
+    </div>`;
+  syncOfferMatch();
+}
+
+// A newer link from someone already in the list should update them, not add
+// a second Sam. Matched on the name in the field, so renaming a friend here
+// first still lets the link find them.
+function syncOfferMatch() {
+  const input = $("offer-name");
+  if (!input || !incoming || incoming.error) return;
+  const f = findFriendByName(input.value);
+  $("offer-friend").textContent = f ? `Update ${f.name}` : "Add as a friend";
+  let note = "";
+  if (f) {
+    const when = incoming.sharedAt && f.sharedAt
+      ? (incoming.sharedAt > f.sharedAt ? "This link is newer than the one you have."
+        : incoming.sharedAt < f.sharedAt ? "This link is older than the one you have." : "It's the same link you already have.")
+      : "";
+    note = `You already have ${f.name} as a friend (updated ${shortDate(f.updatedAt)}). ${when}`;
+  }
+  $("offer-note").textContent = note;
+  $("offer-note").hidden = !note;
+}
+
+function acceptAsFriend() {
+  const name = $("offer-name").value.trim();
+  if (!name) { toast("Give them a name first."); $("offer-name").focus(); return; }
+  const now = Date.now();
+  const f = findFriendByName(name);
+  const classes = incoming.classes.map(c => ({ ...c }));
+  if (f) {
+    f.classes = classes;
+    f.updatedAt = now;
+    if (incoming.sharedAt) f.sharedAt = incoming.sharedAt;
+    toast(`Updated ${f.name}.`);
+  } else {
+    const nf = { id: newFriendId(), name, classes, addedAt: now, updatedAt: now };
+    if (incoming.sharedAt) nf.sharedAt = incoming.sharedAt;
+    friends.push(nf);
+    toast(`Added ${name}.`);
+  }
+  const id = (f || friends[friends.length - 1]).id;
+  saveFriends();
+  closeShareOffer();
+  renderFriends();
+  renderRightNow();
+  // The offer panel (and the focused button in it) is gone; land on the
+  // friend just added instead of the top of the page.
+  const rn = [...$("friends-list").querySelectorAll("[data-rename]")].find(b => b.dataset.rename === id);
+  if (rn) rn.focus();
+}
+
+function acceptAsMine() {
+  const next = incoming.classes.map(c => ({ ...c }));
+  if (schedule.length && !confirm(
+    `Replace your ${schedule.length} ${schedule.length === 1 ? "class" : "classes"} with the ${next.length} in this link?`)) return;
+  const prev = schedule;
+  schedule = next;
+  sortSchedule();
+  saveSchedule();
+  closeShareOffer();
+  resetSchedForm();
+  renderNearby();
+  const first = $("sched-list").querySelector(".sched-item");
+  if (first) first.focus();
+  toast(`Loaded ${next.length} ${next.length === 1 ? "class" : "classes"}.`, prev.length ? { label: "Undo", onClick: () => {
+    schedule = prev;
+    saveSchedule();
+    resetSchedForm();
+    renderNearby();
+    toast("Your old schedule is back.");
+  }} : undefined);
+}
+
+$("share-offer").addEventListener("click", e => {
+  const b = e.target.closest("[data-offer]");
+  if (!b) return;
+  if (b.dataset.offer === "dismiss") {
+    closeShareOffer();
+    // The panel took the focused button with it.
+    $("friends-h").focus();
+  } else if (b.dataset.offer === "friend") acceptAsFriend();
+  else if (b.dataset.offer === "mine") acceptAsMine();
+});
+$("share-offer").addEventListener("input", e => { if (e.target.id === "offer-name") syncOfferMatch(); });
+// A link pasted into a tab that already has the page open only changes the
+// fragment, which doesn't reload anything.
+window.addEventListener("hashchange", () => { if (state.data) handleShareHash(); });
+
+/* ── back up / restore ─────────────────────────────────────────────────────
+   Every key this site owns starts "dining-", so the backup is simply all of
+   them, stored as the raw strings localStorage holds. Raw, not re-parsed:
+   restoring then can't change a shape, and whatever migration runs on load
+   handles an old backup exactly as it would handle old storage. */
+const BACKUP_APP = "anchor-eats";
+const ownKey = k => typeof k === "string" && k.startsWith("dining-");
+
+function collectBackup() {
+  const data = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (ownKey(k)) data[k] = localStorage.getItem(k);
+    }
+  } catch (e) {}
+  return { app: BACKUP_APP, kind: "backup", version: 1, exportedAt: new Date().toISOString(), data };
+}
+
+$("backup").addEventListener("click", () => {
+  const file = collectBackup();
+  if (!Object.keys(file.data).length) { toast("Nothing saved yet to back up."); return; }
+  const blob = new Blob([JSON.stringify(file, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `anchor-eats-backup-${todayKey()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast("Backup saved.");
+});
+
+let restorePending = null;
+
+// One plain line per thing the file will overwrite, with what's there now,
+// so "replace" is a decision made with both numbers in view.
+function describeBackup(data) {
+  const parse = raw => { try { return JSON.parse(raw); } catch (e) { return null; } };
+  const count = (raw, pick) => { const v = parse(raw); const a = v && pick(v); return Array.isArray(a) ? a.length : 0; };
+  const cur = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const rows = [];
+  const keys = Object.keys(data);
+  if (STORE in data) {
+    const n = count(data[STORE], v => v.entries), now = count(cur(STORE), v => v.entries);
+    rows.push(`<b>Food log and goals</b> — ${plural(n, "entry", "entries")} (you have ${now})`);
+  }
+  if (SCHED_STORE in data) {
+    const n = count(data[SCHED_STORE], v => v), now = count(cur(SCHED_STORE), v => v);
+    rows.push(`<b>Schedule</b> — ${plural(n, "class", "classes")} (you have ${now})`);
+  }
+  if (FRIENDS_STORE in data) {
+    const n = count(data[FRIENDS_STORE], v => v), now = count(cur(FRIENDS_STORE), v => v);
+    rows.push(`<b>Friends</b> — ${n} (you have ${now})`);
+  }
+  const rest = keys.filter(k => ![STORE, SCHED_STORE, FRIENDS_STORE].includes(k));
+  if (rest.length) rows.push(`<b>Settings</b> — ${plural(rest.length, "saved setting", "saved settings")}, like theme and last tab`);
+  return rows;
+}
+
+function closeRestore() {
+  restorePending = null;
+  $("restore-preview").hidden = true;
+  $("restore-preview").innerHTML = "";
+}
+
+$("restore-file").addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";            // so picking the same file again still fires
+  if (!f) return;
+  if (f.size > 10 * 1024 * 1024) { toast("That file is too big to be an Anchor Eats backup."); return; }
+  let file;
+  try { file = JSON.parse(await f.text()); } catch (err) { file = null; }
+  const data = {};
+  if (file && file.app === BACKUP_APP && file.data && typeof file.data === "object") {
+    for (const [k, v] of Object.entries(file.data)) if (ownKey(k) && typeof v === "string") data[k] = v;
+  }
+  const box = $("restore-preview");
+  box.hidden = false;
+  if (!Object.keys(data).length) {
+    restorePending = null;
+    box.innerHTML = `<div class="ics-box"><p class="sub">${esc(f.name)} isn't an Anchor Eats backup, so nothing was changed.</p>
+      <div class="srow"><button class="btn-ghost" type="button" data-restore="cancel">Close</button></div></div>`;
+    return;
+  }
+  restorePending = data;
+  const when = file.exportedAt && !isNaN(Date.parse(file.exportedAt)) ? ` from ${esc(shortDate(Date.parse(file.exportedAt)))}` : "";
+  box.innerHTML = `<div class="ics-box">
+    <p class="sub">Restoring this backup${when} replaces:</p>
+    <ul class="restore-list">${describeBackup(data).map(r => `<li>${r}</li>`).join("")}</ul>
+    <p class="sub">Anything not in the file stays as it is.</p>
+    <div class="srow">
+      <button class="btn-ghost" type="button" data-restore="go">Replace my data</button>
+      <button class="btn-ghost" type="button" data-restore="cancel">Cancel</button>
+    </div></div>`;
+  box.scrollIntoView({ block: "nearest" });
+});
+
+// Drop a remembered "Only show" tag today's menus don't carry at all: with
+// no chip for it, it would hide every item with nothing to switch it off.
+// Hidden allergens stay — hiding a tag nothing has hides nothing. Run on boot
+// and after a restore, which can bring back a tag from another day.
+function pruneIncludeTags(d) {
+  const tags = (d && d.tags) || [];
+  for (const t of [...state.include]) if (!tags.includes(t)) state.include.delete(t);
+}
+
+// Write the keys, then re-read everything from storage through the normal
+// load paths, so restored data gets the same repair/migration as a reload.
+function applyStored(data) {
+  for (const [k, v] of Object.entries(data)) {
+    if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+  }
+  log = { goals: { ...DEFAULT_GOALS }, entries: [] };
+  schedule = [];
+  // loadSchedule only overwrites prefs it finds, so without this an Undo that
+  // removes the prefs key would keep the restored ones in memory.
+  schedPrefs = { days: WEEKDAYS.slice(), building: "", dur: null };
+  loadLog();
+  loadSchedule();
+  loadFriends();
+  loadNowPick();
+  // Same default as the inline script in <head>: no saved theme means light.
+  document.documentElement.setAttribute("data-theme",
+    localStorage.getItem("dining-theme") === "dark" ? "dark" : "light");
+  paintTheme();
+  loadMenuPrefs();
+  if (state.data) pruneIncludeTags(state.data);
+  resetSchedForm();
+  renderTracker();
+  if (state.data) render();
+  syncAddButtons();
+  renderNearby();
+}
+
+$("restore-preview").addEventListener("click", e => {
+  const b = e.target.closest("[data-restore]");
+  if (!b) return;
+  if (b.dataset.restore === "cancel" || !restorePending) { closeRestore(); return; }
+  const data = restorePending;
+  // What's there now, for Undo — null means "wasn't set", which undo removes.
+  const before = {};
+  for (const k of Object.keys(data)) { try { before[k] = localStorage.getItem(k); } catch (err) { before[k] = null; } }
+  try { applyStored(data); }
+  catch (err) { toast("Couldn't restore — storage is unavailable."); return; }
+  closeRestore();
+  toast("Backup restored.", { label: "Undo", onClick: () => {
+    try { applyStored(before); toast("Restore undone."); }
+    catch (err) { toast("Couldn't undo — storage is unavailable."); }
+  }});
+});
 
 /* ── view switching ─────────────────────────────────────────────────── */
 
@@ -1812,6 +3659,7 @@ function setView(name) {
   for (const [key, tabId, viewId] of VIEWS) {
     const on = key === name;
     $(tabId).setAttribute("aria-selected", String(on));
+    $(tabId).tabIndex = on ? 0 : -1;
     $(viewId).hidden = !on;
   }
   if (name === "nash") renderNash();
@@ -1820,6 +3668,61 @@ function setView(name) {
   try { localStorage.setItem("dining-view", name); } catch (e) {}
 }
 VIEWS.forEach(([key, tabId]) => $(tabId).addEventListener("click", () => setView(key)));
+// The tablist pattern: Tab enters and leaves the row as one stop, arrows and
+// Home/End move along it. Selection follows focus — every view is already
+// rendered locally, so there's no cost to switching as you arrow past.
+document.querySelector('[role="tablist"]').addEventListener("keydown", e => {
+  const i = VIEWS.findIndex(v => v[1] === e.target.id);
+  if (i < 0) return;
+  const n = VIEWS.length;
+  const to = e.key === "ArrowRight" || e.key === "ArrowDown" ? (i + 1) % n
+    : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (i - 1 + n) % n
+    : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
+  if (to < 0) return;
+  e.preventDefault();
+  setView(VIEWS[to][0]);
+  $(VIEWS[to][1]).focus();
+});
+
+/* ── freshness stamp ─────────────────────────────────────────────────────
+   "Updated 3h ago" answers the question a reader actually has (is this
+   current?) faster than a clock time they have to subtract from now. The
+   exact time stays in the tooltip. Past a day it turns into a warning: the
+   scraper runs every three hours, so a day without a run means it is broken
+   and the menus on screen may not be what's being served. */
+const STALE_HOURS = 24;
+function agoText(ms) {
+  const min = Math.floor(Math.max(0, ms) / 60000);   // a clock a bit ahead reads "just now"
+  if (min < 1) return "just now";
+  if (min < 60) return `${min}m ago`;
+  const h = Math.floor(min / 60);
+  if (h < 48) return `${h}h ago`;
+  return `${Math.floor(h / 24)}d ago`;
+}
+function paintStamp() {
+  const d = state.data;
+  if (!d) return;
+  const when = new Date(d.generated_at);
+  const el = $("stamp");
+  if (isNaN(when)) { el.textContent = "Updated time unknown"; return; }
+  const abs = when.toLocaleString(undefined,
+    { weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
+  const age = Date.now() - when.getTime();
+  const stale = age > STALE_HOURS * 3600000;
+  el.closest(".transmit").classList.toggle("stale", stale);
+  el.textContent = stale
+    ? `Menus may be out of date — last updated ${agoText(age)}`
+    : `Updated ${agoText(age)}`;
+  el.title = `Menus last scraped ${abs}`;
+}
+let stampTimer = null;
+function startStampClock() {
+  clearTimeout(stampTimer);
+  stampTimer = setTimeout(() => { paintStamp(); startStampClock(); }, 60000 - (Date.now() % 60000) + 250);
+}
+// Background tabs throttle timers, so repaint the moment the tab is back.
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { paintStamp(); startStampClock(); } });
+startStampClock();
 
 /* ── boot ───────────────────────────────────────────────────────────── */
 
@@ -1842,9 +3745,9 @@ function boot(d, nutri) {
     : dates.includes(d.campus_date) ? d.campus_date
     : dates.filter(x => x >= now)[0] || dates[0];
 
-  const when = new Date(d.generated_at);
-  $("stamp").textContent = "Updated " +
-    when.toLocaleString(undefined, { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
+  pruneIncludeTags(d);
+
+  paintStamp();
   $("dash").innerHTML =
     `<span><b>${d.halls.filter(h => h.menu_count).length}</b> locations</span>` +
     `<span><b>${d.menu_count}</b> menus</span>` +
@@ -1865,6 +3768,8 @@ function boot(d, nutri) {
   let start = "menus";
   try { start = localStorage.getItem("dining-view") || "menus"; } catch (e) {}
   setView(VIEWS.some(v => v[0] === start) ? start : "menus");
+  // After the normal view is up, so a shared link opens over a working page.
+  handleShareHash();
 }
 
 $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
@@ -1882,8 +3787,12 @@ themeBtn.addEventListener("click", () => {
   paintTheme();
 });
 paintTheme();
+loadMenuPrefs();
 loadLog();
 loadSchedule();
+loadFriends();
+renderDurChips();
+resetSchedForm();
 
 // Menus are required; nutrition is an enhancement, so a failure to load it
 // leaves every item reading "no label" instead of breaking the page.

@@ -117,7 +117,8 @@ def locate_halls(halls: list, buildings: list) -> list:
 
     Best-effort: a hall OSM doesn't know about (or know under a very different
     name) is simply published without coordinates, and the front-end treats
-    that as "distance unknown" rather than guessing. A hand-checked override in
+    that as "distance unknown" rather than guessing (main.py then fills in last
+    run's point, via fill_from_previous, if it had one). A hand-checked override in
     config.DINING_HALL_COORDS always wins — OSM's point for a dining hall is
     sometimes the building entrance rather than the servery, and a few halls
     (food-truck stops, the Munchie Marts) aren't named buildings at all.
@@ -146,6 +147,56 @@ def locate_halls(halls: list, buildings: list) -> list:
 
     print(f"Campus geo: {matched}/{len(halls)} dining halls located")
     return out
+
+
+def fill_from_previous(halls: list, buildings: list, names: list, previous: dict) -> tuple:
+    """Carry last run's coordinates forward for anything this run missed.
+
+    Overpass is a free shared service and fails now and then; when it did,
+    every hall without a hand override lost its location and the Nearby view
+    emptied out until the next good run. A hall or building that was located
+    last time and isn't now has almost certainly not moved, so the previous
+    menu.json's point is reused rather than publishing nothing. A fresh match
+    always wins. Returns (halls, buildings), both new lists; `buildings` keeps
+    the order of `names`, as locate_buildings does.
+    """
+    prev_halls = {
+        h.get("name"): (h["lat"], h["lon"])
+        for h in previous.get("halls") or []
+        if isinstance(h, dict) and h.get("lat") is not None and h.get("lon") is not None
+    }
+    reused_halls = []
+    out_halls = []
+    for hall in halls:
+        row = dict(hall)
+        if (row.get("lat") is None or row.get("lon") is None) and row.get("name") in prev_halls:
+            row["lat"], row["lon"] = prev_halls[row["name"]]
+            reused_halls.append(row["name"])
+        out_halls.append(row)
+
+    prev_buildings = {
+        b.get("name"): b
+        for b in previous.get("buildings") or []
+        if isinstance(b, dict) and b.get("lat") is not None and b.get("lon") is not None
+    }
+    have = {b["name"]: b for b in buildings}
+    reused_buildings = []
+    out_buildings = []
+    for name in names:
+        if name in have:
+            out_buildings.append(have[name])
+        elif name in prev_buildings:
+            old = prev_buildings[name]
+            out_buildings.append({"name": name, "lat": old["lat"], "lon": old["lon"]})
+            reused_buildings.append(name)
+
+    if reused_halls:
+        print(f"Campus geo: reused last run's location for {len(reused_halls)} hall(s): "
+              + ", ".join(reused_halls))
+    if reused_buildings:
+        print(f"Campus geo: reused last run's location for {len(reused_buildings)} "
+              f"building(s): " + ", ".join(reused_buildings))
+    return out_halls, out_buildings
 
 
 def locate_buildings(names: list, buildings: list) -> list:
