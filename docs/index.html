@@ -142,22 +142,43 @@
      container that never sets its own) escape to the page's root stacking
      context and render over the fixed bottom tab bar on a phone, since that
      bar is only z-index:40. */
-  .nearby-map { position:relative; z-index:0; height:300px; border-radius:12px;
-    overflow:hidden; border:1px solid var(--border); background:var(--sunken); }
+  .nearby-map { position:relative; z-index:0; height:320px; border-radius:12px;
+    overflow:hidden; border:1px solid var(--border); background:var(--sunken);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.03); }
+  /* The raw tiles are full-saturation web-map blue/yellow/green — nothing like
+     this page's cream-and-ink palette. paintMapTheme() sets this filter, not
+     a static rule, because the recipe differs by theme (a muted wash in
+     light mode, invert-then-recolor in dark). */
+  .nearby-map .leaflet-tile-pane { transition:filter .25s ease; }
+  /* A soft vignette ties the map into the rounded card instead of ending in
+     a hard rectangle of city blocks. */
+  .nearby-map::after { content:""; position:absolute; inset:0; pointer-events:none;
+    box-shadow:inset 0 0 28px 6px color-mix(in srgb, var(--bg) 55%, transparent); z-index:600; }
+  .nearby-map .leaflet-control-zoom { border:none !important; box-shadow:0 2px 10px rgba(0,0,0,.18) !important; }
   .nearby-map .leaflet-control-zoom a { font-family:"Inter",sans-serif; color:var(--text);
-    background:var(--surface); border-color:var(--border) !important; }
+    background:color-mix(in srgb, var(--surface) 92%, transparent); border-color:var(--border) !important;
+    backdrop-filter:blur(3px); }
+  .nearby-map .leaflet-control-zoom a:first-child { border-radius:8px 8px 0 0 !important; }
+  .nearby-map .leaflet-control-zoom a:last-child { border-radius:0 0 8px 8px !important; }
   .nearby-map .leaflet-control-zoom a:hover { background:var(--sunken); }
-  .nearby-map .leaflet-control-attribution { background:color-mix(in srgb, var(--surface) 85%, transparent);
-    color:var(--faint); font-size:10px; }
+  .nearby-map .leaflet-control-attribution { background:color-mix(in srgb, var(--surface) 70%, transparent);
+    color:var(--faint); font-size:9.5px; border-radius:6px 0 0 0; padding:1px 6px; }
   .nearby-map .leaflet-control-attribution a { color:var(--muted); }
   .map-pin { display:inline-block; width:14px; height:14px; border-radius:50% 50% 50% 0;
     transform:rotate(-45deg); background:var(--hall,var(--accent)); border:2px solid var(--surface);
-    box-shadow:0 1px 3px rgba(0,0,0,.35); cursor:pointer; }
+    box-shadow:0 2px 5px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.06); cursor:pointer;
+    transition:transform .12s ease; }
+  .map-pin:hover { transform:rotate(-45deg) scale(1.18); }
   .map-pin.origin { display:block; background:var(--text); width:11px; height:11px; border-radius:50%;
-    transform:none; box-shadow:0 0 0 4px color-mix(in srgb, var(--text) 18%, transparent); }
+    transform:none; box-shadow:0 0 0 5px color-mix(in srgb, var(--text) 14%, transparent),
+    0 1px 3px rgba(0,0,0,.3); }
+  .map-pin.origin:hover { transform:none; }
   .map-pop { font-family:"Inter",sans-serif; font-size:12.5px; }
   .map-pop b { font-family:"Fraunces",Georgia,serif; font-size:13.5px; display:block; margin-bottom:2px; }
-  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background:var(--surface); color:var(--text); }
+  .leaflet-popup-content-wrapper { background:var(--surface); color:var(--text);
+    border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.2); }
+  .leaflet-popup-tip { background:var(--surface); }
+  .leaflet-popup-close-button { color:var(--faint) !important; }
 
   /* First-visit nudge on Nearby. One line, gone for good once dismissed. */
   .first-hint { display:flex; align-items:center; gap:10px; flex-wrap:wrap;
@@ -3044,21 +3065,37 @@ function renderRightNow() {
 }
 
 /* ── Nearby map ─────────────────────────────────────────────────────────
-   Plain OpenStreetMap tiles — no key, no account, no per-request cost, same
-   as every other data source this site uses. One tile style for both
-   themes (OSM doesn't publish a keyless dark set); a CSS filter dims it to
-   fit the dark page instead. Built once, lazily — Leaflet can't size itself
+   Wikimedia's own hosting of OpenStreetMap data — no key, no account, no
+   per-request cost, same as every other data source this site uses, and a
+   quieter label style than the stock OSM carto render (fewer shouting POI
+   icons, finer road weights). One tile style for both themes; a CSS filter
+   does the rest: a muted, paper-toned wash in light mode so the map reads as
+   part of this page instead of a dropped-in web-map screenshot, inverted and
+   re-hued for dark mode. Built once, lazily — Leaflet can't size itself
    inside a hidden tab, so the first paint waits until the Nearby view is
    actually on screen, and invalidateSize() runs on every switch back to it
    in case the window was resized while it was hidden. */
 const nearbyMap = { map: null, tiles: null, markers: [] };
-const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-const OSM_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+const OSM_ATTR = 'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const OSM_URL = "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}{r}.png";
+const MAP_FILTER = {
+  light: "grayscale(.25) sepia(.18) saturate(1.3) brightness(1.04) contrast(.95) hue-rotate(-6deg)",
+  // Full grayscale before invert, not hue-rotate on the still-colored tile:
+  // flattening every road/park/water hue to one channel first is what keeps
+  // the invert from landing on a muddy, unpredictable purple — hue-rotate on
+  // a multi-hue inverted image shifts every color by the same degrees but
+  // each started from a different point, so nothing lines up. Once it's
+  // grayscale, sepia has only one hue to tint, so it lands cleanly on the
+  // site's own warm gold instead.
+  dark: "grayscale(1) invert(1) brightness(.85) contrast(1.1) sepia(.4) saturate(1.3)",
+};
 
 function ensureNearbyMap() {
   if (nearbyMap.map || typeof L === "undefined") return;
   const map = L.map("nearby-map", { scrollWheelZoom: false }).setView([CAMPUS_LAT, CAMPUS_LON], 15);
-  nearbyMap.tiles = L.tileLayer(OSM_URL, { attribution: OSM_ATTR, subdomains: "abc", maxZoom: 19 }).addTo(map);
+  nearbyMap.tiles = L.tileLayer(OSM_URL, {
+    attribution: OSM_ATTR, maxZoom: 18, detectRetina: true,
+  }).addTo(map);
   nearbyMap.map = map;
   paintMapTheme();
 }
@@ -3067,11 +3104,7 @@ function paintMapTheme() {
   const el = document.getElementById("nearby-map");
   if (!el) return;
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  // Invert-then-hue-rotate turns the light OSM tiles into a dark map without
-  // a second (keyed) tile source; the pins sit in their own layer so they
-  // keep their real colors.
-  el.querySelector(".leaflet-tile-pane")?.style.setProperty("filter",
-    dark ? "invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)" : "");
+  el.querySelector(".leaflet-tile-pane")?.style.setProperty("filter", dark ? MAP_FILTER.dark : MAP_FILTER.light);
 }
 
 function pinIcon(className) {
