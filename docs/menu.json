@@ -1203,6 +1203,11 @@
       "lon": -86.800105
     },
     {
+      "name": "Jean & Alexander Heard Library",
+      "lat": 36.145725,
+      "lon": -86.800243
+    },
+    {
       "name": "Peabody Library",
       "lat": 36.142494,
       "lon": -86.799202
@@ -1211,6 +1216,11 @@
       "name": "Hill Center for Measurement Science",
       "lat": 36.141722,
       "lon": -86.796525
+    },
+    {
+      "name": "Science and Engineering Building",
+      "lat": 36.142987,
+      "lon": -86.805903
     },
     {
       "name": "Vanderbilt Recreation and Wellness Center",
@@ -1241,6 +1251,106 @@
       "name": "Kissam Center",
       "lat": 36.14944,
       "lon": -86.801799
+    },
+    {
+      "name": "Benson Science Hall",
+      "lat": 36.147123,
+      "lon": -86.802067
+    },
+    {
+      "name": "Old Gym",
+      "lat": 36.148387,
+      "lon": -86.804599
+    },
+    {
+      "name": "Wyatt Center",
+      "lat": 36.14,
+      "lon": -86.799016
+    },
+    {
+      "name": "Light Hall",
+      "lat": 36.142179,
+      "lon": -86.802436
+    },
+    {
+      "name": "Langford Auditorium",
+      "lat": 36.142705,
+      "lon": -86.802459
+    },
+    {
+      "name": "Eskind Biomedical Library",
+      "lat": 36.143153,
+      "lon": -86.802448
+    },
+    {
+      "name": "Medical Research Building III",
+      "lat": 36.144538,
+      "lon": -86.80059
+    },
+    {
+      "name": "Warren College",
+      "lat": 36.149578,
+      "lon": -86.801309
+    },
+    {
+      "name": "Moore College",
+      "lat": 36.149305,
+      "lon": -86.802202
+    },
+    {
+      "name": "Gillette House",
+      "lat": 36.141027,
+      "lon": -86.798192
+    },
+    {
+      "name": "Hank Ingram House",
+      "lat": 36.140693,
+      "lon": -86.796766
+    },
+    {
+      "name": "Memorial House",
+      "lat": 36.140645,
+      "lon": -86.797757
+    },
+    {
+      "name": "Murray House",
+      "lat": 36.139938,
+      "lon": -86.796903
+    },
+    {
+      "name": "Stambaugh House",
+      "lat": 36.140271,
+      "lon": -86.797331
+    },
+    {
+      "name": "Sutherland House",
+      "lat": 36.139695,
+      "lon": -86.797407
+    },
+    {
+      "name": "Crawford House",
+      "lat": 36.140023,
+      "lon": -86.797826
+    },
+    {
+      "name": "Payne Building",
+      "lat": 36.142397,
+      "lon": -86.798187
+    },
+    {
+      "name": "Hobbs Laboratory",
+      "lat": 36.141402,
+      "lon": -86.797796
+    },
+    {
+      "name": "Home Economics Building",
+      "lat": 36.143102,
+      "lon": -86.797499
+    },
+    {
+      "name": "Mayborn Building",
+      "lat": 36.14255,
+      "lon": -86.797711
     }
   ],
   "restaurants": [

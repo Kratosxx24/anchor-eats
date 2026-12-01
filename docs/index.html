@@ -332,6 +332,19 @@
     background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:6px 9px; }
   .field input:focus { outline:2px solid var(--accent); outline-offset:1px; }
 
+  /* Building autocomplete. Replaces a native <datalist>, which renders as
+     whatever the OS gives it — unstyled, inconsistent between browsers, and
+     the one piece of chrome on this page that never matched the rest. */
+  .field.combo { position:relative; }
+  .combo-list { position:absolute; top:100%; left:0; right:0; margin:4px 0 0; padding:4px;
+    list-style:none; background:var(--surface); border:1px solid var(--border);
+    border-radius:10px; box-shadow:0 10px 28px rgba(0,0,0,.16); max-height:230px;
+    overflow-y:auto; z-index:30; }
+  .combo-list[hidden] { display:none; }
+  .combo-opt { padding:7px 10px; border-radius:7px; font-size:13.5px; cursor:pointer; }
+  .combo-opt:hover, .combo-opt[aria-selected="true"] { background:var(--accent-soft); color:var(--text); }
+  .combo-empty { padding:7px 10px; font-size:12.5px; color:var(--faint); }
+
   table.log { width:100%; border-collapse:collapse; font-size:13.5px; }
   table.log th { font-family:"Space Mono",monospace; font-size:10px; letter-spacing:.1em;
     text-transform:uppercase; color:var(--faint); font-weight:400; text-align:left;
@@ -658,11 +671,13 @@
            touched before submitting is the button rather than a chip below it. -->
       <form class="schedform" id="schedform" novalidate>
         <div class="srow">
-          <div class="field" style="flex:2; min-width:190px;">
+          <div class="field combo" style="flex:2; min-width:190px;">
             <label for="s-building">Building</label>
-            <input id="s-building" list="s-buildings" type="text" style="width:100%;"
-                   placeholder="Start typing…" autocomplete="off" aria-describedby="s-bhint" />
-            <datalist id="s-buildings"></datalist>
+            <input id="s-building" type="text" style="width:100%;"
+                   placeholder="Start typing…" autocomplete="off" aria-describedby="s-bhint"
+                   role="combobox" aria-expanded="false" aria-autocomplete="list"
+                   aria-controls="s-building-list" />
+            <ul class="combo-list" id="s-building-list" role="listbox" hidden></ul>
           </div>
           <div class="field" style="flex:1; min-width:130px;">
             <label for="s-name">Class <span class="opt">optional</span></label>
@@ -2095,10 +2110,82 @@ function fmtTime(hhmm) {
   return m == null ? hhmm : clockLabel(m);
 }
 
-function renderBuildingList() {
-  $("s-buildings").innerHTML = (state.data.buildings || [])
-    .map(b => `<option value="${esc(b.name)}">`).join("");
+// Kept as a no-op call site (renderNearby still calls it): the dropdown now
+// reads state.data.buildings live on every keystroke instead of needing a
+// list rebuilt ahead of time.
+function renderBuildingList() {}
+
+/* ── Building autocomplete ─────────────────────────────────────────────── */
+const COMBO_MAX = 8;
+let comboActive = -1;
+
+function comboMatches(q) {
+  const list = (state.data && state.data.buildings) || [];
+  const n = q.trim().toLowerCase();
+  if (!n) return list.slice(0, COMBO_MAX);
+  return list.filter(b => b.name.toLowerCase().includes(n)).slice(0, COMBO_MAX);
 }
+
+function closeCombo() {
+  const list = $("s-building-list");
+  list.hidden = true;
+  list.innerHTML = "";
+  comboActive = -1;
+  $("s-building").setAttribute("aria-expanded", "false");
+  $("s-building").removeAttribute("aria-activedescendant");
+}
+
+function renderCombo() {
+  const input = $("s-building"), list = $("s-building-list");
+  const matches = comboMatches(input.value);
+  if (!matches.length) { closeCombo(); return; }
+  list.innerHTML = matches.map((b, i) =>
+    `<li class="combo-opt" id="combo-opt-${i}" role="option" data-name="${esc(b.name)}"></li>`).join("");
+  [...list.children].forEach((li, i) => { li.textContent = matches[i].name; });
+  list.hidden = false;
+  input.setAttribute("aria-expanded", "true");
+  comboActive = -1;
+  for (const li of list.children) {
+    li.addEventListener("mousedown", e => {
+      // mousedown, not click: fires before the input's blur, so the field
+      // still has its value when selectBuilding reads it back out.
+      e.preventDefault();
+      selectBuilding(li.dataset.name);
+    });
+  }
+}
+
+function selectBuilding(name) {
+  $("s-building").value = name;
+  closeCombo();
+  updateBuildingHint();
+  $("s-building").focus();
+}
+
+function moveCombo(delta) {
+  const list = $("s-building-list");
+  if (list.hidden) { renderCombo(); return; }
+  const opts = [...list.children];
+  if (!opts.length) return;
+  comboActive = (comboActive + delta + opts.length) % opts.length;
+  opts.forEach((li, i) => li.setAttribute("aria-selected", String(i === comboActive)));
+  opts[comboActive].scrollIntoView({ block: "nearest" });
+  $("s-building").setAttribute("aria-activedescendant", opts[comboActive].id);
+}
+
+$("s-building").addEventListener("input", renderCombo);
+$("s-building").addEventListener("focus", renderCombo);
+$("s-building").addEventListener("blur", closeCombo);
+$("s-building").addEventListener("keydown", e => {
+  const list = $("s-building-list");
+  if (e.key === "ArrowDown") { e.preventDefault(); moveCombo(1); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); moveCombo(-1); }
+  else if (e.key === "Escape") { closeCombo(); }
+  else if (e.key === "Enter" && !list.hidden && comboActive >= 0) {
+    e.preventDefault();
+    selectBuilding(list.children[comboActive].dataset.name);
+  }
+});
 
 // Day chips flip their own aria-pressed rather than rebuilding the row, so a
 // keyboard user's focus stays on the chip they just pressed.

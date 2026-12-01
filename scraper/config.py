@@ -219,14 +219,14 @@ SCHEDULE_BUILDINGS = [
     "Jacobs Believed in Me Building", "Olin Hall", "Stevenson Center",
     "Wilson Student Teaching Center", "Sarratt Student Center",
     "Alumni Hall", "Cohen Memorial Hall", "Owen Graduate School of Management",
-    "Vanderbilt Law School", "Divinity School", "Peabody Library",
-    "Hill Center for Measurement Science", "Engineering and Science Building",
-    "Vanderbilt Recreation and Wellness Center", "Central Library",
+    "Jean & Alexander Heard Library", "Peabody Library",
+    "Hill Center for Measurement Science", "Science and Engineering Building",
+    "Vanderbilt Recreation and Wellness Center",
     "Blair School of Music", "Student Life Center", "E. Bronson Ingram College",
     "Commons Center", "Rand Hall", "Kissam Center",
     # More academic buildings. Names OSM can't resolve are skipped by
     # campus_geo.locate_buildings, so an entry here never adds a wrong pin.
-    "Benson Hall", "Old Gym", "Jesup Hall", "Wyatt Center", "Ingram Hall",
+    "Benson Science Hall", "Old Gym", "Jesup Hall", "Wyatt Center", "Ingram Hall",
     "Light Hall", "Langford Auditorium", "Eskind Biomedical Library",
     "Medical Research Building III", "Branscomb Quadrangle", "Carmichael Towers",
     "Highland Quadrangle",
@@ -236,6 +236,11 @@ SCHEDULE_BUILDINGS = [
     "Murray House", "Stambaugh House", "Sutherland House", "Crawford House",
     # East/North/West House left out on purpose: names that generic would
     # fuzzy-match the wrong building in match_building rather than none.
+    # Peabody campus — its own quad, a few blocks from the rest of the
+    # buildings above, so it was entirely missing until students asked.
+    # (OSM's own names for these two: a 1910s building keeps its old label.)
+    "Payne Building", "Hobbs Laboratory", "Home Economics Building",
+    "Mayborn Building",
 ]
 
 # ---------------------------------------------------------------------------
