@@ -2078,7 +2078,7 @@ function sortSchedule() {
 const classLabel = c => c.name || c.building;
 const classPhrase = c => (c.name ? `${c.name} at ${c.building}` : c.building);
 function daysText(days) {
-  if (!days.length) return "no days";
+  if (!days.length) return "No days";
   if (days.length === 5 && WEEKDAYS.every(d => days.includes(d))) return "Mon–Fri";
   return days.join(" ");
 }
@@ -2939,13 +2939,13 @@ function topItemsFor(hallName, meal, iso, n, pick = "protein") {
 }
 
 function itemsLine(hallName, meal) {
-  if (!hasMenuOn(hallName, todayKey())) return "no menu posted for today";
-  if (!meal) return "no meal being served then";
+  if (!hasMenuOn(hallName, todayKey())) return "No menu posted for today";
+  if (!meal) return "No meal being served then";
   const items = topItemsFor(hallName, meal, todayKey(), 2, nowPick);
   if (!items.length) {
-    return nowPick === "veg" ? "no vegetarian items with macros at this meal"
-      : nowPick === "light" ? `nothing with ${LIGHT_MIN_PROTEIN}g+ protein and macros at this meal`
-      : "no macro data for this meal yet";
+    return nowPick === "veg" ? "No vegetarian items with macros at this meal"
+      : nowPick === "light" ? `Nothing with ${LIGHT_MIN_PROTEIN}g+ protein and macros at this meal`
+      : "No macro data for this meal yet";
   }
   return items.map(x => nowPick === "light"
     ? `${esc(x.item.name)} — ${round(x.macros.calories)} cal, ${round(x.macros.protein)}g protein`
@@ -4024,7 +4024,7 @@ Promise.all([
 ])
   .then(([menu, nutri]) => boot(menu, nutri))
   .catch(err => {
-    $("stamp").textContent = "failed to load";
+    $("stamp").textContent = "Failed to load";
     $("empty").hidden = false;
     $("empty").textContent = "Could not load menu.json — " + err;
   });
