@@ -18,13 +18,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;450;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<!-- Leaflet + CARTO basemap tiles: both free and keyless, matching the rest
+     of this site's $0/month, no-API-key architecture. -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <style>
   :root {
     --bg:#faf9f4; --surface:#fffefb; --sunken:#f2efe7; --text:#1a1a17; --muted:#6e6e66;
     --faint:#a0a097; --border:#e9e6dd; --border-hov:#d4d0c4;
     --accent:#a68b2c; --accent-soft:#f5efd8; --on-accent:#fcfcfb;
     --veg:#2f8f55; --alrt:#c0532c; --maxw:1360px;
-    --spectrum:linear-gradient(90deg,#c9a227,#2f8f55,#3f6dc7,#7d5bc0,#c94f93,#2f8f8f);
 
     /* Per-hall identity hues. Fixed-order categorical palette, validated
        (CVD + normal-vision separation) against this surface. Light mode puts
@@ -42,7 +47,6 @@
     --faint:#5c5c54; --border:#272724; --border-hov:#3a3a35;
     --accent:#d4b64a; --accent-soft:#2a2418; --on-accent:#131312;
     --veg:#5cc483; --alrt:#e08a5f;
-    --spectrum:linear-gradient(90deg,#d4b64a,#5cc483,#7aa0e8,#a98fe0,#e589c0,#5ec0c0);
 
     /* Same eight hues re-stepped for the dark surface, not an automatic flip. */
     --h1:#3987e5; --h2:#d95926; --h3:#199e70; --h4:#c98500;
@@ -58,8 +62,6 @@
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
     transition:background .35s ease,color .35s ease;
   }
-  body::before { content:""; position:fixed; top:0; left:0; right:0; height:3px;
-    background:var(--spectrum); z-index:50; }
   .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px 90px; }
   /* With viewport-fit=cover a landscape iPhone lets the page run under the
      notch, so the side gutter grows to clear it. */
@@ -73,14 +75,10 @@
   .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .transmit { display:flex; align-items:center; gap:8px; font-family:"Space Mono",monospace;
     font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
-  .dot { width:7px; height:7px; border-radius:50%; background:var(--accent);
-    animation:pulse 2.8s infinite; flex:none; }
   .transmit { min-width:0; }
   /* A scrape that hasn't landed in a day is the page quietly serving
-     yesterday's menus, so it stops pulsing and says so in the warning color. */
+     yesterday's menus, so it says so in the warning color. */
   .transmit.stale { color:var(--alrt); letter-spacing:.06em; }
-  .transmit.stale .dot { background:var(--alrt); animation:none; }
-  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(166,139,44,.4);} 70%{box-shadow:0 0 0 6px rgba(166,139,44,0);} 100%{box-shadow:0 0 0 0 rgba(166,139,44,0);} }
   .btn-ghost { font-family:"Space Mono",monospace; font-size:10.5px; letter-spacing:.1em;
     text-transform:uppercase; color:var(--muted); background:transparent; border:1px solid var(--border);
     border-radius:100px; padding:6px 12px; cursor:pointer;
@@ -91,7 +89,6 @@
   h1.title { font-family:"Fraunces",Georgia,serif; font-weight:600; font-optical-sizing:auto;
     font-size:clamp(32px,5.2vw,48px); line-height:1.02; letter-spacing:-.018em;
     margin:18px 0 12px; text-align:center; }
-  h1.title .glow { color:var(--accent); }
   .dash { display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
     gap:6px 14px; font-family:"Space Mono",monospace; font-size:11.5px; color:var(--faint); }
   .dash b { color:var(--text); font-weight:700; }
@@ -137,6 +134,26 @@
   .hiding[hidden] { display:none; }
   .hiding b { font-family:"Space Mono",monospace; font-size:10px; font-weight:400;
     letter-spacing:.12em; text-transform:uppercase; margin-right:4px; }
+  /* Nearby map. Rounded to match the panels around it; Leaflet's own chrome
+     (zoom buttons, attribution) is restyled rather than hidden — the
+     attribution line is required by the tile provider. */
+  .nearby-map { height:300px; border-radius:12px; overflow:hidden;
+    border:1px solid var(--border); background:var(--sunken); }
+  .nearby-map .leaflet-control-zoom a { font-family:"Inter",sans-serif; color:var(--text);
+    background:var(--surface); border-color:var(--border) !important; }
+  .nearby-map .leaflet-control-zoom a:hover { background:var(--sunken); }
+  .nearby-map .leaflet-control-attribution { background:color-mix(in srgb, var(--surface) 85%, transparent);
+    color:var(--faint); font-size:10px; }
+  .nearby-map .leaflet-control-attribution a { color:var(--muted); }
+  .map-pin { display:inline-block; width:14px; height:14px; border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg); background:var(--hall,var(--accent)); border:2px solid var(--surface);
+    box-shadow:0 1px 3px rgba(0,0,0,.35); cursor:pointer; }
+  .map-pin.origin { display:block; background:var(--text); width:11px; height:11px; border-radius:50%;
+    transform:none; box-shadow:0 0 0 4px color-mix(in srgb, var(--text) 18%, transparent); }
+  .map-pop { font-family:"Inter",sans-serif; font-size:12.5px; }
+  .map-pop b { font-family:"Fraunces",Georgia,serif; font-size:13.5px; display:block; margin-bottom:2px; }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background:var(--surface); color:var(--text); }
+
   /* First-visit nudge on Nearby. One line, gone for good once dismissed. */
   .first-hint { display:flex; align-items:center; gap:10px; flex-wrap:wrap;
     background:var(--accent-soft); border:1px solid var(--border); border-radius:12px;
@@ -517,10 +534,10 @@
 <div class="wrap">
   <header class="mast">
     <div class="topbar">
-      <div class="transmit"><span class="dot"></span><span id="stamp">loading…</span></div>
+      <div class="transmit"><span id="stamp">loading…</span></div>
       <button class="btn-ghost" id="theme" type="button">Dark</button>
     </div>
-    <h1 class="title">Anchor <span class="glow">Eats</span></h1>
+    <h1 class="title">Anchor Eats</h1>
     <div class="dash" id="dash"></div>
     <div class="tabs" role="tablist" aria-label="Views">
       <!-- Roving tabindex: only the selected tab is in the Tab order; the
@@ -625,6 +642,12 @@
         <div class="chips" id="nearby-pick" role="group" aria-labelledby="nearby-pick-label"></div>
       </div>
       <div id="nearby-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Map</h2>
+      <p class="sub">Every dining hall, where it actually is. Tap a pin for its menu.</p>
+      <div class="nearby-map" id="nearby-map"></div>
     </section>
 
     <section class="panel">
@@ -2925,6 +2948,72 @@ function renderRightNow() {
     const again = [...el.querySelectorAll("[data-now-hall]")].find(b => b.dataset.nowHall === focused);
     if (again) again.focus({ preventScroll: true });
   }
+  renderNearbyMap(halls, route);
+}
+
+/* ── Nearby map ─────────────────────────────────────────────────────────
+   Plain OpenStreetMap tiles — no key, no account, no per-request cost, same
+   as every other data source this site uses. One tile style for both
+   themes (OSM doesn't publish a keyless dark set); a CSS filter dims it to
+   fit the dark page instead. Built once, lazily — Leaflet can't size itself
+   inside a hidden tab, so the first paint waits until the Nearby view is
+   actually on screen, and invalidateSize() runs on every switch back to it
+   in case the window was resized while it was hidden. */
+const nearbyMap = { map: null, tiles: null, markers: [] };
+const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const OSM_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+
+function ensureNearbyMap() {
+  if (nearbyMap.map || typeof L === "undefined") return;
+  const map = L.map("nearby-map", { scrollWheelZoom: false }).setView([CAMPUS_LAT, CAMPUS_LON], 15);
+  nearbyMap.tiles = L.tileLayer(OSM_URL, { attribution: OSM_ATTR, subdomains: "abc", maxZoom: 19 }).addTo(map);
+  nearbyMap.map = map;
+  paintMapTheme();
+}
+
+function paintMapTheme() {
+  const el = document.getElementById("nearby-map");
+  if (!el) return;
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  // Invert-then-hue-rotate turns the light OSM tiles into a dark map without
+  // a second (keyed) tile source; the pins sit in their own layer so they
+  // keep their real colors.
+  el.querySelector(".leaflet-tile-pane")?.style.setProperty("filter",
+    dark ? "invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)" : "");
+}
+
+function pinIcon(className) {
+  return L.divIcon({ className: "", html: `<span class="map-pin ${className}"></span>`,
+    iconSize: [14, 14], iconAnchor: [7, 12], popupAnchor: [0, -12] });
+}
+
+// Called every minute (same cadence as renderRightNow), so markers are
+// rebuilt rather than diffed — a map of ~15 pins is cheap to redraw and this
+// keeps it from drifting out of sync with which hall the list currently ranks
+// first.
+function renderNearbyMap(halls, route) {
+  if (typeof L === "undefined") return;
+  ensureNearbyMap();
+  const map = nearbyMap.map;
+  for (const m of nearbyMap.markers) map.removeLayer(m);
+  nearbyMap.markers = [];
+
+  for (const h of halls) {
+    const open = hallOpenState(h).open;
+    const marker = L.marker([h.lat, h.lon], { icon: pinIcon("") }).addTo(map);
+    marker.getElement()?.querySelector(".map-pin")?.style.setProperty("--hall", `var(--h${hallHue(h)})`);
+    marker.bindPopup(`<div class="map-pop"><b>${esc(hallShort(h.name))}</b>${open ? "Open now" : "Closed now"}</div>`);
+    marker.on("click", () => showHallInMenus(h.name, $("nearby-list").dataset.meal || null));
+    nearbyMap.markers.push(marker);
+  }
+  // route.from is campus center by default, or wherever the schedule says
+  // you're walking from — the one point on the map that isn't a hall.
+  if (route && route.from) {
+    const origin = L.marker([route.from.lat, route.from.lon], { icon: pinIcon("origin") })
+      .bindPopup(`<div class="map-pop"><b>${esc(route.from.name)}</b>Your start point</div>`)
+      .addTo(map);
+    nearbyMap.markers.push(origin);
+  }
 }
 
 // Tapping a suggestion opens that hall's menu on the Menus tab: today, the
@@ -3663,7 +3752,7 @@ function setView(name) {
     $(viewId).hidden = !on;
   }
   if (name === "nash") renderNash();
-  if (name === "nearby") renderNearby();
+  if (name === "nearby") { renderNearby(); setTimeout(() => nearbyMap.map && nearbyMap.map.invalidateSize(), 0); }
   if (name === "track") renderTracker();
   try { localStorage.setItem("dining-view", name); } catch (e) {}
 }
@@ -3785,6 +3874,7 @@ themeBtn.addEventListener("click", () => {
   document.documentElement.setAttribute("data-theme", next);
   try { localStorage.setItem("dining-theme", next); } catch (e) {}
   paintTheme();
+  paintMapTheme();
 });
 paintTheme();
 loadMenuPrefs();
