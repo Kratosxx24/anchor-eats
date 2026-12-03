@@ -16,7 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="Anchor Eats" />
 <script>try{var t=localStorage.getItem('dining-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script>
-// Trial skins. Each loads its own Google Fonts only when picked.
+// Skins. Clear is the default for anyone who has not picked one; a saved
+// choice (including "classic") still wins. Each loads its fonts only when used.
 window.SKINS = {
   classic: { label: "Classic", fonts: "" },
   clear: { label: "Clear", fonts: "family=Inter:wght@400;500;600;650;700;800" },
@@ -25,7 +26,7 @@ window.SKINS = {
   pop: { label: "Pop", fonts: "family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500" }
 };
 window.applySkin = function (name) {
-  var sk = window.SKINS[name] ? name : "classic", el = document.documentElement;
+  var sk = window.SKINS[name] ? name : "clear", el = document.documentElement;
   if (sk === "classic") el.removeAttribute("data-skin"); else el.setAttribute("data-skin", sk);
   var f = window.SKINS[sk].fonts;
   if (f && !document.getElementById("skin-font-" + sk)) {
@@ -36,7 +37,7 @@ window.applySkin = function (name) {
   }
   return sk;
 };
-try { window.applySkin(localStorage.getItem("dining-skin")); } catch (e) { window.applySkin("classic"); }
+try { window.applySkin(localStorage.getItem("dining-skin")); } catch (e) { window.applySkin("clear"); }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
