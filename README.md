@@ -1,5 +1,7 @@
 # Anchor Eats
 
+![Anchor Eats screenshot](.github/screenshot.png)
+
 **Live:** https://kratosxx24.github.io/anchor-eats/
 
 Every Vanderbilt campus dining menu — with calories and macros — scraped every
