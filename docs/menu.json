@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:50:56.969307+00:00",
+  "generated_at": "2026-12-06T18:00:58.243238+00:00",
   "campus_date": "2026-12-06",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
@@ -107,7 +107,7 @@
     {
       "id": 2,
       "name": "The Commons Dining Center",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -369,7 +369,7 @@
     {
       "id": 20,
       "name": "Rothschild Dining Center - Contains Peanuts & Tree Nuts",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -436,15 +436,11 @@
     {
       "id": 21,
       "name": "Café Carmichael - Contains Peanuts & Tree Nuts",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
-            "07:00",
-            "17:00"
-          ],
-          [
-            "07:00",
+            "09:00",
             "17:00"
           ]
         ],
@@ -649,7 +645,7 @@
     {
       "id": 13,
       "name": "Commons Munchie",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -701,7 +697,7 @@
     {
       "id": 15,
       "name": "Highland Munchie",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -755,7 +751,7 @@
     {
       "id": 16,
       "name": "Highland Hotline",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -857,7 +853,7 @@
     {
       "id": 14,
       "name": "Kissam Munchie",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
