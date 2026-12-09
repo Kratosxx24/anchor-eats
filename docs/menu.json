@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-08T18:48:44.409030+00:00",
+  "generated_at": "2026-12-09T05:56:39.482237+00:00",
   "campus_date": "2026-12-08",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
   "menu_count": 50,
-  "item_count": 1430,
+  "item_count": 1428,
   "nutrition": {
     "cached_recipes": 1257,
     "with_macros": 1255,
-    "recipes_covered": 552,
-    "recipes_total": 585
+    "recipes_covered": 550,
+    "recipes_total": 583
   },
   "tags": [
     "Vegetarian",
@@ -56,7 +56,7 @@
     {
       "id": 1,
       "name": "Rand Dining Center",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -107,7 +107,7 @@
     {
       "id": 2,
       "name": "The Commons Dining Center",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -207,7 +207,7 @@
     {
       "id": 3,
       "name": "The Kitchen at Kissam",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -298,7 +298,7 @@
     {
       "id": 11,
       "name": "E. Bronson Ingram Dining Center",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -369,7 +369,7 @@
     {
       "id": 20,
       "name": "Rothschild Dining Center - Contains Peanuts & Tree Nuts",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -436,7 +436,7 @@
     {
       "id": 21,
       "name": "Café Carmichael - Contains Peanuts & Tree Nuts",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -483,7 +483,7 @@
     {
       "id": 4,
       "name": "The Pub at Overcup Oak",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -530,7 +530,7 @@
     {
       "id": 19,
       "name": "Zeppos Dining",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -593,7 +593,7 @@
     {
       "id": 12,
       "name": "Rand Munchie",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -751,7 +751,7 @@
     {
       "id": 16,
       "name": "Highland Hotline",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -905,7 +905,7 @@
     {
       "id": 17,
       "name": "Local Java Cafe at Alumni",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -952,7 +952,7 @@
     {
       "id": 22,
       "name": "West End Bagel Co.",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -998,7 +998,7 @@
     {
       "id": 5,
       "name": "VandyBlenz",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -1023,7 +1023,7 @@
     {
       "id": 18,
       "name": "Wasabi",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -1127,7 +1127,7 @@
     {
       "id": 8,
       "name": "Suzie's MRB III",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -10335,7 +10335,7 @@
       "menu_oid": 9561182,
       "date": "2026-12-08",
       "meal": "Lunch",
-      "item_count": 37,
+      "item_count": 36,
       "categories": [
         {
           "name": "Grill Bun",
@@ -10430,14 +10430,6 @@
                 "Egg",
                 "Gluten",
                 "Vegetarian"
-              ]
-            },
-            {
-              "name": "Ritz Crackers",
-              "serving_size": "cracker(s)",
-              "tags": [
-                "Gluten",
-                "Soy"
               ]
             }
           ]
@@ -10733,7 +10725,7 @@
       "menu_oid": 9561183,
       "date": "2026-12-08",
       "meal": "Dinner",
-      "item_count": 25,
+      "item_count": 24,
       "categories": [
         {
           "name": "Chef's Table Main",
@@ -10807,17 +10799,6 @@
                 "Dairy",
                 "Egg",
                 "Gluten",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Walnut Crisp Cookies",
-              "serving_size": "Cookie(s)",
-              "tags": [
-                "Dairy",
-                "Egg",
-                "Gluten",
-                "Tree Nut",
                 "Vegetarian"
               ]
             }
@@ -15673,7 +15654,7 @@
     {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
-      "menu_oid": 9636229,
+      "menu_oid": 9659433,
       "date": "2026-12-08",
       "meal": "Daily Offerings",
       "item_count": 19,
@@ -15877,7 +15858,7 @@
     {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
-      "menu_oid": 9636232,
+      "menu_oid": 9659436,
       "date": "2026-12-09",
       "meal": "Daily Offerings",
       "item_count": 19,
