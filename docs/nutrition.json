@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-10T09:50:21.140928+00:00",
- "item_count": 1285,
+ "generated_at": "2026-12-11T05:59:47.303355+00:00",
+ "item_count": 1286,
  "items": {
   "1000 island dressing|2 oz. portion": {
    "name": "1000 Island Dressing",
@@ -10610,7 +10610,7 @@
    "potassium": 25.0,
    "vitamin_c": null,
    "ingredients": "COCOA POWDER, SILICON DIOXIDE (ANTI-CAKING AGENT).",
-   "_seen": "2026-12-08",
+   "_seen": "2026-12-10",
    "_v": 2
   },
   "coconut beef korma|4 oz. portion": {
@@ -12535,7 +12535,7 @@
    "incomplete": [
     "calcium"
    ],
-   "_seen": "2026-12-08",
+   "_seen": "2026-12-10",
    "_v": 2
   },
   "deep fried sweet plantains|3 oz. portion": {
@@ -18116,7 +18116,7 @@
    "potassium": null,
    "vitamin_c": 0.0,
    "ingredients": "HONEY",
-   "_seen": "2026-12-08",
+   "_seen": "2026-12-10",
    "_v": 2
   },
   "honey cup|1 packet": {
@@ -18281,7 +18281,7 @@
    "iron": 0.1,
    "potassium": 180.0,
    "vitamin_c": null,
-   "_seen": "2026-12-08",
+   "_seen": "2026-12-10",
    "_v": 2
   },
   "hot & sour cabbage stir fry|4 oz. portion": {
@@ -21102,7 +21102,7 @@
    "potassium": 0.0,
    "vitamin_c": null,
    "ingredients": "CANOLA OIL WITH TBHQ, CITRIC ACID, AND DIMETHYLPOLYSILOXANE.",
-   "_seen": "2026-12-08",
+   "_seen": "2026-12-10",
    "_v": 2
   },
   "loaded fries|10 oz portion": {
@@ -23364,7 +23364,7 @@
    "potassium": 170.0,
    "vitamin_c": null,
    "ingredients": "OATMILK (WATER, OATS), SUNFLOWER OIL, MINERALS (DIPOTASSIUM PHOSPHATE, CALCIUM CARBONATE, TRICALCIUM PHOSPHATE), SEA SALT.",
-   "_seen": "2026-12-08",
+   "_seen": "2026-12-10",
    "_v": 2
   },
   "oat milk|8 oz. portion": {
@@ -24425,7 +24425,7 @@
    "potassium": 0.0,
    "vitamin_c": null,
    "ingredients": "BLACK PEPPERCORNS.",
-   "_seen": "2026-12-08",
+   "_seen": "2026-12-10",
    "_v": 2
   },
   "peruvian aji verde|2 oz. portion": {
@@ -32362,7 +32362,7 @@
    "potassium": null,
    "vitamin_c": null,
    "ingredients": "DEXTROSE, STEVIA EXTRACT (REBIANA).",
-   "_seen": "2026-12-08",
+   "_seen": "2026-12-10",
    "_v": 2
   },
   "stir fried baby corn & green beans|4 oz. portion": {
@@ -33197,7 +33197,7 @@
    "potassium": 370.0,
    "vitamin_c": null,
    "ingredients": "ROASTED SUNFLOWER SEEDS, SUGAR, MONO-DIGLYCERIDES (VEGAN SOURCED), AND SALT.",
-   "_seen": "2026-12-08",
+   "_seen": "2026-12-10",
    "_v": 2
   },
   "sushi rice|6 oz. portion": {
@@ -33548,6 +33548,31 @@
    "calcium": 75.0,
    "iron": 1.49,
    "potassium": 390.0,
+   "vitamin_c": null,
+   "ingredients": "SWEET POTATO PUREE, CORNSTARCH, RICE FLOUR, CHICKPEA FLOUR, SUNFLOWER OIL, WATER, GUAR GUM, XANTHAN GUM, YEAST, LEAVENING (SODIUM BICARBONATE, SODIUM ACID PYROPHOSPHATE), VEGETABLE FIBERS (PSYLLIUM, POTATO), SALT, ENZYMES.",
+   "_seen": "2026-12-10",
+   "_v": 2
+  },
+  "sweet potato flatbread|1/3 flatbread": {
+   "name": "Sweet Potato Flatbread",
+   "serving": "1/3 flatbread (56g)",
+   "grams": 56.0,
+   "servings_per_container": 1.0,
+   "calories": 170.0,
+   "fat": 4.0,
+   "sat_fat": 0.0,
+   "trans_fat": 0.0,
+   "cholesterol": 0.0,
+   "sodium": 350.0,
+   "carbs": 30.0,
+   "fiber": 3.0,
+   "sugars": 0.5,
+   "added_sugars": 0.0,
+   "protein": 3.0,
+   "vitamin_d": 0.0,
+   "calcium": 25.0,
+   "iron": 0.5,
+   "potassium": 130.0,
    "vitamin_c": null,
    "ingredients": "SWEET POTATO PUREE, CORNSTARCH, RICE FLOUR, CHICKPEA FLOUR, SUNFLOWER OIL, WATER, GUAR GUM, XANTHAN GUM, YEAST, LEAVENING (SODIUM BICARBONATE, SODIUM ACID PYROPHOSPHATE), VEGETABLE FIBERS (PSYLLIUM, POTATO), SALT, ENZYMES.",
    "_seen": "2026-12-10",
@@ -34044,7 +34069,7 @@
    "_v": 2
   },
   "tea assorted regular blend 6 flavors bigelow|6/18 ct": {
-   "_seen": "2026-12-08",
+   "_seen": "2026-12-10",
    "_v": 2
   },
   "tempura battered portobello mushrooms|3 oz. portion": {
