@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-16T06:00:50.267748+00:00",
+  "generated_at": "2026-12-16T17:26:17.779454+00:00",
   "campus_date": "2026-12-16",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
-  "menu_count": 18,
-  "item_count": 477,
+  "menu_count": 40,
+  "item_count": 1122,
   "nutrition": {
-    "cached_recipes": 1351,
-    "with_macros": 1349,
-    "recipes_covered": 314,
-    "recipes_total": 340
+    "cached_recipes": 1358,
+    "with_macros": 1356,
+    "recipes_covered": 476,
+    "recipes_total": 502
   },
   "tags": [
     "Vegetarian",
@@ -56,21 +56,11 @@
     {
       "id": 1,
       "name": "Rand Dining Center",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
-        "Monday": [
-          [
-            "07:00",
-            "15:00"
-          ]
-        ],
-        "Tuesday": [
-          [
-            "07:00",
-            "15:00"
-          ]
-        ],
+        "Monday": [],
+        "Tuesday": [],
         "Wednesday": [
           [
             "07:00",
@@ -100,14 +90,14 @@
           ]
         ]
       },
-      "menu_count": 0,
+      "menu_count": 6,
       "lat": 36.144841,
       "lon": -86.803168
     },
     {
       "id": 2,
       "name": "The Commons Dining Center",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -200,14 +190,14 @@
           ]
         ]
       },
-      "menu_count": 4,
+      "menu_count": 8,
       "lat": 36.141792,
       "lon": -86.797115
     },
     {
       "id": 3,
       "name": "The Kitchen at Kissam",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -291,14 +281,14 @@
         ],
         "Saturday": []
       },
-      "menu_count": 3,
+      "menu_count": 6,
       "lat": 36.14944,
       "lon": -86.801799
     },
     {
       "id": 11,
       "name": "E. Bronson Ingram Dining Center",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -340,14 +330,14 @@
         ],
         "Saturday": []
       },
-      "menu_count": 2,
+      "menu_count": 4,
       "lat": 36.148647,
       "lon": -86.803378
     },
     {
       "id": 20,
       "name": "Rothschild Dining Center - Contains Peanuts & Tree Nuts",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -400,7 +390,7 @@
     {
       "id": 21,
       "name": "Café Carmichael - Contains Peanuts & Tree Nuts",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -440,28 +430,18 @@
         ],
         "Saturday": []
       },
-      "menu_count": 3,
+      "menu_count": 6,
       "lat": 36.147585,
       "lon": -86.805679
     },
     {
       "id": 4,
       "name": "The Pub at Overcup Oak",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
-        "Monday": [
-          [
-            "11:00",
-            "22:00"
-          ]
-        ],
-        "Tuesday": [
-          [
-            "11:00",
-            "22:00"
-          ]
-        ],
+        "Monday": [],
+        "Tuesday": [],
         "Wednesday": [
           [
             "11:00",
@@ -479,7 +459,7 @@
     {
       "id": 19,
       "name": "Zeppos Dining",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -535,33 +515,18 @@
         ],
         "Saturday": []
       },
-      "menu_count": 2,
+      "menu_count": 4,
       "lat": 36.146809,
       "lon": -86.807275
     },
     {
       "id": 12,
       "name": "Rand Munchie",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
-        "Sunday": [
-          [
-            "17:00",
-            "22:00"
-          ]
-        ],
-        "Monday": [
-          [
-            "07:00",
-            "22:00"
-          ]
-        ],
-        "Tuesday": [
-          [
-            "07:00",
-            "22:00"
-          ]
-        ],
+        "Sunday": [],
+        "Monday": [],
+        "Tuesday": [],
         "Wednesday": [
           [
             "07:00",
@@ -580,12 +545,7 @@
             "20:00"
           ]
         ],
-        "Saturday": [
-          [
-            "08:00",
-            "20:00"
-          ]
-        ]
+        "Saturday": []
       },
       "menu_count": 0,
       "lat": 36.144841,
@@ -700,7 +660,7 @@
     {
       "id": 16,
       "name": "Highland Hotline",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -854,21 +814,11 @@
     {
       "id": 17,
       "name": "Local Java Cafe at Alumni",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
-        "Monday": [
-          [
-            "07:00",
-            "16:00"
-          ]
-        ],
-        "Tuesday": [
-          [
-            "07:00",
-            "16:00"
-          ]
-        ],
+        "Monday": [],
+        "Tuesday": [],
         "Wednesday": [
           [
             "07:00",
@@ -884,19 +834,19 @@
         "Friday": [
           [
             "07:00",
-            "16:00"
+            "14:00"
           ]
         ],
         "Saturday": []
       },
-      "menu_count": 1,
+      "menu_count": 2,
       "lat": 36.151974,
       "lon": -86.796884
     },
     {
       "id": 22,
       "name": "West End Bagel Co.",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -935,7 +885,7 @@
         ],
         "Saturday": []
       },
-      "menu_count": 1,
+      "menu_count": 2,
       "lat": 36.145906,
       "lon": -86.79933
     },
@@ -967,7 +917,7 @@
     {
       "id": 18,
       "name": "Wasabi",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -1007,7 +957,7 @@
     {
       "id": 6,
       "name": "Suzie's Food for Thought Cafe",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -1039,7 +989,7 @@
     {
       "id": 7,
       "name": "Suzie's Blair School of Music",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -1071,7 +1021,7 @@
     {
       "id": 8,
       "name": "Suzie's MRB III",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -1113,7 +1063,7 @@
     {
       "id": 9,
       "name": "Suzie’s Featheringill",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -1678,6 +1628,2751 @@
   "places_checked": "2026-12-16T05:59:57.617347+00:00",
   "places_source": "Google Maps hours (hand-checked) + OpenStreetMap via Overpass",
   "menus": [
+    {
+      "hall": "Rand Dining Center",
+      "hall_id": 1,
+      "menu_oid": 9634022,
+      "date": "2026-12-16",
+      "meal": "Breakfast",
+      "item_count": 36,
+      "categories": [
+        {
+          "name": "Fresh Mex Base",
+          "items": [
+            {
+              "name": "Yellow Rice",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Main",
+          "items": [
+            {
+              "name": "Southwestern Vegetable Frittata",
+              "serving_size": "1 piece",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Toppings",
+          "items": [
+            {
+              "name": "Avocado Pulp",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Fire Roasted Jalapeno Salsa",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pickled Red Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chef's Table Main",
+          "items": [
+            {
+              "name": "Breakfast Burrito",
+              "serving_size": "1 burrito",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chef's Table Side",
+          "items": [
+            {
+              "name": "Hashbrown Patty",
+              "serving_size": "4.5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Meat",
+          "items": [
+            {
+              "name": "Diced Ham",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Banana Bread",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Chocolate Muffin",
+              "serving_size": "1 muffin",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Everything Bagel",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Gluten",
+                "Sesame",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Wheat Bagel",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Fruit",
+          "items": [
+            {
+              "name": "Diced Cantaloupe",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Red Seedless Grapes",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Dairy Free Vanilla Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Low Fat Strawberry Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Vanilla Greek Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Composed",
+          "items": [
+            {
+              "name": "Overnight Chia Oats",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Craisins",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Light Brown Sugar",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Toasted Coconut",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Omelet Egg",
+          "items": [
+            {
+              "name": "Cracked Eggs",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Egg",
+                "Features Local Ingredient"
+              ]
+            },
+            {
+              "name": "Vegan Egg",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Omelet Meat",
+          "items": [
+            {
+              "name": "Crumbled Bacon",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Plant-Based Chipotle Chorizo",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Omelet Veggies",
+          "items": [
+            {
+              "name": "Diced Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Diced Tomatoes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Housemade Pico de Gallo",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Mushroom",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spinach",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Omelet Cheese",
+          "items": [
+            {
+              "name": "Shredded Cheddar Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Southern Breakfast",
+          "items": [
+            {
+              "name": "Bacon",
+              "serving_size": "2 strips",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Biscuit",
+              "serving_size": "1 biscuit",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Chicken Sausage Links",
+              "serving_size": "1 link",
+              "tags": [
+                "Halal"
+              ]
+            },
+            {
+              "name": "Scrambled Eggs",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Egg",
+                "Features Local Ingredient",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Self-Serve",
+          "items": [
+            {
+              "name": "Maple Pancake Syrup",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "Rand Dining Center",
+      "hall_id": 1,
+      "menu_oid": 9634023,
+      "date": "2026-12-16",
+      "meal": "Lunch",
+      "item_count": 120,
+      "categories": [
+        {
+          "name": "Fresh Mex Base",
+          "items": [
+            {
+              "name": "Cilantro-Lime Rice",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Main",
+          "items": [
+            {
+              "name": "Chicken Mojo",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Toppings",
+          "items": [
+            {
+              "name": "Avocado Pulp",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Fire Roasted Jalapeno Salsa",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Mango Habanero Salsa",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Salsa Verde",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Lettuce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sour Cream Drizzle",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Side",
+          "items": [
+            {
+              "name": "Charro Beans",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Mexican Street Corn",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Soy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Bread",
+          "items": [
+            {
+              "name": "12\" Spinach Tortilla",
+              "serving_size": "1 tortilla",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "GF White Bread",
+              "serving_size": "1 slice",
+              "tags": []
+            },
+            {
+              "name": "Pretzel Roll",
+              "serving_size": "1 roll",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Whole Wheat Tortilla",
+              "serving_size": "1 tortilla",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Meat",
+          "items": [
+            {
+              "name": "Bacon",
+              "serving_size": "2 strips",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Deli Ham",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Deli Salami",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Vegan Deli Slices",
+              "serving_size": "2.5 oz. portion",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Cheese",
+          "items": [
+            {
+              "name": "Sliced American Cheese",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Sliced Pepper Jack Cheese",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Sliced Swiss Cheese",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Topping",
+          "items": [
+            {
+              "name": "Banana Pepper",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Hummus",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Sesame",
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Tomatoes",
+              "serving_size": "1 slice",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Dressings",
+          "items": [
+            {
+              "name": "Basil Aioli",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Honey Mustard Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Oil & Vinegar Blend",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Yellow Mustard",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Side",
+          "items": [
+            {
+              "name": "Dill Pickle Spear",
+              "serving_size": "1 spear",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Grill Main",
+          "items": [
+            {
+              "name": "Philly Cheesesteak",
+              "serving_size": "1 sandwich",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Sesame"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Grill Side",
+          "items": [
+            {
+              "name": "Curly Fries",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Grill Toppings",
+          "items": [
+            {
+              "name": "Cheese Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Caramel Cheesecake",
+              "serving_size": "1 tart",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Lemon Pound Cake",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Ube Rice Crispie Treats",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Pork",
+                "Sesame"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Banana Pepper",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Cherry Tomatoes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Edamame",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Cucumber",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spinach",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Stuffed Olive",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Chopped Egg",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Feta Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Plain Greek Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Shredded Vegan Coconut Mozzarella Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Meats & Tofu",
+          "items": [
+            {
+              "name": "Crumbled Bacon",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Grilled Tofu",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Soy",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Craisins",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "Balsamic Vinaigrette",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Caesar Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Fish"
+              ]
+            },
+            {
+              "name": "Ranch Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mediterranean Base",
+          "items": [
+            {
+              "name": "Baby Arugula",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mediterranean Main",
+          "items": [
+            {
+              "name": "Harissa Chicken",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mediterranean Side",
+          "items": [
+            {
+              "name": "Grilled Naan",
+              "serving_size": "1/2 naan",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Falafel",
+              "serving_size": "3 falafels",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mediterranean Toppings",
+          "items": [
+            {
+              "name": "Bruschetta",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Garlic Hummus",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Sesame",
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Marinated Mushrooms",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Sesame",
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Roasted Red Pepper",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pepperoncini",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Grape Tomatoes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mediterranean Sauces",
+          "items": [
+            {
+              "name": "Basil Pesto",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Harissa Vinaigrette",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mongolian Base",
+          "items": [
+            {
+              "name": "Rice Noodles",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mongolian Main",
+          "items": [
+            {
+              "name": "Sweet & Sour Chicken",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mongolian Veggies",
+          "items": [
+            {
+              "name": "Baby Corn",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Broccoli Floret",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Diced Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Mushroom",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Scallions",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mongolian Side",
+          "items": [
+            {
+              "name": "Pork & Vegetable Eggroll",
+              "serving_size": "1 eggroll",
+              "tags": [
+                "Egg",
+                "Gluten",
+                "Pork",
+                "Soy"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mongolian Sauces",
+          "items": [
+            {
+              "name": "Sweet Thai Chili Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Yum Yum Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Egg"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Base",
+          "items": [
+            {
+              "name": "Spaghetti Noodles",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Sauces",
+          "items": [
+            {
+              "name": "Alfredo Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Meat",
+          "items": [
+            {
+              "name": "Italian Crumbles",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Baked Lemon Rosemary Chicken",
+              "serving_size": "1 piece",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Veggies",
+          "items": [
+            {
+              "name": "Roasted Brussels Sprouts",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Toppings",
+          "items": [
+            {
+              "name": "Crushed Red Pepper",
+              "serving_size": "1 tsp.",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Bread",
+          "items": [
+            {
+              "name": "Garlic Breadstick",
+              "serving_size": "1 breadstick",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Simply Made Grain",
+          "items": [
+            {
+              "name": "Green Lentils Cooked",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Simply Made Protein",
+          "items": [
+            {
+              "name": "Grilled Chicken Breast",
+              "serving_size": "1 piece",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Simply Made Veggies",
+          "items": [
+            {
+              "name": "Roasted Squash & Zucchini",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Soup",
+          "items": [
+            {
+              "name": "Potato Leek Soup",
+              "serving_size": "6 oz. portion",
+              "tags": [
+                "Dairy",
+                "Soy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Beverages",
+          "items": [
+            {
+              "name": "2% Reduced Fat Milk",
+              "serving_size": "Cup",
+              "tags": [
+                "Dairy"
+              ]
+            },
+            {
+              "name": "Caramel Syrup",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Cranberry Juice",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Dispenser Stubborn Cola",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "English Breakfast Tea",
+              "serving_size": "1 tea bag",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Fruit Punch Gatorade",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Herbal Mint Tea",
+              "serving_size": "1 tea bag",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Light Roast Coffee",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Monin Vanilla Syrup",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Orange Gatorade",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Original Coffee Creamer",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy"
+              ]
+            },
+            {
+              "name": "Stubborn Agave Vanilla Cream Soda",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Stubborn Zero Sugar Cola",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Tropicana Lemonade",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Whole Milk",
+              "serving_size": "Cup",
+              "tags": [
+                "Dairy"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit",
+          "items": [
+            {
+              "name": "Banana",
+              "serving_size": "1 banana",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Alternative Cooler",
+          "items": [
+            {
+              "name": "Chocolate Chunk Brownie",
+              "serving_size": "1 brownie",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Peanut",
+                "Soy",
+                "Tree Nut"
+              ]
+            },
+            {
+              "name": "GF Double Chocolate Muffin",
+              "serving_size": "1 muffin",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "GF Tortilla Wrap",
+              "serving_size": "1 tortilla",
+              "tags": [
+                "Soy"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Condiments",
+          "items": [
+            {
+              "name": "Assorted Jelly",
+              "serving_size": "1 packet",
+              "tags": []
+            },
+            {
+              "name": "Cream Cheese",
+              "serving_size": "1 packet",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Honey Cup",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Ketchup",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Mayonnaise",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Splenda",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Strawberry Cream Cheese",
+              "serving_size": "1 packet",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Sugar in the Raw",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sweet-N-Low",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Yellow Mustard",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            }
+          ]
+        },
+        {
+          "name": "Self-Serve",
+          "items": [
+            {
+              "name": "Cheerios",
+              "serving_size": "2 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Frosted Flakes",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Raisin Bran",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "Rand Dining Center",
+      "hall_id": 1,
+      "menu_oid": 9596393,
+      "date": "2026-12-16",
+      "meal": "Dinner",
+      "item_count": 6,
+      "categories": [
+        {
+          "name": "Rand Munchie Dessert",
+          "items": [
+            {
+              "name": "Yellow Cupcake w/ Vanilla Icing",
+              "serving_size": "1 cupcake",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rand Munchie Main",
+          "items": [
+            {
+              "name": "Commodore Tso Tofu",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rand Munchie Sauce",
+          "items": [
+            {
+              "name": "Sambal Chili Sauce",
+              "serving_size": "1 tbsp.",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Yum Yum Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Egg"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rand Munchie Side",
+          "items": [
+            {
+              "name": "Jasmine Rice",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Vegetable Medley Stir-Fry",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Soy",
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "Rand Dining Center",
+      "hall_id": 1,
+      "menu_oid": 9655344,
+      "date": "2026-12-17",
+      "meal": "Breakfast",
+      "item_count": 23,
+      "categories": [
+        {
+          "name": "Fresh Mex Base",
+          "items": [
+            {
+              "name": "Yellow Rice",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Main",
+          "items": [
+            {
+              "name": "Southwestern Vegetable Frittata",
+              "serving_size": "1 piece",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Toppings",
+          "items": [
+            {
+              "name": "Avocado Pulp",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Fire Roasted Jalapeno Salsa",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pickled Red Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Banana Bread",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Chocolate Muffin",
+              "serving_size": "1 muffin",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Everything Bagel",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Gluten",
+                "Sesame",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Wheat Bagel",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Fruit",
+          "items": [
+            {
+              "name": "Diced Cantaloupe",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Red Seedless Grapes",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Dairy Free Vanilla Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Low Fat Strawberry Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Vanilla Greek Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Composed",
+          "items": [
+            {
+              "name": "Overnight Chia Oats",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Craisins",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Light Brown Sugar",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Toasted Coconut",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Southern Breakfast",
+          "items": [
+            {
+              "name": "Bacon",
+              "serving_size": "2 strips",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Biscuit",
+              "serving_size": "1 biscuit",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Chicken Sausage Links",
+              "serving_size": "1 link",
+              "tags": [
+                "Halal"
+              ]
+            },
+            {
+              "name": "Scrambled Eggs",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Egg",
+                "Features Local Ingredient",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Self-Serve",
+          "items": [
+            {
+              "name": "Maple Pancake Syrup",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "Rand Dining Center",
+      "hall_id": 1,
+      "menu_oid": 9649355,
+      "date": "2026-12-17",
+      "meal": "Lunch",
+      "item_count": 90,
+      "categories": [
+        {
+          "name": "Fresh Mex Base",
+          "items": [
+            {
+              "name": "Cilantro-Lime Rice",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Main",
+          "items": [
+            {
+              "name": "Beyond Beef Taco Meat",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Toppings",
+          "items": [
+            {
+              "name": "Avocado Pulp",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Fire Roasted Jalapeno Salsa",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Mango Habanero Salsa",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Salsa Verde",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Lettuce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sour Cream Drizzle",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Side",
+          "items": [
+            {
+              "name": "Fresh Pressed Tortilla",
+              "serving_size": "1 tortilla",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Spiced Black Beans",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Bread",
+          "items": [
+            {
+              "name": "12\" Spinach Tortilla",
+              "serving_size": "1 tortilla",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "GF White Bread",
+              "serving_size": "1 slice",
+              "tags": []
+            },
+            {
+              "name": "Pretzel Roll",
+              "serving_size": "1 roll",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Whole Wheat Tortilla",
+              "serving_size": "1 tortilla",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Meat",
+          "items": [
+            {
+              "name": "Bacon",
+              "serving_size": "2 strips",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Deli Ham",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Deli Salami",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Vegan Deli Slices",
+              "serving_size": "2.5 oz. portion",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Cheese",
+          "items": [
+            {
+              "name": "Sliced American Cheese",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Sliced Pepper Jack Cheese",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Sliced Swiss Cheese",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Topping",
+          "items": [
+            {
+              "name": "Banana Pepper",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Hummus",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Sesame",
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Tomatoes",
+              "serving_size": "1 slice",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Dressings",
+          "items": [
+            {
+              "name": "Basil Aioli",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Honey Mustard Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Oil & Vinegar Blend",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Yellow Mustard",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Side",
+          "items": [
+            {
+              "name": "Dill Pickle Spear",
+              "serving_size": "1 spear",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Brookie",
+              "serving_size": "1 brookie",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Vegan Chocolate Chip Cookies",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Banana Pepper",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Cherry Tomatoes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Edamame",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Cucumber",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spinach",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Stuffed Olive",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Chopped Egg",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Feta Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Plain Greek Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Shredded Vegan Coconut Mozzarella Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Meats & Tofu",
+          "items": [
+            {
+              "name": "Crumbled Bacon",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Grilled Tofu",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Soy",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Craisins",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "Balsamic Vinaigrette",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Caesar Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Fish"
+              ]
+            },
+            {
+              "name": "Ranch Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Base",
+          "items": [
+            {
+              "name": "Penne Pasta",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Sauces",
+          "items": [
+            {
+              "name": "Alfredo Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Meat",
+          "items": [
+            {
+              "name": "Beef Meatballs",
+              "serving_size": "2 meatballs",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Veggies",
+          "items": [
+            {
+              "name": "Roasted Broccoli w/ Garlic",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Toppings",
+          "items": [
+            {
+              "name": "Crushed Red Pepper",
+              "serving_size": "1 tsp.",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Bread",
+          "items": [
+            {
+              "name": "Garlic Breadstick",
+              "serving_size": "1 breadstick",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Simply Made Grain",
+          "items": [
+            {
+              "name": "Tri-Colored Quinoa",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Simply Made Protein",
+          "items": [
+            {
+              "name": "Grilled Chicken Breast",
+              "serving_size": "1 piece",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Simply Made Veggies",
+          "items": [
+            {
+              "name": "Roasted Squash & Zucchini",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Soup",
+          "items": [
+            {
+              "name": "Chicken & Sausage Gumbo",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Pork"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Beverages",
+          "items": [
+            {
+              "name": "2% Reduced Fat Milk",
+              "serving_size": "Cup",
+              "tags": [
+                "Dairy"
+              ]
+            },
+            {
+              "name": "Caramel Syrup",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Decaf Coffee",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Earl Grey Tea",
+              "serving_size": "1 tea bag",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "French Vanilla Creamer",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy"
+              ]
+            },
+            {
+              "name": "Half & Half Creamer",
+              "serving_size": "1 tbsp.",
+              "tags": [
+                "Dairy"
+              ]
+            },
+            {
+              "name": "Lemon Lime Gatorade",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Medium Roast Coffee",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Oat Milk",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Orange Juice",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sobe Yumberry Pomegranate",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Stubborn Soda Black Cherry Soda",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sweet Tea",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Unsweet Tea",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit",
+          "items": [
+            {
+              "name": "Banana",
+              "serving_size": "1 banana",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Alternative Cooler",
+          "items": [
+            {
+              "name": "Chocolate Chunk Brownie",
+              "serving_size": "1 brownie",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Peanut",
+                "Soy",
+                "Tree Nut"
+              ]
+            },
+            {
+              "name": "GF Double Chocolate Muffin",
+              "serving_size": "1 muffin",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "GF White Bread",
+              "serving_size": "1 slice",
+              "tags": []
+            }
+          ]
+        },
+        {
+          "name": "Condiments",
+          "items": [
+            {
+              "name": "Assorted Jelly",
+              "serving_size": "1 packet",
+              "tags": []
+            },
+            {
+              "name": "Cream Cheese",
+              "serving_size": "1 packet",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Honey Cup",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Ketchup",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Saltine Crackers",
+              "serving_size": "1 packet",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Strawberry Cream Cheese",
+              "serving_size": "1 packet",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Sugar in the Raw",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sweet-N-Low",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Self-Serve",
+          "items": [
+            {
+              "name": "Cheerios",
+              "serving_size": "2 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Frosted Flakes",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Rice Krispies",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Gluten"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "Rand Dining Center",
+      "hall_id": 1,
+      "menu_oid": 9596394,
+      "date": "2026-12-17",
+      "meal": "Dinner",
+      "item_count": 6,
+      "categories": [
+        {
+          "name": "Rand Munchie Dessert",
+          "items": [
+            {
+              "name": "Strawberry Matcha Cake",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rand Munchie Main",
+          "items": [
+            {
+              "name": "Baked Tonkatsu",
+              "serving_size": "6 oz. portion",
+              "tags": [
+                "Egg",
+                "Gluten",
+                "Pork"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rand Munchie Sauce",
+          "items": [
+            {
+              "name": "Sambal Chili Sauce",
+              "serving_size": "1 tbsp.",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Yum Yum Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Egg"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rand Munchie Side",
+          "items": [
+            {
+              "name": "Lo Mein Noodles",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Rice Noodles",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "hall": "The Commons Dining Center",
       "hall_id": 2,
@@ -3062,6 +5757,1028 @@
       ]
     },
     {
+      "hall": "The Commons Dining Center",
+      "hall_id": 2,
+      "menu_oid": 9646546,
+      "date": "2026-12-17",
+      "meal": "Breakfast",
+      "item_count": 22,
+      "categories": [
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Apple Turnover",
+              "serving_size": "1 turnover",
+              "tags": [
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Butter",
+              "serving_size": "1 packet",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Cream Cheese",
+              "serving_size": "1 packet",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Ginger Bread",
+              "serving_size": "1 serving",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Fruit",
+          "items": [
+            {
+              "name": "Blackberries",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Diced Cantaloupe",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Diced Pineapple",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Peach Slices",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Red Seedless Grapes",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "White Seedless Grapes",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Cottage Cheese",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Hard Boiled Egg",
+              "serving_size": "1 egg",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Overnight Chia Oats",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Vanilla Yogurt",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Craisins",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Toasted Coconut",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hot Line Main",
+          "items": [
+            {
+              "name": "Scrambled Eggs",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Egg",
+                "Features Local Ingredient",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hot Line Side",
+          "items": [
+            {
+              "name": "BEYOND Meat Sausage Patty",
+              "serving_size": "1 patty",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Biscuit",
+              "serving_size": "1 biscuit",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Pork Sausage Patty",
+              "serving_size": "1 patty",
+              "tags": [
+                "Pork"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hot Line Topping",
+          "items": [
+            {
+              "name": "Light Brown Sugar",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Breakfast Gravy",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Commons Dining Center",
+      "hall_id": 2,
+      "menu_oid": 9646547,
+      "date": "2026-12-17",
+      "meal": "Lunch",
+      "item_count": 28,
+      "categories": [
+        {
+          "name": "Fresh Mex Main",
+          "items": [
+            {
+              "name": "Lentil Taco Filling",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Toppings",
+          "items": [
+            {
+              "name": "Chipotle Lime Crema",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Guacamole",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pico De Gallo",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Cheddar Jack Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Sour Cream",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Side",
+          "items": [
+            {
+              "name": "Corn Tortilla Chips",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Rice Spanish",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Grill Main",
+          "items": [
+            {
+              "name": "Nashville Hot Cauliflower",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Grill Side",
+          "items": [
+            {
+              "name": "Dill Pickle Spear",
+              "serving_size": "1 spear",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Straight Cut Fries",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Grill Toppings",
+          "items": [
+            {
+              "name": "Nashville Hot Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Chocolate Chip Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Brownie",
+              "serving_size": "1 brownie",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Black Beans",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Cherry Tomatoes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Edamame",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Kidney Beans",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Romaine Lettuce",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Beets",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spinach",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Feta Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Shredded Cheddar Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Craisins",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "1000 Island Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Caesar Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Fish"
+              ]
+            },
+            {
+              "name": "Honey Mustard Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Commons Dining Center",
+      "hall_id": 2,
+      "menu_oid": 9646548,
+      "date": "2026-12-17",
+      "meal": "Dinner",
+      "item_count": 31,
+      "categories": [
+        {
+          "name": "Chef's Table Main",
+          "items": [
+            {
+              "name": "Beef Barbacoa",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Halal"
+              ]
+            },
+            {
+              "name": "Pork Barbacoa",
+              "serving_size": "6 oz. portion",
+              "tags": [
+                "Pork",
+                "Features Local Ingredient"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chef's Table Side",
+          "items": [
+            {
+              "name": "Charro Beans",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Corn Tortilla Chips",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Southwest Black Beans",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Yellow Rice",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chef's Table Toppings",
+          "items": [
+            {
+              "name": "Fire Roasted Jalapeno Salsa",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pico De Gallo",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Cheddar Jack Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Sour Cream",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Chocolate Chip Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Tres Leches Cake",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Black Beans",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Broccoli Florettes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Chopped Romaine Lettuce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Garbanzo Beans",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Cucumber",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Red Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spring Salad Mix",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Feta Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Hard Boiled Egg",
+              "serving_size": "1 egg",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Meats & Tofu",
+          "items": [
+            {
+              "name": "Diced Tofu",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Soy",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Craisins",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "1000 Island Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Caesar Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Fish"
+              ]
+            },
+            {
+              "name": "Italian Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Common Table Main",
+          "items": [
+            {
+              "name": "Cajun Spiced Tofu",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Soy",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Common Table Side",
+          "items": [
+            {
+              "name": "Ancho Squash Medley",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Cajun Garlic Yukon Potatoes",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Jalapeno Cheese Grits",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Fish",
+                "Soy"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Commons Dining Center",
+      "hall_id": 2,
+      "menu_oid": 9646549,
+      "date": "2026-12-17",
+      "meal": "Daily Offerings",
+      "item_count": 26,
+      "categories": [
+        {
+          "name": "Self-Serve",
+          "items": [
+            {
+              "name": "Oyster Crackers",
+              "serving_size": "1 packet",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Soy"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Soft Serve Ice Cream",
+          "items": [
+            {
+              "name": "Ice Cream Cone",
+              "serving_size": "1 cone",
+              "tags": [
+                "Gluten",
+                "Soy"
+              ]
+            },
+            {
+              "name": "Rich's Vanilla Soft Serve",
+              "serving_size": "4 oz portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Beverages",
+          "items": [
+            {
+              "name": "2% Reduced Fat Milk",
+              "serving_size": "Cup",
+              "tags": [
+                "Dairy"
+              ]
+            },
+            {
+              "name": "Chocolate Milk 1% Low Fat",
+              "serving_size": "Cup",
+              "tags": [
+                "Dairy"
+              ]
+            },
+            {
+              "name": "Dispenser Stubborn Cola",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "English Breakfast Tea",
+              "serving_size": "1 tea bag",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Herbal Mint Tea",
+              "serving_size": "1 tea bag",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Light Roast Coffee",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Oat Milk",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Orange Juice",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sobe Yumberry Pomegranate",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Stubborn Soda Black Cherry Soda",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sweet Tea",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Unsweet Tea",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit",
+          "items": [
+            {
+              "name": "Banana",
+              "serving_size": "1 banana",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Alternative Cooler",
+          "items": [
+            {
+              "name": "Chocolate Chunk Brownie",
+              "serving_size": "1 brownie",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Peanut",
+                "Soy",
+                "Tree Nut"
+              ]
+            },
+            {
+              "name": "GF Bun",
+              "serving_size": "1 bun",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "GF Plain Bagel",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Egg"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Condiments",
+          "items": [
+            {
+              "name": "Caramel Syrup",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Equal",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Hot Cholula Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Monin Vanilla Syrup",
+              "serving_size": "1 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Sugar",
+              "serving_size": "1 packet",
+              "tags": []
+            },
+            {
+              "name": "Sweet-N-Low",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Tabasco Pepper Hot Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "hall": "The Kitchen at Kissam",
       "hall_id": 3,
       "menu_oid": 9639461,
@@ -3501,6 +7218,411 @@
               "serving_size": "1 oz. portion",
               "tags": [
                 "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Kitchen at Kissam",
+      "hall_id": 3,
+      "menu_oid": 9639464,
+      "date": "2026-12-17",
+      "meal": "Breakfast",
+      "item_count": 9,
+      "categories": [
+        {
+          "name": "Bodega Hot Line Main",
+          "items": [
+            {
+              "name": "Mushroom & Onion JUST Egg Scrambler",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bodega Hot Line Side",
+          "items": [
+            {
+              "name": "Chicken Sausage Links",
+              "serving_size": "1 link",
+              "tags": [
+                "Halal"
+              ]
+            },
+            {
+              "name": "Tater Tots",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit & Yogurt Bar",
+          "items": [
+            {
+              "name": "Blueberries",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Craisins",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Low Fat Strawberry Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Overnight Chia Oats",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Strawberry Halves",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Vanilla Greek Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Kitchen at Kissam",
+      "hall_id": 3,
+      "menu_oid": 9639465,
+      "date": "2026-12-17",
+      "meal": "Lunch",
+      "item_count": 13,
+      "categories": [
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Carrot Raisin Bread",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Poke Base",
+          "items": [
+            {
+              "name": "Brown Rice",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sushi Rice",
+              "serving_size": "6 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Poke Main",
+          "items": [
+            {
+              "name": "Chipotle Orange Chicken Thigh",
+              "serving_size": "1 piece",
+              "tags": [
+                "Halal"
+              ]
+            },
+            {
+              "name": "Hawaiian Style Tuna Poke",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Fish",
+                "Sesame",
+                "Soy"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Poke Toppings",
+          "items": [
+            {
+              "name": "Corn",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Edamame",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pickled Red Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Pickled Jalapenos",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Poke Sauces",
+          "items": [
+            {
+              "name": "Creamy Togarashi",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Sesame",
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pineapple Teriyaki Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Alcohol",
+                "Soy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Kitchen at Kissam",
+      "hall_id": 3,
+      "menu_oid": 9639466,
+      "date": "2026-12-17",
+      "meal": "Dinner",
+      "item_count": 16,
+      "categories": [
+        {
+          "name": "Bodega Hot Line Main",
+          "items": [
+            {
+              "name": "Ground Beef",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Halal"
+              ]
+            },
+            {
+              "name": "Split Roasted Chicken Breast",
+              "serving_size": "1 piece",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bodega Hot Line Side",
+          "items": [
+            {
+              "name": "Blanched Green Beans",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Italian Roasted Squash & Zucchini",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bodega Hot Line Toppings",
+          "items": [
+            {
+              "name": "Alfredo Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Sweet Loren's Fudgy Brownie Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Chopped Romaine Lettuce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Red Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Baby Corn",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Shredded Cheddar Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Meats & Tofu",
+          "items": [
+            {
+              "name": "Bacon Crumbles",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Composed",
+          "items": [
+            {
+              "name": "Basil Pesto",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Black Olive",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "Balsamic Vinaigrette",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Classic Ranch Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
               ]
             }
           ]
@@ -4205,6 +8327,684 @@
             },
             {
               "name": "Strawberry Limeade",
+              "serving_size": "8 oz. portions",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "E. Bronson Ingram Dining Center",
+      "hall_id": 11,
+      "menu_oid": 9592218,
+      "date": "2026-12-17",
+      "meal": "Lunch",
+      "item_count": 43,
+      "categories": [
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Banana Bread",
+              "serving_size": "Bar(s)",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sweet Loren's Fudgy Brownie Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Saute Bowls Main",
+          "items": [
+            {
+              "name": "Shredded Chicken",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Saute Bowls Veggies",
+          "items": [
+            {
+              "name": "Black Beans",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Corn",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Fresh Sliced Jalapenos",
+              "serving_size": "0.5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Minced Garlic",
+              "serving_size": "1 tbsp.",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Jalapeno Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spinach",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Saute Bowls Toppings",
+          "items": [
+            {
+              "name": "Avocado Pulp",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pickled Red Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spring Salad Mix",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Saute Bowls Sauces",
+          "items": [
+            {
+              "name": "Basil Oil",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Japanese Ginger Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Salsa Verde",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Power Plant Grains",
+          "items": [
+            {
+              "name": "Brown Rice",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Vegetable Biryani",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Power Plant Mains",
+          "items": [
+            {
+              "name": "Oat Dosa",
+              "serving_size": "4 oz portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Chicken Tikka Masala",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Smoothie Add-Ins",
+          "items": [
+            {
+              "name": "Cocoa Powder",
+              "serving_size": "1 tsp.",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sunflower Seed Sunbutter",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Smoothie Fruits & Veggies",
+          "items": [
+            {
+              "name": "Banana Slices",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Dragon Fruit Cubes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pineapple Pieces",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peaches",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Smoothie Base",
+          "items": [
+            {
+              "name": "Apple Juice",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pasteurized Orange Juice",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Unsweetened Coconut Milk",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Daily Juices",
+          "items": [
+            {
+              "name": "Carrot Pineapple Orange Juice",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Beverages",
+          "items": [
+            {
+              "name": "Decaf Coffee",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Liquid Shortening Oil",
+              "serving_size": "Pound",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Oat Milk",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Simple Lemonade",
+              "serving_size": "8 oz. portions",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Tea Assorted Regular Blend 6 Flavors Bigelow",
+              "serving_size": "6/18 CT",
+              "tags": []
+            },
+            {
+              "name": "Unsweet Tea",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit",
+          "items": [
+            {
+              "name": "Banana",
+              "serving_size": "1 banana",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Honeycrisp Apple",
+              "serving_size": "1 apple",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Condiments",
+          "items": [
+            {
+              "name": "Honey Clove",
+              "serving_size": "1 tbsp.",
+              "tags": [
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Pepper",
+              "serving_size": "1.24 OZ",
+              "tags": []
+            },
+            {
+              "name": "Stevia In The Raw",
+              "serving_size": "1 packet",
+              "tags": []
+            },
+            {
+              "name": "Vegan Feta Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Kosher",
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "E. Bronson Ingram Dining Center",
+      "hall_id": 11,
+      "menu_oid": 9592219,
+      "date": "2026-12-17",
+      "meal": "Dinner",
+      "item_count": 33,
+      "categories": [
+        {
+          "name": "Global Meats",
+          "items": [
+            {
+              "name": "Chicken Vindaloo",
+              "serving_size": "6 oz. portion",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Banana Bread",
+              "serving_size": "Bar(s)",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sweet Loren's Fudgy Brownie Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Saute Bowls Main",
+          "items": [
+            {
+              "name": "Shredded Chicken",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Saute Bowls Veggies",
+          "items": [
+            {
+              "name": "Black Beans",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Corn",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Fresh Sliced Jalapenos",
+              "serving_size": "0.5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Minced Garlic",
+              "serving_size": "1 tbsp.",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Jalapeno Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spinach",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Saute Bowls Toppings",
+          "items": [
+            {
+              "name": "Diced Tomatoes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sesame Free Hummus",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spring Salad Mix",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Fresh Cilantro",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Saute Bowls Sauces",
+          "items": [
+            {
+              "name": "Basil Oil",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Japanese Ginger Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Salsa Verde",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Power Plant Grains",
+          "items": [
+            {
+              "name": "Basmati Rice",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Vegetable Biryani",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Power Plant Mains",
+          "items": [
+            {
+              "name": "Rajma Masala",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Oat Dosa",
+              "serving_size": "4 oz portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Smoothie Add-Ins",
+          "items": [
+            {
+              "name": "Pea Protein Powder",
+              "serving_size": "2 scoops",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Smoothie Fruits & Veggies",
+          "items": [
+            {
+              "name": "Dragon Fruit Cubes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Raspberries",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peaches",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spinach",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Smoothie Base",
+          "items": [
+            {
+              "name": "Unsweetened Coconut Milk",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pasteurized Orange Juice",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Housemade Oat Milk",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Beverages",
+          "items": [
+            {
+              "name": "Fruit Tea Punch",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Simple Lemonade",
               "serving_size": "8 oz. portions",
               "tags": [
                 "Vegan"
@@ -5385,6 +10185,477 @@
       ]
     },
     {
+      "hall": "Café Carmichael - Contains Peanuts & Tree Nuts",
+      "hall_id": 21,
+      "menu_oid": 9648888,
+      "date": "2026-12-17",
+      "meal": "Breakfast",
+      "item_count": 13,
+      "categories": [
+        {
+          "name": "Breakfast Sandwich Entrée",
+          "items": [
+            {
+              "name": "Citrus Turkey Sausage Breakfast Sandwich",
+              "serving_size": "1 sandwich",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Blueberry Muffin",
+              "serving_size": "1 muffin",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Butter Croissant",
+              "serving_size": "1 croissant",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Housemade Lemon Rosemary Scone",
+              "serving_size": "1 scone",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Avocado Toast Main",
+          "items": [
+            {
+              "name": "Avocado Toast w/ Goat Cheese & Balsamic",
+              "serving_size": "1 piece",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hot Line Main",
+          "items": [
+            {
+              "name": "Ham & Cheese Quiche",
+              "serving_size": "Quiche(s)",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Pork"
+              ]
+            },
+            {
+              "name": "Vegetable Quiche",
+              "serving_size": "1 frittata",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Side",
+          "items": [
+            {
+              "name": "Banana Quick Bread",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Plain Bagel",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Gluten",
+                "Sesame",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit",
+          "items": [
+            {
+              "name": "Blueberries & Strawberries",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bagel Main",
+          "items": [
+            {
+              "name": "Nova Lox Bagel",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Dairy",
+                "Fish",
+                "Gluten",
+                "Sesame"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit & Yogurt Bar",
+          "items": [
+            {
+              "name": "Dairy Free Vanilla Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Mango Overnight Oats",
+              "serving_size": "4 oz portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "Café Carmichael - Contains Peanuts & Tree Nuts",
+      "hall_id": 21,
+      "menu_oid": 9648892,
+      "date": "2026-12-17",
+      "meal": "Lunch",
+      "item_count": 10,
+      "categories": [
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Boro Bar",
+              "serving_size": "1 bar",
+              "tags": [
+                "Alcohol",
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Oatmeal Craisin Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Vegan Chocolate Chip Cookies",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Basil Pesto Hummus",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Sesame",
+                "Soy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Composed",
+          "items": [
+            {
+              "name": "Asiago Caesar Pasta Salad",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Fish",
+                "Gluten"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Soup",
+          "items": [
+            {
+              "name": "Tomato Basil Bisque",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli",
+          "items": [
+            {
+              "name": "Carmie Chicken Salad",
+              "serving_size": "4 oz portions",
+              "tags": [
+                "Soy",
+                "Halal"
+              ]
+            },
+            {
+              "name": "Harissa Salad Sandwich",
+              "serving_size": "1 Wrap",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pimento Cheese Spread",
+              "serving_size": "4 oz portion",
+              "tags": [
+                "Dairy",
+                "Soy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Tuna Salad Sandwich",
+              "serving_size": "1 Sandwich",
+              "tags": [
+                "Fish",
+                "Gluten",
+                "Soy"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "Café Carmichael - Contains Peanuts & Tree Nuts",
+      "hall_id": 21,
+      "menu_oid": 9648895,
+      "date": "2026-12-17",
+      "meal": "Daily Offerings",
+      "item_count": 19,
+      "categories": [
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "Balsamic Vinaigrette Dressing",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Caesar Dressing",
+              "serving_size": "1 packet",
+              "tags": [
+                "Dairy",
+                "Fish"
+              ]
+            },
+            {
+              "name": "Italian Dressing",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Side",
+          "items": [
+            {
+              "name": "Sea Salt Kettle Chip",
+              "serving_size": "1 bag",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Beverages",
+          "items": [
+            {
+              "name": "Americano",
+              "serving_size": "16 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Chocolate Syrup",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Frothy Monkey Brunch Coffee",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Hot Tea",
+              "serving_size": "12 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Iced Latte",
+              "serving_size": "16 oz. portion",
+              "tags": [
+                "Features Local Ingredient"
+              ]
+            },
+            {
+              "name": "Maypop Grapefruit Orange Sparkling Water",
+              "serving_size": "12 oz. can",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Maypop Lime Sparkling Water",
+              "serving_size": "12 oz. can",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Maypop Tangerine Sparkling Water",
+              "serving_size": "12 oz. can",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Skim Milk",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Dairy"
+              ]
+            },
+            {
+              "name": "Syrup Pumpkin Pie Italian Style",
+              "serving_size": "1 oz",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Walker Brothers Blueberry-Jas Kombucha",
+              "serving_size": "12 oz. can",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Walker Brothers Cucumber Melon Kombucha",
+              "serving_size": "12 oz. can",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Whole Milk",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit",
+          "items": [
+            {
+              "name": "Banana",
+              "serving_size": "1 banana",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Orange",
+              "serving_size": "1 orange",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "hall": "Zeppos Dining",
       "hall_id": 19,
       "menu_oid": 9621477,
@@ -6124,6 +11395,697 @@
       ]
     },
     {
+      "hall": "Zeppos Dining",
+      "hall_id": 19,
+      "menu_oid": 9621481,
+      "date": "2026-12-17",
+      "meal": "Lunch",
+      "item_count": 47,
+      "categories": [
+        {
+          "name": "Deli Bread",
+          "items": [
+            {
+              "name": "Multigrain Bread",
+              "serving_size": "slice(s)",
+              "tags": [
+                "Gluten",
+                "Sesame",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "12\" Flour Tortilla",
+              "serving_size": "1 tortilla",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Meat",
+          "items": [
+            {
+              "name": "Housemade Pastrami",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Kosher"
+              ]
+            },
+            {
+              "name": "Tofu Pastrami",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Soy",
+                "Kosher"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Cheese",
+          "items": [
+            {
+              "name": "Cheese Sub Provolone Smoked Sliced",
+              "serving_size": "slice(s)",
+              "tags": []
+            },
+            {
+              "name": "Vegan Coconut Sliced American Cheese",
+              "serving_size": "1 slice",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Topping",
+          "items": [
+            {
+              "name": "Banana Pepper",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spinach",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Red Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deli Side",
+          "items": [
+            {
+              "name": "Coleslaw",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Dill Pickle Spear",
+              "serving_size": "1 spear",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Sweet Loren's Chocolate Chip Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sweet Loren's Oatmeal Cranberry Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Fruit",
+          "items": [
+            {
+              "name": "Fruit Salad",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Garbanzo Beans",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Chopped Romaine Lettuce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Grape Tomatoes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Shredded Vegan Coconut Mozzarella Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Meats & Tofu",
+          "items": [
+            {
+              "name": "Chicken Salad",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Soy",
+                "Kosher"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Composed",
+          "items": [
+            {
+              "name": "Pasta Salad",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Kosher",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "Citrus Vinaigrette",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Housemade Greek Vinaigrette",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mediterranean Base",
+          "items": [
+            {
+              "name": "Greek Style Potatoes",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mediterranean Main",
+          "items": [
+            {
+              "name": "Beef Shawarma",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Kosher"
+              ]
+            },
+            {
+              "name": "Falafel",
+              "serving_size": "2 falafels",
+              "tags": [
+                "Gluten",
+                "Kosher",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mediterranean Side",
+          "items": [
+            {
+              "name": "Pita Wedges",
+              "serving_size": "1 wedge",
+              "tags": [
+                "Gluten",
+                "Sesame",
+                "Soy",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mediterranean Toppings",
+          "items": [
+            {
+              "name": "Baby Arugula",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Ras El Hanout Spice",
+              "serving_size": "1 tsp.",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Tabbouleh",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Vegan Feta Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Kosher",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Basil Pesto Hummus",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Sesame",
+                "Soy",
+                "Kosher",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Kalamata Olive",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mediterranean Sauces",
+          "items": [
+            {
+              "name": "Housemade Ranch Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Soy",
+                "Kosher",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Soft Serve Ice Cream",
+          "items": [
+            {
+              "name": "Rich's Chocolate Soft Serve",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Beverages",
+          "items": [
+            {
+              "name": "Dark Roast Coffee",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Herbal Mint Tea",
+              "serving_size": "1 tea bag",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Unsweet Tea",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit",
+          "items": [
+            {
+              "name": "Banana",
+              "serving_size": "1 banana",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Condiments",
+          "items": [
+            {
+              "name": "Basil Aioli",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Soy",
+                "Kosher",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Creole Mustard",
+              "serving_size": "1 tbsp.",
+              "tags": []
+            },
+            {
+              "name": "Mayonnaise Substitute",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Soy",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Salt",
+              "serving_size": "2.12 OZ",
+              "tags": []
+            },
+            {
+              "name": "Sriracha Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sugar",
+              "serving_size": "1 packet",
+              "tags": []
+            },
+            {
+              "name": "Yellow Mustard",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "Zeppos Dining",
+      "hall_id": 19,
+      "menu_oid": 9621483,
+      "date": "2026-12-17",
+      "meal": "Dinner",
+      "item_count": 20,
+      "categories": [
+        {
+          "name": "Language Table Entrée",
+          "items": [
+            {
+              "name": "Smoked BBQ Chicken Thighs",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Kosher"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Language Table Side",
+          "items": [
+            {
+              "name": "Baked Beans",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Red Skin Mashed Potatoes",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Fruit",
+          "items": [
+            {
+              "name": "Fruit Salad",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Garbanzo Beans",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Chopped Romaine Lettuce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Grape Tomatoes",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Features Local Ingredient",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Shredded Vegan Coconut Mozzarella Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Meats & Tofu",
+          "items": [
+            {
+              "name": "Chicken Salad",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Soy",
+                "Kosher"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Composed",
+          "items": [
+            {
+              "name": "Dried Fruit Blend",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Kosher",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "Citrus Vinaigrette",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Housemade Greek Vinaigrette",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Kosher",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Base",
+          "items": [
+            {
+              "name": "Fresh Tri Color Pasta",
+              "serving_size": "6 oz portion",
+              "tags": [
+                "Gluten",
+                "Kosher",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Sauces",
+          "items": [
+            {
+              "name": "Vodka Sauce",
+              "serving_size": "4 oz",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Meat",
+          "items": [
+            {
+              "name": "Ground Beef",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Kosher"
+              ]
+            },
+            {
+              "name": "Italian Crumbles",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Kosher",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Veggies",
+          "items": [
+            {
+              "name": "Charred Broccoli",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pasta Bread",
+          "items": [
+            {
+              "name": "Garlic Bread",
+              "serving_size": "1 piece",
+              "tags": [
+                "Gluten",
+                "Soy",
+                "Kosher",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "hall": "Local Java Cafe at Alumni",
       "hall_id": 17,
       "menu_oid": 9649617,
@@ -6287,10 +12249,371 @@
       ]
     },
     {
+      "hall": "Local Java Cafe at Alumni",
+      "hall_id": 17,
+      "menu_oid": 9649618,
+      "date": "2026-12-17",
+      "meal": "Daily Offerings",
+      "item_count": 14,
+      "categories": [
+        {
+          "name": "Beverage",
+          "items": [
+            {
+              "name": "Half & Half Creamer",
+              "serving_size": "1 tbsp.",
+              "tags": [
+                "Dairy"
+              ]
+            },
+            {
+              "name": "Skim Milk",
+              "serving_size": "8 oz. portion",
+              "tags": [
+                "Dairy"
+              ]
+            },
+            {
+              "name": "Unsweetened Coconut Milk",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Yogurt",
+          "items": [
+            {
+              "name": "Blueberry Greek Yogurt",
+              "serving_size": "1 cup",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Chobani Strawberry on the Bottom Greek Yogurt 5.3 OZ",
+              "serving_size": "1 cup",
+              "tags": []
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Assorted Danishes",
+              "serving_size": "1 Danish",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Soy",
+                "Tree Nut",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Butter Croissant",
+              "serving_size": "1 croissant",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Scone",
+              "serving_size": "1 scone",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Soy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Grab N Go - Local Java",
+          "items": [
+            {
+              "name": "Caprese Baguette",
+              "serving_size": "1 sandwich",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Everything Bagel",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Gluten",
+                "Sesame",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Plain Bagel",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Gluten",
+                "Sesame",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spinach & Cheese Egg White Bites",
+              "serving_size": "Egg Bite(s)",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Chicken Caesar Wrap",
+              "serving_size": "1 wrap",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Fish",
+                "Gluten"
+              ]
+            },
+            {
+              "name": "Bacon & Sausage Egg Bites",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Pork"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
       "menu_oid": 9677986,
       "date": "2026-12-16",
+      "meal": "Daily Offerings",
+      "item_count": 20,
+      "categories": [
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Banana Nut Muffin",
+              "serving_size": "1 muffin(s)",
+              "tags": [
+                "Alcohol",
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Tree Nut",
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Chocolate Chip Muffin",
+              "serving_size": "1 muffin(s)",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Kosher",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Condiments",
+          "items": [
+            {
+              "name": "Assorted Jelly",
+              "serving_size": "1 packet",
+              "tags": []
+            },
+            {
+              "name": "Cream Cheese",
+              "serving_size": "1 packet",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Honey Cup",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Pepper",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Splenda",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sugar",
+              "serving_size": "1 packet",
+              "tags": []
+            },
+            {
+              "name": "Sweet-N-Low",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bagel Main",
+          "items": [
+            {
+              "name": "Bagel Garlic 4 OZ Unsliced FZN",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Gluten",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Bagel Sesame 4 OZ Unsliced FZN",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Gluten",
+                "Sesame",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Plain Bagel",
+              "serving_size": "1 bagel",
+              "tags": [
+                "Gluten",
+                "Sesame",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bagel Signature",
+          "items": [
+            {
+              "name": "The Morning Melt",
+              "serving_size": "bagel",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Broadway Breakfast Bagel",
+              "serving_size": "bagel",
+              "tags": [
+                "Egg",
+                "Sesame",
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Commodore Lox Bagel",
+              "serving_size": "bagel",
+              "tags": [
+                "Dairy",
+                "Fish",
+                "Kosher"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bagel Pizza",
+          "items": [
+            {
+              "name": "Pepperoni Pizza Bagel",
+              "serving_size": "bagel",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Soy",
+                "Kosher",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bagel Spreads",
+          "items": [
+            {
+              "name": "Scallion Cream Cheese",
+              "serving_size": "2 oz portion",
+              "tags": [
+                "Dairy",
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Whipped Butter",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Jalapeno Cream Cheese",
+              "serving_size": "2 oz portion",
+              "tags": [
+                "Dairy",
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Whipped Cream Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "West End Bagel Co.",
+      "hall_id": 22,
+      "menu_oid": 9677988,
+      "date": "2026-12-17",
       "meal": "Daily Offerings",
       "item_count": 20,
       "categories": [
