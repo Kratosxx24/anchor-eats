@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T13:29:08.883753+00:00",
+  "generated_at": "2026-12-17T19:48:55.948302+00:00",
   "campus_date": "2026-12-17",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
@@ -288,7 +288,7 @@
     {
       "id": 11,
       "name": "E. Bronson Ingram Dining Center",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -459,7 +459,7 @@
     {
       "id": 19,
       "name": "Zeppos Dining",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -527,12 +527,7 @@
         "Sunday": [],
         "Monday": [],
         "Tuesday": [],
-        "Wednesday": [
-          [
-            "07:00",
-            "22:00"
-          ]
-        ],
+        "Wednesday": [],
         "Thursday": [
           [
             "07:00",
@@ -819,12 +814,7 @@
         "Sunday": [],
         "Monday": [],
         "Tuesday": [],
-        "Wednesday": [
-          [
-            "07:00",
-            "16:00"
-          ]
-        ],
+        "Wednesday": [],
         "Thursday": [
           [
             "07:00",
@@ -846,7 +836,7 @@
     {
       "id": 22,
       "name": "West End Bagel Co.",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -917,7 +907,7 @@
     {
       "id": 18,
       "name": "Wasabi",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -957,7 +947,7 @@
     {
       "id": 6,
       "name": "Suzie's Food for Thought Cafe",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -989,7 +979,7 @@
     {
       "id": 7,
       "name": "Suzie's Blair School of Music",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -1021,7 +1011,7 @@
     {
       "id": 8,
       "name": "Suzie's MRB III",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -1063,7 +1053,7 @@
     {
       "id": 9,
       "name": "Suzie’s Featheringill",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [],
