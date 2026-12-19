@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-18T22:12:04.384402+00:00",
- "item_count": 1371,
+ "generated_at": "2026-12-19T05:28:47.340714+00:00",
+ "item_count": 1372,
  "items": {
   "1000 island dressing|2 oz. portion": {
    "name": "1000 Island Dressing",
@@ -3633,7 +3633,7 @@
     "sugars",
     "vitamin_c"
    ],
-   "_seen": "2026-12-17",
+   "_seen": "2026-12-18",
    "_v": 2
   },
   "beyond beef w/ sesame ginger sauce|5 oz. portion": {
@@ -8805,7 +8805,7 @@
     "potassium",
     "vitamin_c"
    ],
-   "_seen": "2026-12-16",
+   "_seen": "2026-12-18",
    "_v": 2
   },
   "chicken noodle soup|6 oz. portion": {
@@ -18839,7 +18839,7 @@
     "sugars",
     "vitamin_c"
    ],
-   "_seen": "2026-12-15",
+   "_seen": "2026-12-18",
    "_v": 2
   },
   "herb roasted mushrooms|5 oz. portion": {
@@ -27312,7 +27312,7 @@
    "vitamin_c": null,
    "ingredients": "Sausage Patty Country 2.5 OZ Wide Raw (PORK, WATER, CONTAINS 2% OR LESS OF: SALT, SPICES, SUGAR, MONOSODIUM GLUTAMATE. PORK, WATER, SALT, SPICES, SUGAR, BHA, BHT, PROPYL GALLATE, AND CITRIC ACID)",
    "contains": "Pork",
-   "_seen": "2026-12-17",
+   "_seen": "2026-12-18",
    "_v": 2
   },
   "pork sausage, egg, & cheese croissant|1 sandwich": {
@@ -29250,7 +29250,7 @@
     "sugars",
     "vitamin_c"
    ],
-   "_seen": "2026-12-02",
+   "_seen": "2026-12-18",
    "_v": 2
   },
   "roasted carrot|3 oz. portion": {
@@ -30372,6 +30372,36 @@
    "_seen": "2026-11-17",
    "_v": 2
   },
+  "rosemary roasted red potatoes|4 oz. portion": {
+   "name": "Rosemary Roasted Red Potatoes",
+   "serving": "4 oz. portion (113g)",
+   "grams": 113.0,
+   "servings_per_container": 1.0,
+   "calories": 120.0,
+   "fat": 2.5,
+   "sat_fat": 0.0,
+   "trans_fat": 0.0,
+   "cholesterol": 0.0,
+   "sodium": 50.0,
+   "carbs": 22.0,
+   "fiber": 2.0,
+   "sugars": 2.0,
+   "added_sugars": null,
+   "protein": 2.0,
+   "vitamin_d": null,
+   "calcium": 12.0,
+   "iron": 0.8,
+   "potassium": 600.0,
+   "vitamin_c": 13.9,
+   "ingredients": "Red Potatoes, Olive Oil Blend (90 CANOLA OIL 10 EXTRA VIRGIN OLIVE OIL.), Fresh Rosemary, Kosher Salt (SALT. SALT, YELLOW PRUSSIATE OF SODA.), Ground Black Pepper (BLACK PEPPER.)",
+   "incomplete": [
+    "potassium",
+    "sugars",
+    "vitamin_c"
+   ],
+   "_seen": "2026-12-18",
+   "_v": 2
+  },
   "rotisserie style chicken|1 piece": {
    "name": "Rotisserie Style Chicken",
    "serving": "1 piece (129g)",
@@ -31389,7 +31419,7 @@
     "sugars",
     "vitamin_c"
    ],
-   "_seen": "2026-12-13",
+   "_seen": "2026-12-18",
    "_v": 2
   },
   "seasoned wings|5 wings": {
@@ -37250,7 +37280,7 @@
     "sugars",
     "vitamin_c"
    ],
-   "_seen": "2026-12-13",
+   "_seen": "2026-12-18",
    "_v": 2
   },
   "tofu pastrami|4 oz. portion": {
@@ -37337,7 +37367,7 @@
     "sugars",
     "vitamin_c"
    ],
-   "_seen": "2026-12-13",
+   "_seen": "2026-12-18",
    "_v": 2
   },
   "tomatillo avocado sauce|1 oz. portion": {
@@ -39761,7 +39791,7 @@
    "vitamin_c": null,
    "ingredients": "Cheese Queso Hatch RTU FZ (WATER, CHEDDAR CHEESE (PASTEURIZED MILK, CHEESE CULTURE, SALT, ENZYMES), CREAM (MILK), POBLANO PEPPERS, HATCH GREEN CHILES, CONTAINS LESS THAN 2% OF MODIFIED FOOD STARCH, JALAPENO PEPPERS (WITH SALT, ACETIC ACID, WATER, CALCIUM CHLORIDE), SODIUM PHOSPHATES, SALT, DEHYDRATED RED BELL PEPPERS, JALAPENO EXTRACTIVES. CULTURED PASTEURIZED MILK AND SKIM MILK, BUTTERMILK, MALTODEXTRIN, MILKFAT, CONTAINS LESS THAN 2% OF SALT, SODIUM PHOSPHATE, JALAPENO PEPPERS, RED BELL PEPPERS, VINEGAR, SORBIC ACID (PRESERVATIVE), GUAR GUM, XANTHAN GUM, LACTIC ACID, OLEORESIN CAPSICUM, ARTIFICIAL COLOR, ENZYMES.)",
    "contains": "Dairy",
-   "_seen": "2026-12-13",
+   "_seen": "2026-12-18",
    "_v": 2
   },
   "white rice|3 oz. portion": {

@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T22:12:04.384402+00:00",
+  "generated_at": "2026-12-19T05:28:47.340714+00:00",
   "campus_date": "2026-12-18",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
   "menu_count": 19,
-  "item_count": 565,
+  "item_count": 564,
   "nutrition": {
-    "cached_recipes": 1371,
-    "with_macros": 1369,
+    "cached_recipes": 1372,
+    "with_macros": 1370,
     "recipes_covered": 266,
     "recipes_total": 288
   },
@@ -56,7 +56,7 @@
     {
       "id": 1,
       "name": "Rand Dining Center",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -423,7 +423,7 @@
     {
       "id": 12,
       "name": "Rand Munchie",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -808,7 +808,7 @@
     {
       "id": 18,
       "name": "Wasabi",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -912,7 +912,7 @@
     {
       "id": 8,
       "name": "Suzie's MRB III",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -2605,7 +2605,7 @@
       "menu_oid": 9596395,
       "date": "2026-12-18",
       "meal": "Dinner",
-      "item_count": 39,
+      "item_count": 40,
       "categories": [
         {
           "name": "Pizza",
@@ -2626,8 +2626,8 @@
           "name": "Fresh Mex Base",
           "items": [
             {
-              "name": "Baked Potato",
-              "serving_size": "1 potato",
+              "name": "Cilantro-Lime Rice",
+              "serving_size": "5 oz. portion",
               "tags": [
                 "Vegan"
               ]
@@ -2638,9 +2638,11 @@
           "name": "Fresh Mex Main",
           "items": [
             {
-              "name": "Beef Taco Meat",
+              "name": "Beyond Beef Taco Meat",
               "serving_size": "4 oz. portion",
-              "tags": []
+              "tags": [
+                "Vegan"
+              ]
             }
           ]
         },
@@ -2655,14 +2657,7 @@
               ]
             },
             {
-              "name": "Crumbled Bacon",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Pork"
-              ]
-            },
-            {
-              "name": "Housemade Pico de Gallo",
+              "name": "Fire Roasted Jalapeno Salsa",
               "serving_size": "1 oz. portion",
               "tags": [
                 "Vegan"
@@ -2677,11 +2672,30 @@
               ]
             },
             {
-              "name": "Sour Cream",
-              "serving_size": "2 oz. portion",
+              "name": "White Queso",
+              "serving_size": "1 oz. portion",
               "tags": [
                 "Dairy",
                 "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fresh Mex Side",
+          "items": [
+            {
+              "name": "Charro Beans",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Seasoned Roasted Red Potatoes",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
               ]
             }
           ]
@@ -3193,7 +3207,7 @@
       "menu_oid": 9634029,
       "date": "2026-12-19",
       "meal": "Lunch",
-      "item_count": 89,
+      "item_count": 90,
       "categories": [
         {
           "name": "Fresh Mex Base",
@@ -3211,9 +3225,19 @@
           "name": "Fresh Mex Main",
           "items": [
             {
-              "name": "Beef Taco Meat",
+              "name": "Tofu Taco Meat",
               "serving_size": "4 oz. portion",
-              "tags": []
+              "tags": [
+                "Fish",
+                "Soy"
+              ]
+            },
+            {
+              "name": "Chicken Mojo",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Halal"
+              ]
             }
           ]
         },
@@ -5393,7 +5417,7 @@
       "menu_oid": 9646554,
       "date": "2026-12-19",
       "meal": "Breakfast",
-      "item_count": 21,
+      "item_count": 20,
       "categories": [
         {
           "name": "Bakery",
@@ -5556,18 +5580,18 @@
           "name": "Hot Line Side",
           "items": [
             {
-              "name": "BEYOND Meat Sausage Patty",
-              "serving_size": "1 patty",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
               "name": "Roasted Breakfast Potatoes",
               "serving_size": "3 oz. portion",
               "tags": [
                 "Dairy",
                 "Vegetarian"
+              ]
+            },
+            {
+              "name": "Pork Sausage Patty",
+              "serving_size": "1 patty",
+              "tags": [
+                "Pork"
               ]
             }
           ]
@@ -5576,16 +5600,7 @@
           "name": "Hot Line Topping",
           "items": [
             {
-              "name": "Breakfast Gravy",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Dairy",
-                "Gluten",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Raisins",
+              "name": "Light Brown Sugar",
               "serving_size": "1 oz. portion",
               "tags": [
                 "Vegan"
@@ -5601,7 +5616,7 @@
       "menu_oid": 9646555,
       "date": "2026-12-19",
       "meal": "Lunch",
-      "item_count": 27,
+      "item_count": 25,
       "categories": [
         {
           "name": "Fresh Mex Base",
@@ -5619,17 +5634,12 @@
           "name": "Fresh Mex Main",
           "items": [
             {
-              "name": "Pork Carnitas",
-              "serving_size": "4 oz. portion",
+              "name": "Tofu Fajitas",
+              "serving_size": "2 fajita",
               "tags": [
-                "Pork"
-              ]
-            },
-            {
-              "name": "Cilantro Lime Chicken",
-              "serving_size": "5 oz. portion",
-              "tags": [
-                "Halal"
+                "Gluten",
+                "Soy",
+                "Vegan"
               ]
             }
           ]
@@ -5844,22 +5854,6 @@
               ]
             }
           ]
-        },
-        {
-          "name": "Hot Line Main",
-          "items": [
-            {
-              "name": "Ham, Egg & Cheese Croissant",
-              "serving_size": "1 sandwich",
-              "tags": [
-                "Dairy",
-                "Egg",
-                "Gluten",
-                "Pork",
-                "Soy"
-              ]
-            }
-          ]
         }
       ]
     },
@@ -5875,13 +5869,10 @@
           "name": "Chef's Table Main",
           "items": [
             {
-              "name": "Beef Lasagna",
-              "serving_size": "1 slice",
+              "name": "Herb Roasted Lamb",
+              "serving_size": "6 oz. portion",
               "tags": [
-                "Dairy",
-                "Egg",
-                "Gluten",
-                "Features Local Ingredient"
+                "Halal"
               ]
             }
           ]
@@ -5890,17 +5881,14 @@
           "name": "Chef's Table Side",
           "items": [
             {
-              "name": "Garlic Bread",
-              "serving_size": "1 slice",
+              "name": "Rosemary Roasted Red Potatoes",
+              "serving_size": "4 oz. portion",
               "tags": [
-                "Dairy",
-                "Gluten",
-                "Soy",
-                "Vegetarian"
+                "Vegan"
               ]
             },
             {
-              "name": "Italian Seasoned Green Beans",
+              "name": "Roasted Carrots & Parsnips",
               "serving_size": "3 oz. portion",
               "tags": [
                 "Vegan"
