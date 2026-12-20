@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T12:38:34.703384+00:00",
+  "generated_at": "2026-12-20T19:25:04.515520+00:00",
   "campus_date": "2026-12-20",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
@@ -122,7 +122,7 @@
     {
       "id": 3,
       "name": "The Kitchen at Kissam",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -427,12 +427,7 @@
         "Wednesday": [],
         "Thursday": [],
         "Friday": [],
-        "Saturday": [
-          [
-            "08:00",
-            "20:00"
-          ]
-        ]
+        "Saturday": []
       },
       "menu_count": 0,
       "lat": 36.141792,
@@ -449,12 +444,7 @@
         "Wednesday": [],
         "Thursday": [],
         "Friday": [],
-        "Saturday": [
-          [
-            "08:00",
-            "20:00"
-          ]
-        ]
+        "Saturday": []
       },
       "menu_count": 0
     },
@@ -476,7 +466,7 @@
     {
       "id": 14,
       "name": "Kissam Munchie",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
@@ -504,12 +494,7 @@
         ],
         "Thursday": [],
         "Friday": [],
-        "Saturday": [
-          [
-            "08:00",
-            "20:00"
-          ]
-        ]
+        "Saturday": []
       },
       "menu_count": 0,
       "lat": 36.14944,
@@ -1324,7 +1309,7 @@
       "address": "2217 Elliston Pl, Nashville"
     }
   ],
-  "places_checked": "2026-12-20T05:18:27.000481+00:00",
+  "places_checked": "2026-12-20T19:24:29.253867+00:00",
   "places_source": "Google Maps hours (hand-checked) + OpenStreetMap via Overpass",
   "menus": [
     {
