@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T19:25:04.515520+00:00",
+  "generated_at": "2026-12-21T00:31:11.626481+00:00",
   "campus_date": "2026-12-20",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
@@ -329,7 +329,7 @@
     {
       "id": 19,
       "name": "Zeppos Dining",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [
           [
