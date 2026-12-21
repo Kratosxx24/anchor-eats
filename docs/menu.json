@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-21T00:31:11.626481+00:00",
-  "campus_date": "2026-12-20",
+  "generated_at": "2026-12-21T10:53:59.353309+00:00",
+  "campus_date": "2026-12-21",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
   "menu_count": 6,
-  "item_count": 98,
+  "item_count": 81,
   "nutrition": {
     "cached_recipes": 1372,
     "with_macros": 1370,
-    "recipes_covered": 76,
-    "recipes_total": 86
+    "recipes_covered": 61,
+    "recipes_total": 62
   },
   "tags": [
     "Vegetarian",
@@ -19,13 +19,11 @@
     "Egg",
     "Fish",
     "Gluten",
-    "Peanut",
     "Pork",
     "Sesame",
     "Soy",
     "Tree Nut",
     "Alcohol",
-    "Features Local Ingredient",
     "Kosher"
   ],
   "meal_order": [
@@ -115,14 +113,14 @@
           ]
         ]
       },
-      "menu_count": 1,
+      "menu_count": 0,
       "lat": 36.141792,
       "lon": -86.797115
     },
     {
       "id": 3,
       "name": "The Kitchen at Kissam",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -187,42 +185,10 @@
       "hours": {
         "Sunday": [],
         "Monday": [],
-        "Tuesday": [
-          [
-            "11:00",
-            "15:00"
-          ],
-          [
-            "17:00",
-            "21:00"
-          ]
-        ],
-        "Wednesday": [
-          [
-            "11:00",
-            "15:00"
-          ],
-          [
-            "17:00",
-            "21:00"
-          ]
-        ],
-        "Thursday": [
-          [
-            "11:00",
-            "15:00"
-          ],
-          [
-            "17:00",
-            "21:00"
-          ]
-        ],
-        "Friday": [
-          [
-            "11:00",
-            "15:00"
-          ]
-        ],
+        "Tuesday": [],
+        "Wednesday": [],
+        "Thursday": [],
+        "Friday": [],
         "Saturday": []
       },
       "menu_count": 0,
@@ -292,12 +258,7 @@
         "Tuesday": [],
         "Wednesday": [],
         "Thursday": [],
-        "Friday": [
-          [
-            "07:00",
-            "14:00"
-          ]
-        ],
+        "Friday": [],
         "Saturday": []
       },
       "menu_count": 0,
@@ -329,7 +290,7 @@
     {
       "id": 19,
       "name": "Zeppos Dining",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -466,7 +427,7 @@
     {
       "id": 14,
       "name": "Kissam Munchie",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -569,7 +530,7 @@
         ],
         "Saturday": []
       },
-      "menu_count": 1,
+      "menu_count": 2,
       "lat": 36.145906,
       "lon": -86.79933
     },
@@ -1309,662 +1270,9 @@
       "address": "2217 Elliston Pl, Nashville"
     }
   ],
-  "places_checked": "2026-12-20T19:24:29.253867+00:00",
+  "places_checked": "2026-12-21T10:53:25.234015+00:00",
   "places_source": "Google Maps hours (hand-checked) + OpenStreetMap via Overpass",
   "menus": [
-    {
-      "hall": "The Commons Dining Center",
-      "hall_id": 2,
-      "menu_oid": 9601805,
-      "date": "2026-12-20",
-      "meal": "Daily Offerings",
-      "item_count": 35,
-      "categories": [
-        {
-          "name": "Pasta Toppings",
-          "items": [
-            {
-              "name": "Crushed Red Pepper",
-              "serving_size": "1 tsp.",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Self-Serve",
-          "items": [
-            {
-              "name": "Cheerios",
-              "serving_size": "2 oz. portion",
-              "tags": []
-            },
-            {
-              "name": "Lucky Charms",
-              "serving_size": "2 oz. portion",
-              "tags": [
-                "Pork"
-              ]
-            },
-            {
-              "name": "Saltine Crackers",
-              "serving_size": "1 packet",
-              "tags": [
-                "Gluten",
-                "Soy",
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Soft Serve Ice Cream",
-          "items": [
-            {
-              "name": "Ice Cream Cone",
-              "serving_size": "1 cone",
-              "tags": [
-                "Gluten",
-                "Soy"
-              ]
-            },
-            {
-              "name": "Rich's Vanilla Soft Serve",
-              "serving_size": "4 oz portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Beverages",
-          "items": [
-            {
-              "name": "2% Reduced Fat Milk",
-              "serving_size": "Cup",
-              "tags": [
-                "Dairy"
-              ]
-            },
-            {
-              "name": "Chocolate Milk 1% Low Fat",
-              "serving_size": "Cup",
-              "tags": [
-                "Dairy"
-              ]
-            },
-            {
-              "name": "Dispenser Stubborn Cola",
-              "serving_size": "8 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "English Breakfast Tea",
-              "serving_size": "1 tea bag",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Fruit Punch Gatorade",
-              "serving_size": "12 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Lemon Lime Gatorade",
-              "serving_size": "12 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Medium Roast Coffee",
-              "serving_size": "8 oz. portion",
-              "tags": [
-                "Features Local Ingredient",
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Orange Gatorade",
-              "serving_size": "12 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Original Coffee Creamer",
-              "serving_size": "2 oz. portion",
-              "tags": [
-                "Dairy"
-              ]
-            },
-            {
-              "name": "Stubborn Agave Vanilla Cream Soda",
-              "serving_size": "12 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Stubborn Zero Sugar Cola",
-              "serving_size": "12 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Tropicana Lemonade",
-              "serving_size": "12 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Whole Milk",
-              "serving_size": "Cup",
-              "tags": [
-                "Dairy"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Fruits",
-          "items": [
-            {
-              "name": "Banana",
-              "serving_size": "1 banana",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Kiwi",
-              "serving_size": "1 kiwi",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Alternative Cooler",
-          "items": [
-            {
-              "name": "Chocolate Chunk Brownie",
-              "serving_size": "1 brownie",
-              "tags": [
-                "Dairy",
-                "Egg",
-                "Peanut",
-                "Soy",
-                "Tree Nut"
-              ]
-            },
-            {
-              "name": "GF Bun",
-              "serving_size": "1 bun",
-              "tags": [
-                "Egg",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "GF Plain Bagel",
-              "serving_size": "1 bagel",
-              "tags": [
-                "Egg"
-              ]
-            },
-            {
-              "name": "GF White Bread",
-              "serving_size": "1 slice",
-              "tags": []
-            }
-          ]
-        },
-        {
-          "name": "Condiments",
-          "items": [
-            {
-              "name": "BBQ Sauce",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Chocolate Syrup",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Honey Cup",
-              "serving_size": "1 packet",
-              "tags": [
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Hot Cholula Sauce",
-              "serving_size": "1 oz. portion",
-              "tags": []
-            },
-            {
-              "name": "Louisiana Hot Sauce",
-              "serving_size": "1 oz. portion",
-              "tags": []
-            },
-            {
-              "name": "Mayonnaise",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Egg",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Ranch Dressing",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Dairy",
-                "Egg",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Sugar",
-              "serving_size": "1 packet",
-              "tags": []
-            },
-            {
-              "name": "Sweet-N-Low",
-              "serving_size": "1 packet",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Tabasco Pepper Hot Sauce",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "hall": "The Kitchen at Kissam",
-      "hall_id": 3,
-      "menu_oid": 9639469,
-      "date": "2026-12-20",
-      "meal": "Breakfast",
-      "item_count": 9,
-      "categories": [
-        {
-          "name": "Bodega Hot Line Main",
-          "items": [
-            {
-              "name": "Mushroom & Onion JUST Egg Scrambler",
-              "serving_size": "4 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Bodega Hot Line Side",
-          "items": [
-            {
-              "name": "Bacon",
-              "serving_size": "2 strips",
-              "tags": [
-                "Pork"
-              ]
-            },
-            {
-              "name": "Chicken Sausage Link",
-              "serving_size": "1 oz. portion",
-              "tags": []
-            }
-          ]
-        },
-        {
-          "name": "Fruit & Yogurt Bar",
-          "items": [
-            {
-              "name": "Blueberries",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Craisins",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Low Fat Strawberry Yogurt",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Dairy",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Overnight Chia Oats",
-              "serving_size": "3 oz. portion",
-              "tags": [
-                "Dairy",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Strawberry Halves",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Vanilla Greek Yogurt",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Dairy",
-                "Vegetarian"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "hall": "The Kitchen at Kissam",
-      "hall_id": 3,
-      "menu_oid": 9639470,
-      "date": "2026-12-20",
-      "meal": "Lunch",
-      "item_count": 13,
-      "categories": [
-        {
-          "name": "Bodega Hot Line Main",
-          "items": [
-            {
-              "name": "Teriyaki Chicken Stir Fry",
-              "serving_size": "4 oz. portion",
-              "tags": [
-                "Alcohol",
-                "Soy",
-                "Halal"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Bodega Hot Line Side",
-          "items": [
-            {
-              "name": "Brown Rice",
-              "serving_size": "5 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Sauteed Snow Peas",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Bakery",
-          "items": [
-            {
-              "name": "Sweet Loren's Fudgy Brownie Cookie",
-              "serving_size": "1 cookie",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Salad Bar Veggies & Legumes",
-          "items": [
-            {
-              "name": "Bacon Crumbles",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Pork"
-              ]
-            },
-            {
-              "name": "Chopped Romaine Lettuce",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Diced Cucumber",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Features Local Ingredient",
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Roasted Chickpeas",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Sliced Peppers",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Salad Bar Dairy/Egg/Cheese",
-          "items": [
-            {
-              "name": "Shredded Cheddar Cheese",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Dairy",
-                "Vegetarian"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Salad Bar Dressings",
-          "items": [
-            {
-              "name": "Balsamic Vinaigrette",
-              "serving_size": "2 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Classic Ranch Dressing",
-              "serving_size": "2 oz. portion",
-              "tags": [
-                "Dairy",
-                "Egg",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Italian Dressing",
-              "serving_size": "2 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "hall": "The Kitchen at Kissam",
-      "hall_id": 3,
-      "menu_oid": 9639471,
-      "date": "2026-12-20",
-      "meal": "Dinner",
-      "item_count": 12,
-      "categories": [
-        {
-          "name": "Bodega Hot Line Main",
-          "items": [
-            {
-              "name": "Lemon Pepper Salmon",
-              "serving_size": "5 oz. portion",
-              "tags": [
-                "Fish"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Bodega Hot Line Side",
-          "items": [
-            {
-              "name": "Roasted Asparagus",
-              "serving_size": "3 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Roasted Portobello Mushrooms",
-              "serving_size": "3 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Bakery",
-          "items": [
-            {
-              "name": "Sweet Loren's Fudgy Brownie Cookie",
-              "serving_size": "1 cookie",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Salad Bar Veggies & Legumes",
-          "items": [
-            {
-              "name": "Chopped Romaine Lettuce",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Shredded Carrot",
-              "serving_size": "2 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Sliced Red Onion",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Salad Bar Dairy/Egg/Cheese",
-          "items": [
-            {
-              "name": "Chopped Egg",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Egg",
-                "Vegetarian"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Salad Bar Meats & Tofu",
-          "items": [
-            {
-              "name": "Bacon Crumbles",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Pork"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Salad Bar Toppings",
-          "items": [
-            {
-              "name": "Garbanzo Beans",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Salad Bar Dressings",
-          "items": [
-            {
-              "name": "Balsamic Vinaigrette",
-              "serving_size": "2 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Italian Dressing",
-              "serving_size": "2 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        }
-      ]
-    },
     {
       "hall": "The Kitchen at Kissam",
       "hall_id": 3,
@@ -2051,6 +1359,360 @@
                 "Dairy",
                 "Soy",
                 "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Kitchen at Kissam",
+      "hall_id": 3,
+      "menu_oid": 9639473,
+      "date": "2026-12-22",
+      "meal": "Breakfast",
+      "item_count": 9,
+      "categories": [
+        {
+          "name": "Bodega Hot Line Main",
+          "items": [
+            {
+              "name": "Mushroom & Onion JUST Egg Scrambler",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bodega Hot Line Side",
+          "items": [
+            {
+              "name": "Bacon",
+              "serving_size": "2 strips",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Tater Tots",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit & Yogurt Bar",
+          "items": [
+            {
+              "name": "Blueberries",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Craisins",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Low Fat Strawberry Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Overnight Chia Oats",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Strawberry Halves",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Vanilla Greek Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Kitchen at Kissam",
+      "hall_id": 3,
+      "menu_oid": 9639476,
+      "date": "2026-12-22",
+      "meal": "Lunch",
+      "item_count": 16,
+      "categories": [
+        {
+          "name": "Bodega Hot Line Main",
+          "items": [
+            {
+              "name": "Blended Beef Burger Patty",
+              "serving_size": "1 patty",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bodega Hot Line Side",
+          "items": [
+            {
+              "name": "Bacon",
+              "serving_size": "2 strips",
+              "tags": [
+                "Pork"
+              ]
+            },
+            {
+              "name": "Straight Cut Fries",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Roasted Broccoli",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Sweet Loren's Chocolate Chip Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Fruit",
+          "items": [
+            {
+              "name": "Mandarin Orange",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Chopped Romaine Lettuce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spring Salad Mix",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Shredded Cheddar Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Meats & Tofu",
+          "items": [
+            {
+              "name": "Bacon Crumbles",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Leaf Lettuce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Red Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "Balsamic Vinaigrette",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Classic Ranch Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Kitchen at Kissam",
+      "hall_id": 3,
+      "menu_oid": 9639480,
+      "date": "2026-12-22",
+      "meal": "Dinner",
+      "item_count": 8,
+      "categories": [
+        {
+          "name": "Bodega Hot Line Main",
+          "items": [
+            {
+              "name": "Lion's Mane Quesabirria",
+              "serving_size": "1 Quesabirria",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bodega Hot Line Side",
+          "items": [
+            {
+              "name": "Beef Birria Consume",
+              "serving_size": "2 oz. portion",
+              "tags": []
+            },
+            {
+              "name": "Corn Tortilla Chips",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Mexican Street Corn",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Soy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Tres Leches",
+              "serving_size": "1 slice",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Fruit",
+          "items": [
+            {
+              "name": "Fire Roasted Jalapeno Salsa",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Pineapple Pieces",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Housemade Guacamole",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
               ]
             }
           ]
@@ -2257,6 +1919,210 @@
             },
             {
               "name": "Whipped Cream Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "West End Bagel Co.",
+      "hall_id": 22,
+      "menu_oid": 9667032,
+      "date": "2026-12-22",
+      "meal": "Daily Offerings",
+      "item_count": 19,
+      "categories": [
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Banana Nut Muffin",
+              "serving_size": "1 muffin(s)",
+              "tags": [
+                "Alcohol",
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Tree Nut",
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Chocolate Chip Muffin",
+              "serving_size": "1 muffin(s)",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Gluten",
+                "Kosher",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Condiments",
+          "items": [
+            {
+              "name": "Assorted Jelly",
+              "serving_size": "1 packet",
+              "tags": []
+            },
+            {
+              "name": "Cream Cheese",
+              "serving_size": "1 packet",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Honey Cup",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Pepper",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Splenda",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sugar",
+              "serving_size": "1 packet",
+              "tags": []
+            },
+            {
+              "name": "Sweet-N-Low",
+              "serving_size": "1 packet",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bagel Main",
+          "items": [
+            {
+              "name": "Everything Bagel",
+              "serving_size": "1 bagel(s)",
+              "tags": [
+                "Gluten",
+                "Sesame",
+                "Kosher",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Poppy Seed Bagel",
+              "serving_size": "1 bagel(s)",
+              "tags": [
+                "Gluten",
+                "Kosher",
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sourdough Bagel",
+              "serving_size": "1 bagel(s)",
+              "tags": [
+                "Gluten",
+                "Kosher",
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bagel Signature",
+          "items": [
+            {
+              "name": "The Morning Melt",
+              "serving_size": "bagel",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Broadway Breakfast Bagel",
+              "serving_size": "bagel",
+              "tags": [
+                "Egg",
+                "Sesame",
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Commodore Lox Bagel",
+              "serving_size": "bagel",
+              "tags": [
+                "Dairy",
+                "Fish",
+                "Kosher"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bagel Pizza",
+          "items": [
+            {
+              "name": "Pepperoni Pizza Bagel",
+              "serving_size": "bagel",
+              "tags": [
+                "Dairy",
+                "Gluten",
+                "Soy",
+                "Kosher",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bagel Spreads",
+          "items": [
+            {
+              "name": "Scallion Cream Cheese",
+              "serving_size": "2 oz portion",
+              "tags": [
+                "Dairy",
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Whipped Feta",
+              "serving_size": "2 oz",
+              "tags": [
+                "Dairy",
+                "Kosher",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Strawberry Cream Cheese",
               "serving_size": "1 oz. portion",
               "tags": [
                 "Dairy",
