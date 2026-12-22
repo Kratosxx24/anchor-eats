@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-22T02:45:07.834632+00:00",
-  "campus_date": "2026-12-21",
+  "generated_at": "2026-12-22T10:30:35.546576+00:00",
+  "campus_date": "2026-12-22",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
-  "menu_count": 6,
-  "item_count": 81,
+  "menu_count": 8,
+  "item_count": 111,
   "nutrition": {
-    "cached_recipes": 1372,
-    "with_macros": 1370,
-    "recipes_covered": 61,
-    "recipes_total": 62
+    "cached_recipes": 1375,
+    "with_macros": 1373,
+    "recipes_covered": 68,
+    "recipes_total": 69
   },
   "tags": [
     "Vegetarian",
@@ -174,7 +174,7 @@
         "Friday": [],
         "Saturday": []
       },
-      "menu_count": 4,
+      "menu_count": 6,
       "lat": 36.14944,
       "lon": -86.801799
     },
@@ -1288,98 +1288,6 @@
     {
       "hall": "The Kitchen at Kissam",
       "hall_id": 3,
-      "menu_oid": 9639472,
-      "date": "2026-12-21",
-      "meal": "Breakfast",
-      "item_count": 9,
-      "categories": [
-        {
-          "name": "Bodega Hot Line Main",
-          "items": [
-            {
-              "name": "JUST Egg Greek Breakfast Scramble",
-              "serving_size": "4 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Bodega Hot Line Side",
-          "items": [
-            {
-              "name": "Roasted Red Potatoes",
-              "serving_size": "4 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Bacon",
-              "serving_size": "2 strips",
-              "tags": [
-                "Pork"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Fruit & Yogurt Bar",
-          "items": [
-            {
-              "name": "Blueberries",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Low Fat Strawberry Yogurt",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Dairy",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Plain Greek Yogurt",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Dairy",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Toasted Coconut",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Craisins",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Mini Chocolate Chips",
-              "serving_size": "2 tbsp.",
-              "tags": [
-                "Dairy",
-                "Soy",
-                "Vegetarian"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "hall": "The Kitchen at Kissam",
-      "hall_id": 3,
       "menu_oid": 9639473,
       "date": "2026-12-22",
       "meal": "Breakfast",
@@ -1732,12 +1640,434 @@
       ]
     },
     {
+      "hall": "The Kitchen at Kissam",
+      "hall_id": 3,
+      "menu_oid": 9639474,
+      "date": "2026-12-23",
+      "meal": "Breakfast",
+      "item_count": 13,
+      "categories": [
+        {
+          "name": "Bodega Hot Line Main",
+          "items": [
+            {
+              "name": "JUST Egg Greek Breakfast Scramble",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Liquid Egg",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Egg"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bodega Hot Line Side",
+          "items": [
+            {
+              "name": "Bacon",
+              "serving_size": "2 strips",
+              "tags": [
+                "Pork"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bodega Hot Line Toppings",
+          "items": [
+            {
+              "name": "Sauteed Mushrooms",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sauteed Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spinach",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Cheddar Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fruit & Yogurt Bar",
+          "items": [
+            {
+              "name": "Blueberries",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Craisins",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Low Fat Strawberry Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Overnight Chia Oats",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Strawberry Halves",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Vanilla Greek Yogurt",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Kitchen at Kissam",
+      "hall_id": 3,
+      "menu_oid": 9639477,
+      "date": "2026-12-23",
+      "meal": "Lunch",
+      "item_count": 14,
+      "categories": [
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Sweet Loren's Oatmeal Cranberry Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Chopped Romaine Lettuce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Peppers",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Spring Salad Mix",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Shredded Cheddar Cheese",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Diced Chicken",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Meats & Tofu",
+          "items": [
+            {
+              "name": "Bacon Crumbles",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "Balsamic Vinaigrette",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Classic Ranch Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hot Line Main",
+          "items": [
+            {
+              "name": "BBQ Jackfruit",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "BBQ Chicken Thighs",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Halal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hot Line Side",
+          "items": [
+            {
+              "name": "Roasted Red Potatoes",
+              "serving_size": "4 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Broccoli & Cheese Soup",
+              "serving_size": "5 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hall": "The Kitchen at Kissam",
+      "hall_id": 3,
+      "menu_oid": 9639481,
+      "date": "2026-12-23",
+      "meal": "Dinner",
+      "item_count": 13,
+      "categories": [
+        {
+          "name": "Bakery",
+          "items": [
+            {
+              "name": "Sweet Loren's Chocolate Chip Cookie",
+              "serving_size": "1 cookie",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Veggies & Legumes",
+          "items": [
+            {
+              "name": "Chopped Romaine Lettuce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Shredded Carrot",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Sliced Red Onion",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dairy/Egg/Cheese",
+          "items": [
+            {
+              "name": "Chopped Egg",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Meats & Tofu",
+          "items": [
+            {
+              "name": "Bacon Crumbles",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Pork"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Toppings",
+          "items": [
+            {
+              "name": "Garbanzo Beans",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Salad Bar Dressings",
+          "items": [
+            {
+              "name": "Balsamic Vinaigrette",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            },
+            {
+              "name": "Italian Dressing",
+              "serving_size": "2 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hot Line Main",
+          "items": [
+            {
+              "name": "Nashville Hot Cauliflower",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Dairy",
+                "Vegetarian"
+              ]
+            },
+            {
+              "name": "Roasted Brussels Sprouts",
+              "serving_size": "3 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hot Line Side",
+          "items": [
+            {
+              "name": "Cornbread",
+              "serving_size": "1 piece",
+              "tags": [
+                "Dairy",
+                "Egg",
+                "Vegetarian"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hot Line Topping",
+          "items": [
+            {
+              "name": "Nashville Hot Sauce",
+              "serving_size": "1 oz. portion",
+              "tags": [
+                "Vegan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
-      "menu_oid": 9667022,
-      "date": "2026-12-21",
+      "menu_oid": 9667032,
+      "date": "2026-12-22",
       "meal": "Daily Offerings",
-      "item_count": 20,
+      "item_count": 19,
       "categories": [
         {
           "name": "Bakery",
@@ -1823,28 +2153,30 @@
           "name": "Bagel Main",
           "items": [
             {
-              "name": "Bagel Garlic 4 OZ Unsliced FZN",
-              "serving_size": "1 bagel",
+              "name": "Everything Bagel",
+              "serving_size": "1 bagel(s)",
               "tags": [
                 "Gluten",
+                "Sesame",
+                "Kosher",
                 "Vegan"
               ]
             },
             {
-              "name": "Bagel Sesame 4 OZ Unsliced FZN",
-              "serving_size": "1 bagel",
+              "name": "Poppy Seed Bagel",
+              "serving_size": "1 bagel(s)",
               "tags": [
                 "Gluten",
-                "Sesame",
+                "Kosher",
                 "Vegan"
               ]
             },
             {
-              "name": "Plain Bagel",
-              "serving_size": "1 bagel",
+              "name": "Sourdough Bagel",
+              "serving_size": "1 bagel(s)",
               "tags": [
                 "Gluten",
-                "Sesame",
+                "Kosher",
                 "Vegan"
               ]
             }
@@ -1913,16 +2245,8 @@
               ]
             },
             {
-              "name": "Whipped Butter",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Dairy",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Jalapeno Cream Cheese",
-              "serving_size": "2 oz portion",
+              "name": "Whipped Feta",
+              "serving_size": "2 oz",
               "tags": [
                 "Dairy",
                 "Kosher",
@@ -1930,7 +2254,7 @@
               ]
             },
             {
-              "name": "Whipped Cream Cheese",
+              "name": "Strawberry Cream Cheese",
               "serving_size": "1 oz. portion",
               "tags": [
                 "Dairy",
@@ -1944,8 +2268,8 @@
     {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
-      "menu_oid": 9667032,
-      "date": "2026-12-22",
+      "menu_oid": 9667042,
+      "date": "2026-12-23",
       "meal": "Daily Offerings",
       "item_count": 19,
       "categories": [
