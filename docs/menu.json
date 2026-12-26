@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T10:19:37.837075+00:00",
+  "generated_at": "2026-12-26T17:45:15.740220+00:00",
   "campus_date": "2026-12-26",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
@@ -39,7 +39,7 @@
     {
       "id": 1,
       "name": "Rand Dining Center",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -80,7 +80,7 @@
     {
       "id": 2,
       "name": "The Commons Dining Center",
-      "status": "Closed",
+      "status": "Open",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -1268,7 +1268,7 @@
       "address": "2217 Elliston Pl, Nashville"
     }
   ],
-  "places_checked": "2026-12-26T01:20:57.326374+00:00",
+  "places_checked": "2026-12-26T17:44:45.209332+00:00",
   "places_source": "Google Maps hours (hand-checked) + OpenStreetMap via Overpass",
   "menus": []
 }
