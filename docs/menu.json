@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-28T22:44:02.636992+00:00",
-  "campus_date": "2026-12-28",
+  "generated_at": "2026-12-29T07:25:43.147432+00:00",
+  "campus_date": "2026-12-29",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
   "menu_count": 2,
-  "item_count": 39,
+  "item_count": 38,
   "nutrition": {
     "cached_recipes": 1375,
     "with_macros": 1373,
-    "recipes_covered": 24,
-    "recipes_total": 25
+    "recipes_covered": 18,
+    "recipes_total": 19
   },
   "tags": [
     "Vegetarian",
@@ -343,7 +343,7 @@
     {
       "id": 14,
       "name": "Kissam Munchie",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -424,7 +424,7 @@
     {
       "id": 5,
       "name": "VandyBlenz",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -449,7 +449,7 @@
     {
       "id": 18,
       "name": "Wasabi",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -1099,11 +1099,16 @@
     {
       "neighborhood": "West End Avenue",
       "name": "Sun & Fork",
-      "maps": "https://www.google.com/maps/search/?api=1&query=Sun+%26+Fork%2C+2507+West+End+Ave%2C+Nashville",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Sun+%26+Fork%2C+2507+West+End+Avenue",
+      "osm_id": "node/14528859901",
+      "osm_name": "Sun & Fork",
+      "lat": 36.14609,
+      "lon": -86.80879,
+      "address": "2507 West End Avenue",
+      "website": "https://sunandfork.com/",
       "hours": "Mo-Su 07:00-14:30",
       "hours_source": "Google Maps",
-      "hours_checked": "2026-09-01",
-      "address": "2507 West End Ave, Nashville"
+      "hours_checked": "2026-09-01"
     },
     {
       "neighborhood": "West End Avenue",
@@ -1280,16 +1285,16 @@
       "address": "2217 Elliston Pl, Nashville"
     }
   ],
-  "places_checked": "2026-12-28T11:53:44.692462+00:00",
+  "places_checked": "2026-12-29T07:25:10.827982+00:00",
   "places_source": "Google Maps hours (hand-checked) + OpenStreetMap via Overpass",
   "menus": [
     {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
-      "menu_oid": 9667021,
-      "date": "2026-12-28",
+      "menu_oid": 9667031,
+      "date": "2026-12-29",
       "meal": "Daily Offerings",
-      "item_count": 20,
+      "item_count": 19,
       "categories": [
         {
           "name": "Bakery",
@@ -1375,28 +1380,30 @@
           "name": "Bagel Main",
           "items": [
             {
-              "name": "Bagel Garlic 4 OZ Unsliced FZN",
-              "serving_size": "1 bagel",
+              "name": "Everything Bagel",
+              "serving_size": "1 bagel(s)",
               "tags": [
                 "Gluten",
+                "Sesame",
+                "Kosher",
                 "Vegan"
               ]
             },
             {
-              "name": "Bagel Sesame 4 OZ Unsliced FZN",
-              "serving_size": "1 bagel",
+              "name": "Poppy Seed Bagel",
+              "serving_size": "1 bagel(s)",
               "tags": [
                 "Gluten",
-                "Sesame",
+                "Kosher",
                 "Vegan"
               ]
             },
             {
-              "name": "Plain Bagel",
-              "serving_size": "1 bagel",
+              "name": "Sourdough Bagel",
+              "serving_size": "1 bagel(s)",
               "tags": [
                 "Gluten",
-                "Sesame",
+                "Kosher",
                 "Vegan"
               ]
             }
@@ -1465,16 +1472,8 @@
               ]
             },
             {
-              "name": "Whipped Butter",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Dairy",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Jalapeno Cream Cheese",
-              "serving_size": "2 oz portion",
+              "name": "Whipped Feta",
+              "serving_size": "2 oz",
               "tags": [
                 "Dairy",
                 "Kosher",
@@ -1482,7 +1481,7 @@
               ]
             },
             {
-              "name": "Whipped Cream Cheese",
+              "name": "Strawberry Cream Cheese",
               "serving_size": "1 oz. portion",
               "tags": [
                 "Dairy",
@@ -1496,8 +1495,8 @@
     {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
-      "menu_oid": 9667031,
-      "date": "2026-12-29",
+      "menu_oid": 9667041,
+      "date": "2026-12-30",
       "meal": "Daily Offerings",
       "item_count": 19,
       "categories": [
