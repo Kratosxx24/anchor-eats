@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T23:47:12.425672+00:00",
-  "campus_date": "2026-12-29",
+  "generated_at": "2026-12-30T06:50:56.072891+00:00",
+  "campus_date": "2026-12-30",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
   "menu_count": 2,
@@ -118,7 +118,7 @@
     {
       "id": 3,
       "name": "The Kitchen at Kissam",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -343,7 +343,7 @@
     {
       "id": 14,
       "name": "Kissam Munchie",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -449,7 +449,7 @@
     {
       "id": 18,
       "name": "Wasabi",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -1291,8 +1291,8 @@
     {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
-      "menu_oid": 9667031,
-      "date": "2026-12-29",
+      "menu_oid": 9667041,
+      "date": "2026-12-30",
       "meal": "Daily Offerings",
       "item_count": 19,
       "categories": [
@@ -1495,8 +1495,8 @@
     {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
-      "menu_oid": 9667041,
-      "date": "2026-12-30",
+      "menu_oid": 9667051,
+      "date": "2026-12-31",
       "meal": "Daily Offerings",
       "item_count": 19,
       "categories": [
