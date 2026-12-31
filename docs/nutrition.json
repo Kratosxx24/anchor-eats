@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T23:47:16.111985+00:00",
- "item_count": 1375,
+ "generated_at": "2026-12-31T06:51:55.537340+00:00",
+ "item_count": 1365,
  "items": {
   "1000 island dressing|2 oz. portion": {
    "name": "1000 Island Dressing",
@@ -840,36 +840,6 @@
     "iron"
    ],
    "_seen": "2026-12-17",
-   "_v": 2
-  },
-  "applesauce cupcakes|1 cupcake": {
-   "name": "Applesauce Cupcakes",
-   "serving": "1 cupcake (102g)",
-   "grams": 102.0,
-   "servings_per_container": 1.0,
-   "calories": 290.0,
-   "fat": 9.0,
-   "sat_fat": 4.0,
-   "trans_fat": null,
-   "cholesterol": 5.0,
-   "sodium": 270.0,
-   "carbs": 50.0,
-   "fiber": 0.0,
-   "sugars": 39.0,
-   "added_sugars": 15.0,
-   "protein": 2.0,
-   "vitamin_d": null,
-   "calcium": 62.0,
-   "iron": 0.69,
-   "potassium": 5.0,
-   "vitamin_c": null,
-   "ingredients": "Yellow Cake Mix (ENRICHED FLOUR BLEACHED (WHEAT FLOUR, NIACIN, IRON, THIAMIN MONONITRATE, RIBOFLAVIN, FOLIC ACID), SUGAR, PALM OIL, LEAVENING (BAKING SODA, SODIUM ALUMINUM PHOSPHATE, MONOCALCIUM PHOSPHATE). CONTAINS 2 % OR LESS OF: MODIFIED CORN STARCH, DEXTROSE, EGG WHITE, PROPYLENE GLYCOL MONO AND DIESTERS OF FATTY ACIDS, SALT, MONO AND DIGLYCERIDES, DICALCIUM PHOSPHATE, CELLULOSE GUM, XANTHAN GUM, MODIFIED WHEY, NONFAT MILK, NATURAL FLAVOR, ANNATTO AND TURMERIC EXTRACT COLOR, EGG WITH SODIUM SILICOALUMINATE, DEFATTED SOY FLOUR. ENRICHED BLEACHED FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMIN MONONITRATE, RIBOFLAVIN, FOLIC ACID), SUGAR, PALM AND SOYBEAN OIL, DEXTROSE, LESS THAN 2% OF: ALUMINUM SULFATE, BAKING SODA, FOOD STARCH-MODIFIED, MONO AND DI-GLYCERIDES, NATURAL AND ARTIFICIAL FLAVOR, NONFAT MILK, POLYSORBATE 60, PROPYLENE GLYCOL ESTER, SALT, SODIUM ALUMINUM PHOSPHATE, SOY LECITHIN, YELLOW 5, YELLOW 5 LAKE, YELLOW 6, YELLOW 6 LAKE.), Cream Cheese Icing (SUGAR, CREAM CHEESE PASTEURIZED MILK AND CREAM, SALT, CAROB BEAN GUM, CHEESE CULTURE, VEGETABLE SHORTENING PALM OIL, CANOLA OIL, MONO- AND DIGLYCERIDES, POLYSORBATE 60, DEXTROSE. CONTAINS 2 OR LESS OF EACH OF THE FOLLOWING: CREAM CHEESE POWDER CREAM CHEESE SOLIDS [CREAM, NONFAT MILK, SALT, SODIUM ALGINATE, LACTIC ACID], CORN SYRUP SOLIDS, SODIUM CASEINATE [MILK], NATURAL FLAVOR, CORN STARCH, SOYBEAN OIL, SALT, NATURAL FLAVOR, BENZOIC ACID PRESERVATIVE, POLYSORBATE 60, PROPYL GALLATE ANTIOXIDANT, BETA CAROTENE COLOR.), Apple Pie Filling (APPLES, SUGAR, WATER, FOOD STARCH MODIFIED CORN, LEMON JUICE CONCENTRATE, NATURAL FRUIT FLAVOR, CULTURED SUGAR, NATURAL FLAVOR AND SPICE CINNAMON AND NUTMEG), Unsweetened Applesauce (APPLES, WATER, ASCORBIC ACID (VITAMIN C).), Water, Ground Cinnamon (GROUND CINNAMON)",
-   "contains": "Dairy, Egg, Gluten, Soy",
-   "incomplete": [
-    "added_sugars",
-    "potassium"
-   ],
-   "_seen": "2026-09-01",
    "_v": 2
   },
   "arnold palmer sweet tea|8 oz. portion": {
@@ -2095,7 +2065,7 @@
    "vitamin_c": null,
    "ingredients": "SOUR CREAM, UNBLEACHED CAKE FLOUR (UNBLEACHED WHEAT FLOUR, IRON, NIACIN, THIAMIN MONONITRATE, RIBOFLAVIN, FOLIC ACID), BROWN SUGAR, BUTTER, WATER, SHELLED WALNUTS, BANANAS, VANILLA EXTRACT (WATER, ALCOHOL (35%), SUGAR, VANILLA BEAN EXTRATIVES), EGG WHITES, BAKING SODA, SALT, CINNAMON).",
    "contains": "Alcohol, Dairy, Egg, Gluten, Tree Nut",
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "banana pepper|1 oz. portion": {
@@ -5398,7 +5368,7 @@
     "potassium",
     "vitamin_c"
    ],
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "broccoli & cheese soup|5 oz. portion": {
@@ -5461,34 +5431,6 @@
     "vitamin_c"
    ],
    "_seen": "2026-12-15",
-   "_v": 2
-  },
-  "broccoli & red pepper stir fry mix|3 oz. portion": {
-   "name": "Broccoli & Red Pepper Stir Fry Mix",
-   "serving": "3 oz. portion (89g)",
-   "grams": 89.0,
-   "servings_per_container": 1.0,
-   "calories": 30.0,
-   "fat": 0.0,
-   "sat_fat": null,
-   "trans_fat": null,
-   "cholesterol": 0.0,
-   "sodium": 140.0,
-   "carbs": 7.0,
-   "fiber": 2.0,
-   "sugars": 2.0,
-   "added_sugars": null,
-   "protein": 1.0,
-   "vitamin_d": null,
-   "calcium": 23.0,
-   "iron": 0.42,
-   "potassium": 190.0,
-   "vitamin_c": 48.9,
-   "ingredients": "Broccoli Florettes, Yellow Onion, Red Bell Pepper (BELL PEPPER.), Water Chestnut (WATER CHESTNUT, WATER, CITRIC ACID.)",
-   "incomplete": [
-    "potassium"
-   ],
-   "_seen": "2026-09-01",
    "_v": 2
   },
   "broccoli cheddar soup|5 oz. portion": {
@@ -8379,39 +8321,6 @@
    "_seen": "2026-12-16",
    "_v": 2
   },
-  "chicken dopiaza|5 oz. portion": {
-   "name": "Chicken Dopiaza",
-   "serving": "5 oz. portion (129g)",
-   "grams": 129.0,
-   "servings_per_container": 1.0,
-   "calories": 100.0,
-   "fat": 4.5,
-   "sat_fat": 1.0,
-   "trans_fat": null,
-   "cholesterol": 45.0,
-   "sodium": 260.0,
-   "carbs": 4.0,
-   "fiber": 0.5,
-   "sugars": 2.0,
-   "added_sugars": null,
-   "protein": 13.0,
-   "vitamin_d": null,
-   "calcium": 15.0,
-   "iron": 0.46,
-   "potassium": 85.0,
-   "vitamin_c": 1.6,
-   "ingredients": "Chicken Breast B/S Rdm (HALAL BONELESS, SKINLESS CHICKEN BREAST.), Yellow Onion, Tomato Diced In Juice (TOMATOES, TOMATO JUICE, LESS THAN 2% OF: SALT, CALCIUM CHLORIDE, CITRIC ACID. VINE-RIPENED TOMATOES, TOMATO JUICE, LESS THAN 2% OF: SALT, CALCIUM CHLORIDE, CITRIC ACID), Water, Olive Oil Blend (90 CANOLA OIL 10 EXTRA VIRGIN OLIVE OIL.), Ginger Root, Minced Garlic, Garam Masala (CORIANDER, BLACK PEPPER, CHARNUSHKA, CUMIN, BLACK CARDAMOM, GREEN CARDAMOM, CLOVES, MACE, SAIGON CINNAMON AND BAY LEAVES.), Ground Cumin (CUMIN), Ground Coriander (GROUND CORIANDER), Kosher Salt (SALT. SALT, YELLOW PRUSSIATE OF SODA.), Ground Turmeric (GROUND TURMERIC.), Fresh Cilantro",
-   "incomplete": [
-    "calcium",
-    "iron",
-    "potassium",
-    "sat_fat",
-    "sugars",
-    "vitamin_c"
-   ],
-   "_seen": "2026-09-01",
-   "_v": 2
-  },
   "chicken enchilada casserole|5 oz. portion": {
    "name": "Chicken Enchilada Casserole",
    "serving": "5 oz. portion (132g)",
@@ -10255,7 +10164,7 @@
    "vitamin_c": null,
    "ingredients": "UNBLEACHED CAKE FLOUR (UNBLEACHED WHEAT FLOUR, IRON, NIACIN, THIAMIN MONONITRATE, RIBOFLAVIN, FOLIC ACID), SUGAR, WATER, CANOLA OIL, EGG (WHOLE, RAW, FRESH), DRIED MILK, SEMI-SWEET CHOCOLATE (SUGAR, CHOCOLATE, COCOA BUTTER, MILK FAT, LECITHIN, VANILLIN, ARTIFICIAL FLAVOR, MILK), BAKING POWDER/ARGO, MODIFIED FOOD STARCH, SALT, XANTHAN GUM.",
    "contains": "Dairy, Egg, Gluten",
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "chocolate chip pancake|1 pancake": {
@@ -11126,37 +11035,6 @@
    "_seen": "2026-12-06",
    "_v": 2
   },
-  "citrus braised pork|3 oz. portion": {
-   "name": "Citrus Braised Pork",
-   "serving": "3 oz. portion (91g)",
-   "grams": 91.0,
-   "servings_per_container": 1.0,
-   "calories": 130.0,
-   "fat": 8.0,
-   "sat_fat": 3.0,
-   "trans_fat": null,
-   "cholesterol": 40.0,
-   "sodium": 150.0,
-   "carbs": 2.0,
-   "fiber": 0.0,
-   "sugars": 1.0,
-   "added_sugars": null,
-   "protein": 12.0,
-   "vitamin_d": null,
-   "calcium": 19.0,
-   "iron": 0.69,
-   "potassium": 25.0,
-   "vitamin_c": 2.6,
-   "ingredients": "Boneless Pork Butt (PORK.), Yellow Onion, Lime Juice, Pasteurized Orange Juice (100% ORANGE JUICE.), Minced Garlic, Kosher Salt (SALT. SALT, YELLOW PRUSSIATE OF SODA.), Ground Black Pepper (BLACK PEPPER.), Bay Leaves Whole (WHOLE BAY LEAVES)",
-   "contains": "Pork",
-   "incomplete": [
-    "potassium",
-    "sat_fat",
-    "sugars"
-   ],
-   "_seen": "2026-09-01",
-   "_v": 2
-  },
   "citrus chicken|4 oz. portion": {
    "name": "Citrus Chicken",
    "serving": "4 oz. portion (108g)",
@@ -11697,7 +11575,7 @@
     "vitamin_c",
     "vitamin_d"
    ],
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "commodore tso chicken bowl|1 bowl": {
@@ -14689,7 +14567,7 @@
    "vitamin_c": null,
    "ingredients": "UNBLEACHED ENRICHED WHEAT FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID, MALTED BARLEY, FLOUR), WATER, BROWN SUGAR (CANE SUGAR, CANE SYRUPS), LESS THAN 2% OF: SALT, MALT, MOLASSES, SPICES, POPPY SEED, SESAME SEEDS, STEEL CUT OATS, BAKER'S DRY ACTIVE YEAST, DEHYDRATED GARLIC, ONION, KOSHER SALT.",
    "contains": "Gluten, Sesame",
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "fagioli all’olio (tuscan white beans)|4 oz. portion": {
@@ -15475,32 +15353,6 @@
     "potassium"
    ],
    "_seen": "2026-11-17",
-   "_v": 2
-  },
-  "fried cod w/ tartar sauce|4 oz. portion": {
-   "name": "Fried Cod w/ Tartar Sauce",
-   "serving": "4 oz. portion (142g)",
-   "grams": 142.0,
-   "servings_per_container": 1.0,
-   "calories": 420.0,
-   "fat": 31.0,
-   "sat_fat": 4.0,
-   "trans_fat": 0.0,
-   "cholesterol": 40.0,
-   "sodium": 900.0,
-   "carbs": 20.0,
-   "fiber": 0.0,
-   "sugars": 0.5,
-   "added_sugars": null,
-   "protein": 13.0,
-   "vitamin_d": 0.0,
-   "calcium": 22.0,
-   "iron": 1.0,
-   "potassium": 240.0,
-   "vitamin_c": null,
-   "ingredients": "Fish Cod Battered 4 OZ (ALASKA COD, VEGETABLE OIL (SOYBEAN AND/OR CANOLA), WATER, MODIFIED CORN STARCH, YELLOW CORN FLOUR, BLEACHED AND UNBLEACHED ENRICHED WHEAT FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID), WHEAT FLOUR, CONTAINS 2% OR LESS OF: SALT, CORN STARCH, RICE FLOUR, BEER (WATER, MALTED BARLEY, YEAST, HOPS), DEGERMINATED YELLOW CORN FLOUR, MALTODEXTRIN, LEAVENING (SODIUM ALUMINUM PHOSPHATE, BAKING SODA, CALCIUM LACTATE), DEXTRIN, SUGAR, TAPIOCA DEXTRIN, ONION POWDER, SPICES, BEER FLAVOR (MALT POWDER [MALTED BARLEY, WHEAT FLOUR, DEXTROSE], BEER SOLIDS [MALT, CORN, GRITS, RICE HOPS], DRIED YEAST, MALTODEXTRIN, NATURAL AND ARTIFICIAL FLAVORS, MODIFIED CORN STARCH), DEXTROSE, DISODIUM INOSINATE AND DISODIUM GUANYLATE, DRIED TORULA YEAST, NATURAL AND ARTIFICIAL FLAVORS, MALT EXTRACT, YEAST EXTRACT, SODIUM ALGINATE, NATURAL BEER FLAVOR, CELLULOSE GUM, GARLIC POWDER, METHYLCELLULOSE, L-CYSTEINE HYDROCHLORIDE, YELLOW 5, GUAR GUM. COD, WHEAT FLOUR, WATER, MODIFIED TAPIOCA STARCH, SALT, CORN STARCH, SUGAR, GARLIC POWDER, SODIUM ACID PYROPHOSPHATE, SODIUM BICARBONATE, ONION POWDER, YEAST, DEXTROSE, SUNFLOWER OIL, SPICE.), Tartar Sauce (SOYBEAN OIL, DILL PICKLE RELISH (CUCUMBERS, DISTILLED VINEGAR, WATER, SALT, NATURAL FLAVOR, XANTHAN GUM), WATER, DISTILLED VINEGAR, HIGH FRUCTOSE CORN SYRUP, EGG YOLK, MODIFIED CORN STARCH, CONTAINS LESS THAN 2% OF SALT, MUSTARD FLOUR, XANTHAN GUM, GARLIC, ONION, SPICE, RED BELL PEPPER, SODIUM BENZOATE (PRESERVATIVE).), Fryer Oil (CANOLA OIL WITH TBHQ, CITRIC ACID, AND DIMETHYLPOLYSILOXANE.)",
-   "contains": "Alcohol, Egg, Fish, Gluten",
-   "_seen": "2026-09-01",
    "_v": 2
   },
   "fried corn tortilla chips|8 chips": {
@@ -19043,37 +18895,6 @@
    "_seen": "2026-12-13",
    "_v": 2
   },
-  "herbed pork|6 oz. portion": {
-   "name": "Herbed Pork",
-   "serving": "6 oz. portion (357g)",
-   "grams": 357.0,
-   "servings_per_container": 1.0,
-   "calories": 200.0,
-   "fat": 9.0,
-   "sat_fat": 3.0,
-   "trans_fat": null,
-   "cholesterol": 80.0,
-   "sodium": 1220.0,
-   "carbs": 2.0,
-   "fiber": 0.0,
-   "sugars": 1.0,
-   "added_sugars": null,
-   "protein": 25.0,
-   "vitamin_d": null,
-   "calcium": 10.0,
-   "iron": 0.09,
-   "potassium": 10.0,
-   "vitamin_c": 3.1,
-   "ingredients": "Water, Boneless Pork Loin (PORK LOIN.), Gluten Free Chicken Base (CHICKEN MEAT, SALT, CHICKEN BROTH, CHICKEN FAT, SUGAR, CANOLA OIL, CORN STARCH, 2% OR LESS OF NATURAL FLAVORS, POTATO STARCH, TURMERIC (COLOR). CHICKEN BROTH, SALT, SUGAR, YEAST EXTRACT, CHICKEN FAT, CORN STARCH, CITRIC ACID, NATURAL FLAVOR.), Lemon, Kosher Salt (SALT. SALT, YELLOW PRUSSIATE OF SODA.), Olive Oil Blend (90 CANOLA OIL 10 EXTRA VIRGIN OLIVE OIL.), Peeled Shallot, Ground Black Pepper (BLACK PEPPER.), Corn Starch (CORN STARCH.), Fresh Parsley, Minced Garlic, Fresh Thyme, Fresh Rosemary",
-   "contains": "Pork",
-   "incomplete": [
-    "potassium",
-    "sugars",
-    "vitamin_c"
-   ],
-   "_seen": "2026-09-01",
-   "_v": 2
-  },
   "hickory bbq sauce|2 oz. portion": {
    "name": "Hickory BBQ Sauce",
    "serving": "2 oz. portion (70g)",
@@ -19423,37 +19244,6 @@
     "potassium"
    ],
    "_seen": "2026-12-08",
-   "_v": 2
-  },
-  "honey garlic pork chops|4 oz. portion": {
-   "name": "Honey Garlic Pork Chops",
-   "serving": "4 oz. portion (115g)",
-   "grams": 115.0,
-   "servings_per_container": 1.0,
-   "calories": 180.0,
-   "fat": 5.0,
-   "sat_fat": 2.0,
-   "trans_fat": null,
-   "cholesterol": 50.0,
-   "sodium": 440.0,
-   "carbs": 15.0,
-   "fiber": null,
-   "sugars": 13.0,
-   "added_sugars": null,
-   "protein": 17.0,
-   "vitamin_d": null,
-   "calcium": null,
-   "iron": null,
-   "potassium": null,
-   "vitamin_c": null,
-   "ingredients": "Boneless Pork Loin (PORK LOIN.), Ketchup (TOMATO CONCENTRATE FROM RED RIPE TOMATOES, DISTILLED VINEGAR, HIGH FRUCTOSE CORN SYRUP, CORN SYRUP, SALT, SPICE, ONION POWDER, NATURAL FLAVORING. TOMATO CONCENTRATE MADE FROM VINE RIPENED TOMATOES, HIGH FRUCTOSE CORN SYRUP, DISTILLED VINEGAR, SALT, LESS THAN 2% OF: ONION POWDER, GARLIC POWDER, NATURAL FLAVORS. TOMATO CONCENTRATE, HIGH FRUCTOSE CORN SYRUP, DISTILLED VINEGAR, CORN SYRUP, SALT, LESS THAN 2% OF: SPICES, ONION POWDER, GARLIC POWDER, NATURAL FLAVORS.), Honey Clove (HONEY), Tamari Soy Sauce (WATER, SOYBEANS, SUGAR, SALT, VINEGAR, ALCOHOL, LACTIC ACID.), Minced Garlic, Olive Oil Blend (90 CANOLA OIL 10 EXTRA VIRGIN OLIVE OIL.)",
-   "contains": "Alcohol, Pork, Soy",
-   "incomplete": [
-    "cholesterol",
-    "sat_fat",
-    "sugars"
-   ],
-   "_seen": "2026-09-01",
    "_v": 2
   },
   "honey glazed ham|4 oz. portion": {
@@ -22093,36 +21883,6 @@
    "_seen": "2026-12-16",
    "_v": 2
   },
-  "lemon quick bread|1 slice": {
-   "name": "Lemon Quick Bread",
-   "serving": "1 slice (114g)",
-   "grams": 114.0,
-   "servings_per_container": 1.0,
-   "calories": 410.0,
-   "fat": 14.0,
-   "sat_fat": 9.0,
-   "trans_fat": null,
-   "cholesterol": 50.0,
-   "sodium": 70.0,
-   "carbs": 70.0,
-   "fiber": 0.5,
-   "sugars": 51.0,
-   "added_sugars": null,
-   "protein": 3.0,
-   "vitamin_d": null,
-   "calcium": 27.0,
-   "iron": 1.14,
-   "potassium": 65.0,
-   "vitamin_c": 1.3,
-   "ingredients": "Granulated Sugar (SUGAR.), Flour White A/P Bleach (ENRICHED WHEAT FLOUR, PHOSPHATE), Sour Cream (CULTURED CREAM, ENZYME), Unsalted Butter (PASTEURIZED CREAM (MILK), NATURAL FLAVORINGS. CREAM, NATURAL FLAVORING.), Powdered Sugar (SUGAR, CORN STARCH), Lemon Juice, Large Egg - Cage Free Grade A (FRESH SHELL EGGS.), Poppy Seeds (POPPY SEEDS), Baking Soda (SODIUM BICARBONATE), Lemon, Kosher Salt (SALT. SALT, YELLOW PRUSSIATE OF SODA.)",
-   "contains": "Dairy, Egg, Gluten",
-   "incomplete": [
-    "potassium",
-    "vitamin_c"
-   ],
-   "_seen": "2026-09-01",
-   "_v": 2
-  },
   "lemon rosemary chilled chicken|1 piece": {
    "name": "Lemon Rosemary Chilled Chicken",
    "serving": "1 piece (126g)",
@@ -23570,38 +23330,6 @@
     "calcium"
    ],
    "_seen": "2026-12-19",
-   "_v": 2
-  },
-  "methi bhaji|4 oz. portion": {
-   "name": "Methi Bhaji",
-   "serving": "4 oz. portion (97g)",
-   "grams": 97.0,
-   "servings_per_container": 1.0,
-   "calories": 170.0,
-   "fat": 10.0,
-   "sat_fat": 4.0,
-   "trans_fat": null,
-   "cholesterol": null,
-   "sodium": 310.0,
-   "carbs": 13.0,
-   "fiber": 5.0,
-   "sugars": 7.0,
-   "added_sugars": null,
-   "protein": 2.0,
-   "vitamin_d": null,
-   "calcium": 58.0,
-   "iron": 0.9,
-   "potassium": 230.0,
-   "vitamin_c": 22.3,
-   "ingredients": "Red Onion, Chopped Kale, Shredded Coconut (COCONUT, SODIUM METABISULFITE (ADDED TO RETAIN COLOR), SUGAR, WATER, PROPYLENE GLYCOL, SALT. DESICCATED COCONUT PROCESSED WITH SUGAR, WATER, PROPYLENE GLYCOL (PRESERVES FRESHNESS) AND SALT. SODIUM METABISULFITE ADDED AS PRESERVATIVE (RETAINS COCONUT WHITENESS).), Minced Garlic, Olive Oil Blend (90 CANOLA OIL 10 EXTRA VIRGIN OLIVE OIL.), Serrano Pepper, Ground Fenugreek, Kosher Salt (SALT. SALT, YELLOW PRUSSIATE OF SODA.), Ground Turmeric (GROUND TURMERIC.)",
-   "contains": "Coconut",
-   "incomplete": [
-    "potassium",
-    "sat_fat",
-    "sugars",
-    "vitamin_c"
-   ],
-   "_seen": "2026-09-01",
    "_v": 2
   },
   "mexican brown rice|5 oz. portion": {
@@ -26013,7 +25741,7 @@
    "incomplete": [
     "vitamin_c"
    ],
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "pepperoni pizza|2 slices": {
@@ -27071,7 +26799,7 @@
    "vitamin_c": null,
    "ingredients": "UNBLEACHED ENRICHED WHEAT FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID, MALTED BARLEY, FLOUR), WATER, BROWN SUGAR (CANE SUGAR, CANE SYRUPS), SALT, SPICES, POPPY SEED, MALT, MOLASSES, BAKER'S DRY ACTIVE YEAST.",
    "contains": "Gluten",
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "pork & vegetable eggroll|1 eggroll": {
@@ -31298,7 +31026,7 @@
     "potassium",
     "vitamin_c"
    ],
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "scone|1 scone": {
@@ -33062,7 +32790,7 @@
    "vitamin_c": null,
    "ingredients": "UNBLEACHED ENRICHED WHEAT FLOUR (WHEAT FLOUR, NIACIN, REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID, MALTED BARLEY, FLOUR), WATER, SOURDOUGH STARTER CULTURE, BROWN SUGAR, SALT, MALT, MOLASSES, BAKER'S DRY ACTIVE YEAST.",
    "contains": "Gluten",
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "sourdough bread|1 slice": {
@@ -35045,7 +34773,7 @@
    "vitamin_c": null,
    "ingredients": "Cream Cheese (PASTEURIZED MILK AND CREAM, SALT, CAROB BEAN GUM, CHEESE CULTURE. PASTEURIZED MILK AND CREAM, CHEESE CULTURE, SALT, GUAR GUM, CAROB BEAN GUM, XANTHAN GUM.), Strawberry Preserves (STRAWBERRIES, SUGAR, CORN SYRUP, PECTIN, CITRIC ACID. STRAWBERRIES, HIGH FRUCTOSE CORN SYRUP, CORN SYRUP, SUGAR, FRUIT PECTIN, CITRIC ACID.)",
    "contains": "Dairy",
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "strawberry cream cheese|1 packet": {
@@ -37097,7 +36825,7 @@
     "potassium",
     "vitamin_c"
    ],
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "tikka tofu & vegetables|5 oz. portion": {
@@ -38044,32 +37772,6 @@
     "potassium"
    ],
    "_seen": "2026-12-16",
-   "_v": 2
-  },
-  "tzatziki sauce|1 oz. portion": {
-   "name": "Tzatziki Sauce",
-   "serving": "1 oz. portion (30g)",
-   "grams": 30.0,
-   "servings_per_container": 1.0,
-   "calories": 30.0,
-   "fat": 2.0,
-   "sat_fat": 1.0,
-   "trans_fat": 0.0,
-   "cholesterol": 5.0,
-   "sodium": 120.0,
-   "carbs": 2.0,
-   "fiber": 0.0,
-   "sugars": 1.0,
-   "added_sugars": 0.0,
-   "protein": 1.0,
-   "vitamin_d": 0.0,
-   "calcium": 55.0,
-   "iron": 0.0,
-   "potassium": 55.0,
-   "vitamin_c": null,
-   "ingredients": "GREEK YOGURT [CULTURED PASTEURIZED GRADE A COW'S MILK, SKIM MILK, CREAM, ACTIVE BACTERIAL CULTURES (S. THERMOPHILUS, L. BULGARICUS, L. ACIDOPHILUS, B. LACTIS)], CUCUMBER, CONTAINS 2% OR LESS OF: LEMON JUICE, GARLIC PUREE (GARLIC, CITRIC ACID), PURIFIED SEA SALT, SPICES. WATER, HYDROGENATED COCONUT OIL, NONFAT DRY MILK, CUCUMBERS, CONTAINS LESS THAN 2 OF MODIFIED FOOD STARCH, GUAR GUM, MONO AND DIGLYCERIDES, LOCUST BEAN GUM, CARRAGEENAN, LACTIC ACID, CITRIC ACID, NATURAL FLAVOR, GRANULATED GARLIC, SALT, GARLIC, LEMON JUICE CONCENTRATE, SUGAR, POTASSIUM SORBATE.",
-   "contains": "Coconut, Dairy",
-   "_seen": "2026-09-01",
    "_v": 2
   },
   "tzatziki|1 oz. portion": {
@@ -39775,7 +39477,7 @@
     "potassium",
     "vitamin_c"
    ],
-   "_seen": "2026-12-30",
+   "_seen": "2026-12-31",
    "_v": 2
   },
   "whipped topping|2 tbsp.": {

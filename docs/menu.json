@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-30T23:47:16.111985+00:00",
-  "campus_date": "2026-12-30",
+  "generated_at": "2026-12-31T06:51:55.537340+00:00",
+  "campus_date": "2026-12-31",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
   "menu_count": 2,
   "item_count": 38,
   "nutrition": {
-    "cached_recipes": 1375,
-    "with_macros": 1373,
+    "cached_recipes": 1365,
+    "with_macros": 1363,
     "recipes_covered": 18,
     "recipes_total": 19
   },
@@ -118,7 +118,7 @@
     {
       "id": 3,
       "name": "The Kitchen at Kissam",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -230,7 +230,7 @@
     {
       "id": 4,
       "name": "The Pub at Overcup Oak",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -343,7 +343,7 @@
     {
       "id": 14,
       "name": "Kissam Munchie",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [
           [
@@ -449,7 +449,7 @@
     {
       "id": 18,
       "name": "Wasabi",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -489,7 +489,7 @@
     {
       "id": 6,
       "name": "Suzie's Food for Thought Cafe",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -1285,14 +1285,14 @@
       "address": "2217 Elliston Pl, Nashville"
     }
   ],
-  "places_checked": "2026-12-30T17:08:46.147235+00:00",
+  "places_checked": "2026-12-31T06:51:22.947597+00:00",
   "places_source": "Google Maps hours (hand-checked) + OpenStreetMap via Overpass",
   "menus": [
     {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
-      "menu_oid": 9667041,
-      "date": "2026-12-30",
+      "menu_oid": 9667051,
+      "date": "2026-12-31",
       "meal": "Daily Offerings",
       "item_count": 19,
       "categories": [
@@ -1495,8 +1495,8 @@
     {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
-      "menu_oid": 9667051,
-      "date": "2026-12-31",
+      "menu_oid": 9667061,
+      "date": "2027-01-01",
       "meal": "Daily Offerings",
       "item_count": 19,
       "categories": [
