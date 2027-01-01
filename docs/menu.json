@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-31T23:44:43.393314+00:00",
-  "campus_date": "2026-12-31",
+  "generated_at": "2027-01-01T07:16:22.433811+00:00",
+  "campus_date": "2027-01-01",
   "source": "https://netnutrition.cbord.com/nn-prod/vucampusdining",
   "restaurants_source": "https://www.vanderbilt.edu/dining/where-to-dine/off-campus-dining/",
-  "menu_count": 2,
-  "item_count": 38,
+  "menu_count": 1,
+  "item_count": 19,
   "nutrition": {
-    "cached_recipes": 1365,
-    "with_macros": 1363,
+    "cached_recipes": 1354,
+    "with_macros": 1352,
     "recipes_covered": 18,
     "recipes_total": 19
   },
@@ -269,7 +269,7 @@
     {
       "id": 12,
       "name": "Rand Munchie",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -417,7 +417,7 @@
         "Friday": [],
         "Saturday": []
       },
-      "menu_count": 2,
+      "menu_count": 1,
       "lat": 36.145906,
       "lon": -86.79933
     },
@@ -449,7 +449,7 @@
     {
       "id": 18,
       "name": "Wasabi",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [
@@ -489,7 +489,7 @@
     {
       "id": 6,
       "name": "Suzie's Food for Thought Cafe",
-      "status": "Open",
+      "status": "Closed",
       "hours": {
         "Sunday": [],
         "Monday": [],
@@ -1288,210 +1288,6 @@
   "places_checked": "2026-12-31T23:44:11.577533+00:00",
   "places_source": "Google Maps hours (hand-checked) + OpenStreetMap via Overpass",
   "menus": [
-    {
-      "hall": "West End Bagel Co.",
-      "hall_id": 22,
-      "menu_oid": 9667051,
-      "date": "2026-12-31",
-      "meal": "Daily Offerings",
-      "item_count": 19,
-      "categories": [
-        {
-          "name": "Bakery",
-          "items": [
-            {
-              "name": "Banana Nut Muffin",
-              "serving_size": "1 muffin(s)",
-              "tags": [
-                "Alcohol",
-                "Dairy",
-                "Egg",
-                "Gluten",
-                "Tree Nut",
-                "Kosher",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Chocolate Chip Muffin",
-              "serving_size": "1 muffin(s)",
-              "tags": [
-                "Dairy",
-                "Egg",
-                "Gluten",
-                "Kosher",
-                "Vegetarian"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Condiments",
-          "items": [
-            {
-              "name": "Assorted Jelly",
-              "serving_size": "1 packet",
-              "tags": []
-            },
-            {
-              "name": "Cream Cheese",
-              "serving_size": "1 packet",
-              "tags": [
-                "Dairy",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Honey Cup",
-              "serving_size": "1 packet",
-              "tags": [
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Pepper",
-              "serving_size": "1 packet",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Splenda",
-              "serving_size": "1 packet",
-              "tags": [
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Sugar",
-              "serving_size": "1 packet",
-              "tags": []
-            },
-            {
-              "name": "Sweet-N-Low",
-              "serving_size": "1 packet",
-              "tags": [
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Bagel Main",
-          "items": [
-            {
-              "name": "Everything Bagel",
-              "serving_size": "1 bagel(s)",
-              "tags": [
-                "Gluten",
-                "Sesame",
-                "Kosher",
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Poppy Seed Bagel",
-              "serving_size": "1 bagel(s)",
-              "tags": [
-                "Gluten",
-                "Kosher",
-                "Vegan"
-              ]
-            },
-            {
-              "name": "Sourdough Bagel",
-              "serving_size": "1 bagel(s)",
-              "tags": [
-                "Gluten",
-                "Kosher",
-                "Vegan"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Bagel Signature",
-          "items": [
-            {
-              "name": "The Morning Melt",
-              "serving_size": "bagel",
-              "tags": [
-                "Dairy",
-                "Egg",
-                "Kosher",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Broadway Breakfast Bagel",
-              "serving_size": "bagel",
-              "tags": [
-                "Egg",
-                "Sesame",
-                "Kosher",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Commodore Lox Bagel",
-              "serving_size": "bagel",
-              "tags": [
-                "Dairy",
-                "Fish",
-                "Kosher"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Bagel Pizza",
-          "items": [
-            {
-              "name": "Pepperoni Pizza Bagel",
-              "serving_size": "bagel",
-              "tags": [
-                "Dairy",
-                "Gluten",
-                "Soy",
-                "Kosher",
-                "Vegetarian"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Bagel Spreads",
-          "items": [
-            {
-              "name": "Scallion Cream Cheese",
-              "serving_size": "2 oz portion",
-              "tags": [
-                "Dairy",
-                "Kosher",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Whipped Feta",
-              "serving_size": "2 oz",
-              "tags": [
-                "Dairy",
-                "Kosher",
-                "Vegetarian"
-              ]
-            },
-            {
-              "name": "Strawberry Cream Cheese",
-              "serving_size": "1 oz. portion",
-              "tags": [
-                "Dairy",
-                "Vegetarian"
-              ]
-            }
-          ]
-        }
-      ]
-    },
     {
       "hall": "West End Bagel Co.",
       "hall_id": 22,
